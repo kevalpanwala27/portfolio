@@ -15,6 +15,6 @@ docs/before-launch.md
 docs/decisions.md
 docs/review-*.md
 docs/site-content/*.md
-scripts/
+/scripts/
 design/dropped/
 site/.qa/
