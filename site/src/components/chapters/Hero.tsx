@@ -13,6 +13,7 @@ import { Icon } from "@/components/ui/Icon";
 import { links } from "@/content/links";
 import { workplaces } from "@/content/path";
 import type { LiveData } from "@/lib/live";
+import { fs, fsClamp } from "@/lib/type";
 
 /** The four chapter links. Drawn twice: inside the pinned bar on a wide page, in a row under it on a narrow one. */
 function ChapterLinks() {
@@ -37,8 +38,8 @@ export function HomeHeader() {
       <header className="kv-topbar" style={{ background: "var(--kv-primary)" }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", height: 60, padding: "0 clamp(16px,4cqi,32px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px 24px" }}>
           <a href="#top" style={{ display: "flex", alignItems: "center", gap: 12, minHeight: 44, textDecoration: "none", color: "#FFF6E6" }}>
-        <span aria-hidden="true" style={{ width: 36, height: 36, borderRadius: "18px 18px 11px 11px", background: "#FFD23F", boxShadow: "0 4px 0 #D19F0A", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 22, lineHeight: 1, color: "var(--kv-ink)" }}>k</span>
-        <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 22, letterSpacing: "-0.02em" }}>Keval Panwala</span>
+        <span aria-hidden="true" style={{ width: 36, height: 36, borderRadius: "18px 18px 11px 11px", background: "#FFD23F", boxShadow: "0 4px 0 #D19F0A", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(22), lineHeight: 1, color: "var(--kv-ink)" }}>k</span>
+        <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(22), letterSpacing: "-0.02em" }}>Keval Panwala</span>
       </a>
           <div style={{ display: "flex", alignItems: "center", gap: "0 24px", fontSize: 16, fontWeight: 600 }}>
             <nav aria-label="Chapters" className="kv-topbar-links"><ChapterLinks /></nav>
@@ -61,8 +62,8 @@ export function Hero({ live }: { live: LiveData }) {
             <Icon size={18} stroke="#FFD23F" strokeWidth={2.4} style={{ flex: "0 0 18px" }}><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></Icon>
             <span>Targeting AI Engineer and Forward Deployed Engineer roles.</span>
           </div>
-          <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(46px,5.6cqi,80px)", lineHeight: 0.94, letterSpacing: "-0.035em", textWrap: "balance" }}>Hand me the problem.</h1>
-          <p style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(22px,2.2cqi,30px)", lineHeight: 1.15, letterSpacing: "-0.01em", color: "#FFD23F", textWrap: "balance" }}>I build the app, the native code, the backend and the AI. Then I measure whether it worked.</p>
+          <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(46, "5.6cqi", 80), lineHeight: 0.94, letterSpacing: "-0.035em", textWrap: "balance" }}>Hand me the problem.</h1>
+          <p style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: fsClamp(22, "2.2cqi", 30), lineHeight: 1.15, letterSpacing: "-0.01em", color: "#FFD23F", textWrap: "balance" }}>I build the app, the native code, the backend and the AI. Then I measure whether it worked.</p>
           <p style={{ margin: 0, maxWidth: 500, fontSize: 18 }}>One year as a core engineer on NutriScan, an AI nutrition app on iOS, Android and Apple Watch in 12 languages. Before that, I built and shipped a learning app alone as an intern.</p>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 16px" }}>
             <a href={links.email} style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", background: "#FFD23F", color: "var(--kv-ink)", fontWeight: 800, fontSize: 18, lineHeight: "24px", padding: "15px 26px", borderRadius: "30px 30px 18px 18px", boxShadow: "0 5px 0 #D19F0A,0 16px 24px rgba(var(--kv-glow-rgb),0.4)" }}>
@@ -83,7 +84,7 @@ export function Hero({ live }: { live: LiveData }) {
             <a href={links.playStore} style={{ color: "#FFF6E6", padding: "11px 0", textUnderlineOffset: 4 }}>Google Play</a>
             <a href={links.appStore} style={{ color: "#FFF6E6", padding: "11px 0", textUnderlineOffset: 4 }}>App Store</a>
           </div>
-          <div style={{ fontSize: 16, lineHeight: "22px" }}><span style={{ fontWeight: 800 }}>Open to:</span> AI Engineer and Forward Deployed Engineer roles, and software engineer roles across mobile, backend and AI.</div>
+          <div className="kv-phone-hide" style={{ fontSize: 16, lineHeight: "22px" }}><span style={{ fontWeight: 800 }}>Open to:</span> AI Engineer and Forward Deployed Engineer roles, and software engineer roles across mobile, backend and AI.</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0 22px", fontSize: 16, fontWeight: 600 }}>
             <a href={links.linkedin} style={{ color: "#FFF6E6", padding: "11px 0", textUnderlineOffset: 4 }}>LinkedIn</a>
             <a href={links.github} style={{ color: "#FFF6E6", padding: "11px 0", textUnderlineOffset: 4 }}>GitHub</a>

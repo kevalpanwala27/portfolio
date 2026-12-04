@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import type { CaseStudy } from "@/content/caseStudies";
 import { links } from "@/content/links";
+import { fsClamp } from "@/lib/type";
 
 /** The way out of a case page: on to the next case, or back to the list of all seven. */
 export function NextCase({ next }: { next: CaseStudy }) {
@@ -18,10 +19,10 @@ export function NextCase({ next }: { next: CaseStudy }) {
             </span>
             <Eyebrow color="#FFD23F">Next case</Eyebrow>
           </span>
-          <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(28px,3.6cqi,48px)", lineHeight: 1.02, letterSpacing: "-0.03em" }}>{next.title}</span>
+          <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(28, "3.6cqi", 48), lineHeight: 1.02, letterSpacing: "-0.03em" }}>{next.title}</span>
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(34px,4.4cqi,60px)", lineHeight: 0.95, letterSpacing: "-0.04em", color: app.color }}>{next.headline.value}</span>
+          <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(34, "4.4cqi", 60), lineHeight: 0.95, letterSpacing: "-0.04em", color: app.color }}>{next.headline.value}</span>
           <Icon size={36} stroke="#FFD23F" strokeWidth={2.4} style={{ flex: "0 0 36px" }}><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></Icon>
         </span>
       </Link>

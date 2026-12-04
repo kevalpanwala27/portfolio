@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import Image from "next/image";
 import photo from "@/assets/photo/keval-github.jpg";
+import { fs, fsClamp, lh } from "@/lib/type";
 
 export function About() {
   return (
@@ -12,7 +13,7 @@ export function About() {
         <div style={{ maxWidth: 340, boxSizing: "border-box", background: "#FFFFFF", border: "3px solid var(--kv-ink)", borderRadius: 52, padding: "18px 18px 24px", boxShadow: "0 10px 0 var(--kv-ink)", transform: "rotate(-1.5deg)", display: "flex", flexDirection: "column", gap: 14 }}>
           <Image src={photo} alt="Keval Panwala" width={460} height={460} sizes="340px" style={{ display: "block", width: "100%", height: 330, objectFit: "cover", objectPosition: "50% 38%", borderRadius: "150px 150px 30px 30px", background: "#FFE89A" }} />
           <div style={{ padding: "0 6px", display: "flex", flexDirection: "column", gap: 2 }}>
-            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 36, lineHeight: "40px", letterSpacing: "-0.03em" }}>Keval Panwala</div>
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(36), lineHeight: lh(36, 40), letterSpacing: "-0.03em" }}>Keval Panwala</div>
             <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "22px", color: "var(--kv-muted)" }}>Software Engineer · Bengaluru</div>
           </div>
         </div>
@@ -22,15 +23,15 @@ export function About() {
           <ChapterBadge bg="#FFD23F" shade="#D19F0A"><Icon size={28} stroke="var(--kv-ink)" strokeWidth={2.2}><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" /></Icon></ChapterBadge>
           <Eyebrow color="var(--kv-muted)">Contacts · about me</Eyebrow>
         </div>
-        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(42px,5.4cqi,78px)", lineHeight: 0.95, letterSpacing: "-0.035em" }}>From Bharuch in Gujarat. <span style={{ color: "var(--kv-primary)" }}>I live and work in Bengaluru.</span></h2>
+        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(42, "5.4cqi", 78), lineHeight: 0.95, letterSpacing: "-0.035em" }}>From Bharuch in Gujarat. <span style={{ color: "var(--kv-primary)" }}>I live and work in Bengaluru.</span></h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
           <div style={{ flex: "1 1 230px", minWidth: 0, boxSizing: "border-box", background: "#5CC8FF", borderRadius: 36, padding: "20px 24px", display: "flex", flexDirection: "column", gap: 6 }}>
-            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(60px,6.4cqi,84px)", lineHeight: 0.9, letterSpacing: "-0.05em" }}>1,959</div>
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(60, "6.4cqi", 84), lineHeight: 0.9, letterSpacing: "-0.05em" }}>1,959</div>
             <div style={{ fontSize: 16, lineHeight: "22px", fontWeight: 700 }}>LinkedIn followers, as of Dec 2026. I post about what I build there and on X.</div>
           </div>
           <div style={{ flex: "1.2 1 260px", minWidth: 0, boxSizing: "border-box", background: "#FF7EB0", borderRadius: 36, padding: "20px 24px", display: "flex", flexDirection: "column", gap: 8 }}>
             <Eyebrow as="div">Also me</Eyebrow>
-            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 28, lineHeight: "31px", letterSpacing: "-0.03em" }}>NutriScan's daily Instagram reels</div>
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 31), letterSpacing: "-0.03em" }}>NutriScan's daily Instagram reels</div>
             <div style={{ fontSize: 16, lineHeight: "22px", fontWeight: 700 }}>The edit, the music and the captions.</div>
           </div>
         </div>
@@ -48,7 +49,7 @@ export function About() {
           </div>
           <div style={{ flex: "1 1 230px", minWidth: 0, boxSizing: "border-box", background: "var(--kv-ink)", color: "#FFF6E6", borderRadius: 36, padding: "20px 24px", display: "flex", flexDirection: "column", gap: 8 }}>
             <Eyebrow as="div" color="#FFD23F">What I want next</Eyebrow>
-            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 26, lineHeight: "30px", letterSpacing: "-0.02em" }}>AI Engineer and Forward Deployed Engineer roles</div>
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(26), lineHeight: lh(26, 30), letterSpacing: "-0.02em" }}>AI Engineer and Forward Deployed Engineer roles</div>
           </div>
         </div>
       </div>

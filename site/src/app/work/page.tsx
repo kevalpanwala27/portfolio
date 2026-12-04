@@ -8,6 +8,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { caseStudies } from "@/content/caseStudies";
 import { pageMetadata } from "@/lib/metadata";
+import { fs, fsClamp, lh } from "@/lib/type";
 
 const description = "Seven case studies from my year at NutriScan, each with its numbers and the limits of what I measured.";
 
@@ -23,7 +24,7 @@ export default function WorkPage() {
             <ChapterBadge bg="#FF6B57" shade="#C63E2C"><Icon size={28} stroke="var(--kv-ink)" strokeWidth={2.2}><rect x="8" y="7" width="8" height="12" rx="4" /><path d="M4 13h4" /><path d="M16 13h4" /><path d="M5 7l3 2" /><path d="M19 7l-3 2" /><path d="M5 19l3-2" /><path d="M19 19l-3-2" /></Icon></ChapterBadge>
             <Eyebrow color="#FFD23F">Installed apps · seven case studies</Eyebrow>
           </div>
-          <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(46px,7cqi,104px)", lineHeight: 0.92, letterSpacing: "-0.04em", textWrap: "balance" }}>Seven case studies. <span style={{ color: "#FFD23F" }}>The long versions.</span></h1>
+          <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(46, "7cqi", 104), lineHeight: 0.92, letterSpacing: "-0.04em", textWrap: "balance" }}>Seven case studies. <span style={{ color: "#FFD23F" }}>The long versions.</span></h1>
           <p style={{ margin: 0, maxWidth: 680, fontSize: "clamp(19px,1.9cqi,22px)", lineHeight: 1.45 }}>The same seven as on the home page, told in full. Each one ends with the limits of what I measured.</p>
         </div>
       </header>
@@ -39,8 +40,8 @@ export default function WorkPage() {
                       <Icon size={26} stroke="var(--kv-ink)" strokeWidth={2.4} style={{ flex: "0 0 26px" }}>{app.icon}</Icon>
                       <span style={{ minWidth: 0, fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", letterSpacing: "0.06em", textTransform: "uppercase" }}>{i + 1} · {app.name} · {study.stack.join(", ")}</span>
                     </div>
-                    <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(44px,4.4cqi,60px)", lineHeight: 0.92, letterSpacing: "-0.05em", textWrap: "balance" }}>{study.headline.value}</div>
-                    <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 24, lineHeight: "28px", letterSpacing: "-0.02em" }}>{study.title}</h2>
+                    <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(44, "4.4cqi", 60), lineHeight: 0.92, letterSpacing: "-0.05em", textWrap: "balance" }}>{study.headline.value}</div>
+                    <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: fs(24), lineHeight: lh(24, 28), letterSpacing: "-0.02em" }}>{study.title}</h2>
                   </div>
                   <div style={{ flex: "1 1 auto", display: "flex", flexDirection: "column", gap: 10, padding: "0 12px" }}>
                     <div style={{ fontWeight: 700, fontSize: 16, lineHeight: "23px" }}>{study.headline.label}</div>

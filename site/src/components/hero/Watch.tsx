@@ -8,8 +8,8 @@ function watchLine(seenCount: number): string {
 
 export function Watch({ seenCount }: { seenCount: number }) {
   return (
-    <div style={{ flex: "0 1 190px", minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <div className="kv-watch" style={{ flex: "0 1 190px", minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
+      <div className="kv-watch-body" style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div aria-hidden="true" style={{ width: 104, height: 44, background: "var(--kv-ink)", borderRadius: "18px 18px 0 0" }} />
         <div style={{ width: 184, height: 216, boxSizing: "border-box", background: "#FF6B57", borderRadius: 56, padding: 12, boxShadow: "0 8px 0 #C63E2C,0 30px 44px rgba(var(--kv-glow-rgb),0.5)" }}>
           <div aria-live="polite" style={{ height: 192, boxSizing: "border-box", background: "var(--kv-ink)", borderRadius: 44, padding: "14px 12px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, textAlign: "center", color: "#FFF6E6" }}>
@@ -26,7 +26,7 @@ export function Watch({ seenCount }: { seenCount: number }) {
         </div>
         <div aria-hidden="true" style={{ width: 104, height: 44, marginTop: 8, background: "var(--kv-ink)", borderRadius: "0 0 18px 18px" }} />
       </div>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}>
+      <div className="kv-watch-note" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}>
         <svg aria-hidden="true" width="56" height="30" viewBox="0 0 56 30" fill="none" stroke="#FFD23F" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M52 4C40 22 22 24 5 17" /><path d="M13 11l-8 6 9 5" /></svg>
         <p style={{ margin: 0, fontSize: 15, lineHeight: "21px" }}>This page is a phone. The watch counts the apps you open. Or skip the tapping and scroll: it is all below.</p>
       </div>

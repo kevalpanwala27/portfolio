@@ -144,14 +144,14 @@ test.describe("keyboard only", () => {
     expect(controls("case-water")).toEqual(["Offline", "Online", "+250 ml", "+500 ml", "Undo"]);
     expect(controls("case-sync")).toEqual(["Old: one queue", "New: three lanes"]);
     expect(controls("ai")).toEqual(["Try to switch on write access"]);
-    // no button on the page is left out
-    expect(stops.filter((stop) => stop.tag === "button")).toHaveLength(await page.locator("button").count());
+    // no button on the page is left out (the phone layout's "show more" buttons are not drawn at this width)
+    expect(stops.filter((stop) => stop.tag === "button")).toHaveLength(await page.locator("button").locator("visible=true").count());
   });
 
   test("home: the focus ring can be seen on every demo control", async ({ page }) => {
     await open(page, "/");
     // Compare each control drawn with and without keyboard focus: the pixels around it must change.
-    const controls = page.locator("#phone button, #shipped button, #case-sydney button, #case-water button, #case-sync button, #ai button");
+    const controls = page.locator("#phone button, #shipped button, #case-sydney button, #case-water button, #case-sync button, #ai button").locator("visible=true");
     const count = await controls.count();
     expect(count).toBe(8 + 5 + 2 + 5 + 2 + 1);
     for (let i = 0; i < count; i++) {

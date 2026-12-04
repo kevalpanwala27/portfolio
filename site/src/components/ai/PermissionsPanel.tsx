@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { fs, lh } from "@/lib/type";
 /** The permissions screen. The write switch is a real button that never moves. */
 export function PermissionsPanel() {
   const [attempts, setAttempts] = useState(0);
@@ -8,7 +9,7 @@ export function PermissionsPanel() {
   return (
     <div style={{ flex: "1.25 1 440px", minWidth: 0, boxSizing: "border-box", background: "#FFF6E6", color: "var(--kv-ink)", borderRadius: 44, padding: "24px clamp(18px,2.4cqi,30px) 22px", display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: "4px 16px", paddingBottom: 16 }}>
-        <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 30, lineHeight: "34px", letterSpacing: "-0.03em" }}>AI coding agents</span>
+        <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(30), lineHeight: lh(30, 34), letterSpacing: "-0.03em" }}>AI coding agents</span>
         <span style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-muted)" }}>app permissions</span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "15px 0", borderTop: "1px solid #E0D4B8" }}>

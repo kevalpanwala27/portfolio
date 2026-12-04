@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { libraryGroups } from "@/content/nutriscan";
+import { fs, fsClamp, lh } from "@/lib/type";
+import { Fold } from "@/components/phone/Fold";
 
 /** "Everything I shipped": the release notes of the year, one group per tab. */
 export function AppLibrary() {
@@ -13,7 +15,7 @@ export function AppLibrary() {
   return (
     <div id="shipped" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: "6px 24px", padding: "0 6px" }}>
-        <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(26px,3cqi,38px)", lineHeight: 1.05, letterSpacing: "-0.03em" }}>Everything I shipped</h3>
+        <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(26, "3cqi", 38), lineHeight: 1.05, letterSpacing: "-0.03em" }}>Everything I shipped</h3>
         <Eyebrow color="var(--kv-muted)">App library · the release notes of the year</Eyebrow>
       </div>
       <div style={{ background: "#FFFFFF", borderRadius: 36, padding: "clamp(14px,2cqi,24px)", boxShadow: "0 6px 0 #E7DCC3", display: "flex", flexDirection: "column", gap: 18 }}>
@@ -33,21 +35,23 @@ export function AppLibrary() {
             <Icon size={24} stroke="var(--kv-ink)" strokeWidth={2.2}><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></Icon>
           </span>
           <span aria-live="polite" style={{ minWidth: 0, display: "flex", flexDirection: "column" }}>
-            <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24, lineHeight: "28px", letterSpacing: "-0.02em" }}>{current.title}</span>
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(24), lineHeight: lh(24, 28), letterSpacing: "-0.02em" }}>{current.title}</span>
             <span style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-muted)" }}>{current.items.length} release notes</span>
           </span>
         </div>
-        {/* Every group is in the HTML; only the selected one is shown. */}
+        {/* Every group is in the HTML; only the selected one is shown. On a phone, five notes show until "Show all" is pressed. */}
+        <Fold more={`Show all ${current.items.length} release notes`} less="Show five" button={current.items.length > 5} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {libraryGroups.map((group, i) => (
           <ul key={group.tab} style={{ listStyle: "none", margin: 0, padding: 0, display: i === selected ? "grid" : "none", gridTemplateColumns: "repeat(auto-fit,minmax(min(300px,100%),1fr))", gap: "10px 22px" }}>
-            {group.items.map((item) => (
-              <li key={item.title} style={{ display: "flex", alignItems: "flex-start", gap: 10, paddingTop: 10, borderTop: "1px solid #E7DCC3" }}>
+            {group.items.map((item, n) => (
+              <li key={item.title} className={n > 4 ? "kv-extra" : undefined} style={{ display: "flex", alignItems: "flex-start", gap: 10, paddingTop: 10, borderTop: "1px solid #E7DCC3" }}>
                 <span aria-hidden="true" style={{ flex: "0 0 16px", width: 16, height: 16, marginTop: 3, borderRadius: "8px 8px 5px 5px", background: group.color }} />
                 <span style={{ minWidth: 0, fontSize: 15, lineHeight: "21px", color: "var(--kv-text)" }}><span style={{ fontWeight: 800, color: "var(--kv-ink)" }}>{item.title}.</span>{" "}{item.detail}</span>
               </li>
             ))}
           </ul>
         ))}
+        </Fold>
       </div>
     </div>
   );

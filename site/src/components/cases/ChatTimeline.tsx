@@ -1,4 +1,5 @@
 import { chatStages, stageColors } from "@/content/cases";
+import { fs, lh } from "@/lib/type";
 
 /**
  * The stage timeline of one slow NutriBites answer: a bar whose blocks follow the seconds, and a legend.
@@ -10,7 +11,7 @@ export function ChatTimeline() {
   return (
     <div style={{ background: "var(--kv-ink)", color: "#FFF6E6", borderRadius: 34, padding: "22px clamp(16px,2.4cqi,28px) 24px", display: "flex", flexDirection: "column", gap: 14 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: "4px 16px" }}>
-        <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 28, lineHeight: "32px", letterSpacing: "-0.02em" }}>One 54 s answer, stage by stage</div>
+        <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 32), letterSpacing: "-0.02em" }}>One 54 s answer, stage by stage</div>
         <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>trace timeline · widths follow the seconds</div>
       </div>
       <div style={{ overflowX: "auto" }}>

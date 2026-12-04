@@ -4,6 +4,9 @@
 :root {
   /* The scale the site is drawn at. 1 on phones, smaller on wide screens (see the media rule below). */
   --kv-zoom: 1;
+  /* Phone scales (see "The phone layout" below). 1 everywhere else, so wide screens are unchanged. */
+  --kv-k: 1; /* display type: how much of the distance from 18px a large size keeps (lib/type.ts) */
+  --kv-pad: 1; /* chapter padding */
   /* The design's font stacks. The next/font variables come from layout.tsx. */
   --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: var(--font-figtree), Figtree, system-ui, sans-serif;
@@ -224,6 +227,216 @@ main > section[id] {
 
   .kv-timeline-short {
     display: inline;
+  }
+}
+
+/* ---------- The phone layout ----------
+   Below 641px the home page is shorter and its display type smaller. Nothing here applies to tablets or laptops.
+   Three tools, used from the components by class name:
+     kv-swipe       a stack of cards becomes one row that scrolls sideways
+     kv-fold        parts marked kv-extra inside it stay hidden until its button is pressed (components/phone/Fold.tsx)
+     kv-phone-hide  not shown on a phone at all */
+
+.kv-fold-btn {
+  display: none;
+}
+
+/* shown on a phone only */
+.kv-phone-only {
+  display: none;
+}
+
+/* a wrapper that only matters on a phone: on wide screens its children lay out as if it were not there */
+.kv-swipe-rows {
+  display: contents;
+}
+
+@media screen and (max-width: 640px) {
+  :root {
+    --kv-k: 0.55;
+    --kv-pad: 0.5;
+  }
+
+  .kv-phone-hide {
+    display: none !important;
+  }
+
+  .kv-phone-only {
+    display: block;
+  }
+
+  /* -- the first screen: tighter copy, a smaller phone, and the watch beside its note -- */
+  .kv-hero-main {
+    padding-top: 20px !important;
+    padding-bottom: 30px !important;
+    gap: 26px !important;
+  }
+
+  .kv-hero-copy {
+    flex-basis: 100% !important;
+    gap: 16px !important;
+  }
+
+  #phone {
+    flex: 1 1 100% !important;
+    display: flex;
+    justify-content: center;
+  }
+
+  #phone > div {
+    zoom: 0.86;
+  }
+
+  .kv-watch {
+    flex: 1 1 100% !important;
+    flex-direction: row !important;
+    justify-content: center;
+    gap: 18px !important;
+  }
+
+  .kv-watch-body {
+    flex: 0 0 auto;
+    zoom: 0.58;
+  }
+
+  .kv-watch-note {
+    flex: 0 1 200px;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .kv-watch-note svg {
+    display: none;
+  }
+
+  /* -- version history: newest first -- */
+  .kv-path-list {
+    display: flex !important;
+    flex-direction: column-reverse;
+  }
+
+  /* -- sideways rows -- */
+  .kv-swipe {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* room for the cards' drawn bottom edge, and the row runs to the screen edge on both sides */
+    margin: 0 calc(-1 * var(--kv-bleed, 0px)) !important;
+    padding: 0 var(--kv-bleed, 0px) 12px !important;
+    scroll-padding: 0 var(--kv-bleed, 0px);
+  }
+
+  .kv-swipe::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kv-swipe > *,
+  .kv-swipe-rows > * > * {
+    flex: 0 0 min(84%, 330px) !important;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .kv-swipe-rows > * {
+    display: contents !important;
+  }
+
+  /* small tiles: two and a bit fit on screen */
+  .kv-swipe-small > * {
+    flex-basis: min(58%, 220px) !important;
+  }
+
+  .kv-bleed {
+    --kv-bleed: 16px; /* the chapter's side padding at this width */
+  }
+
+  /* -- tap to open: only when scripts run, so nothing is lost without them -- */
+  html[data-kv-js] .kv-fold:not([data-open]) .kv-extra {
+    display: none !important;
+  }
+
+  html[data-kv-js] .kv-fold-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    flex: 0 0 auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 18px;
+    border: 2px solid currentColor;
+    border-radius: 22px 22px 14px 14px;
+    background: transparent;
+    color: inherit;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 20px;
+    cursor: pointer;
+  }
+
+  /* a label column that is wide on a desk takes its own line here */
+  #skills .kv-fold > div > span:first-child {
+    flex-basis: 100% !important;
+    line-height: 20px !important;
+  }
+
+  #skills .kv-fold > div {
+    padding: 14px 0 !important;
+  }
+
+  #skills .kv-fold > .kv-fold-btn {
+    margin: 4px 0 14px;
+  }
+
+  /* in a block that wraps bottom-up, the button still comes last */
+  .kv-wrap-rev > .kv-fold-btn {
+    order: -1;
+  }
+
+  /* -- the pinned bar and the chapter links: both stay on screen, each on one line -- */
+  .kv-topbar {
+    box-shadow: none;
+  }
+
+  .kv-topbar > div {
+    height: 52px !important;
+  }
+
+  .kv-chapters-row {
+    position: sticky;
+    top: 52px;
+    z-index: 49;
+    flex-wrap: nowrap;
+    gap: 0 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    padding: 0 16px;
+    background: var(--kv-primary);
+    box-shadow: 0 1px 0 rgba(255, 246, 230, 0.2);
+    font-size: 14px;
+  }
+
+  .kv-chapters-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  main > section[id] {
+    scroll-margin-top: 94px;
+  }
+
+  [id],
+  a,
+  button {
+    scroll-margin-top: 112px;
   }
 }
 

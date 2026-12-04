@@ -5,6 +5,7 @@ import { SydneyDemo } from "@/components/cases/SydneyDemo";
 import { WaterDemo } from "@/components/cases/WaterDemo";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { CaseDemo } from "@/content/caseStudies";
+import { fsClamp } from "@/lib/type";
 
 interface DemoCopy {
   title: string;
@@ -52,7 +53,7 @@ export function CaseDemoPanel({ demo }: { demo: CaseDemo }) {
     <section id="demo" aria-label="Demo" style={{ background: dark ? "var(--kv-ink)" : "#FFFFFF", color: dark ? "#FFF6E6" : "var(--kv-ink)", borderRadius: 48, padding: "clamp(18px,3cqi,40px)", boxShadow: dark ? "0 8px 0 var(--kv-primary)" : "0 8px 0 #E7DCC3,0 30px 40px rgba(var(--kv-ink-rgb),0.08)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "28px 48px" }}>
       <div style={{ flex: "1 1 300px", minWidth: 0, display: "flex", flexDirection: "column", gap: 10 }}>
         <Eyebrow as="div" color={dark ? "var(--kv-soft)" : "var(--kv-muted)"}>Demo · try it</Eyebrow>
-        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(28px,3.2cqi,42px)", lineHeight: 1.02, letterSpacing: "-0.03em" }}>{title}</h2>
+        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(28, "3.2cqi", 42), lineHeight: 1.02, letterSpacing: "-0.03em" }}>{title}</h2>
         <p style={{ margin: 0, maxWidth: 460, fontSize: 18, lineHeight: 1.5 }}>{line}</p>
         {note ? <p style={{ margin: 0, maxWidth: 460, fontSize: 14, lineHeight: "20px", color: dark ? "var(--kv-soft)" : "var(--kv-muted)" }}>{note}</p> : null}
       </div>

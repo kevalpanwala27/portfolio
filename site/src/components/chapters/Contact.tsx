@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Chapter } from "@/components/ui/Chapter";
 import { Icon } from "@/components/ui/Icon";
 import { links } from "@/content/links";
+import { fsClamp } from "@/lib/type";
 
 export function Contact() {
   return (
@@ -13,7 +14,7 @@ export function Contact() {
         </span>
       </div>
       <div style={{ fontFamily: "var(--font-mono)", fontSize: 15, lineHeight: "22px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#FFD23F" }}>Incoming call · your next engineer</div>
-      <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(42px,7.8cqi,104px)", lineHeight: 0.92, letterSpacing: "-0.045em", textWrap: "balance" }}>Hiring an AI or Forward Deployed Engineer? <span style={{ color: "#FFD23F" }}>Email me.</span></h2>
+      <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(42, "7.8cqi", 104), lineHeight: 0.92, letterSpacing: "-0.045em", textWrap: "balance" }}>Hiring an AI or Forward Deployed Engineer? <span style={{ color: "#FFD23F" }}>Email me.</span></h2>
       <p style={{ margin: 0, maxWidth: 640, fontSize: "clamp(19px,1.9cqi,23px)", lineHeight: 1.45 }}>I can walk you through any of this live: a case study, how the widget works, or my agent setup.</p>
       <a href={links.email} style={{ display: "flex", alignItems: "center", gap: 12, maxWidth: "100%", boxSizing: "border-box", textDecoration: "none", background: "#FFD23F", color: "var(--kv-ink)", fontWeight: 800, fontSize: "clamp(18px,2.4cqi,28px)", lineHeight: 1.2, padding: "20px clamp(22px,3.4cqi,40px)", borderRadius: "40px 40px 24px 24px", boxShadow: "0 7px 0 #D19F0A,0 24px 36px rgba(var(--kv-glow-rgb),0.45)", overflowWrap: "anywhere" }}>
         <Icon size={28} stroke="var(--kv-ink)" strokeWidth={2.2} style={{ flex: "0 0 28px" }}><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M3.5 7.5l8.5 6 8.5-6" /></Icon>

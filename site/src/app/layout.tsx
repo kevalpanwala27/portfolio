@@ -47,6 +47,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <style dangerouslySetInnerHTML={{ __html: paletteCss }} />
         <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
+        {/* Marks that scripts run, so the phone layout only folds parts away when its "show more" buttons can work. */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.setAttribute("data-kv-js","")' }} />
       </head>
       <body>
         <a href="#content" className="skip-link">Skip to content</a>

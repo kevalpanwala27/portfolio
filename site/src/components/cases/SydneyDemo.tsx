@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { sydneySwipes } from "@/content/cases";
+import { fs } from "@/lib/type";
 
 const INK = "var(--kv-ink)";
 const CREAM = "#FFF6E6";
@@ -27,7 +28,7 @@ export function SydneyDemo() {
               return (
                 <div key={step} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, minHeight: 44, boxSizing: "border-box", padding: "0 14px", borderRadius: 16, background: hit ? (fixed ? "#DDF8EE" : "#FFD9D3") : "#FFFFFF", border: `2px solid ${hit ? (fixed ? "#1BA277" : "#FF6B57") : "#E7DCC3"}` }}>
                   <span style={{ fontSize: 14, color: "var(--kv-text)" }}>{step}</span>
-                  <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 20, letterSpacing: "-0.02em" }}>{days[i]}</span>
+                  <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(20), letterSpacing: "-0.02em" }}>{days[i]}</span>
                 </div>
               );
             })}

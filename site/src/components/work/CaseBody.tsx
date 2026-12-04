@@ -1,6 +1,7 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { CaseStudy } from "@/content/caseStudies";
 import { slugify } from "@/lib/site";
+import { fs, fsClamp, lh } from "@/lib/type";
 
 const LIMITS_ID = "limits";
 
@@ -27,7 +28,7 @@ export function CaseBody({ study, marker }: { study: CaseStudy; marker: string }
       <article style={{ flex: "1 1 480px", minWidth: 0, maxWidth: 640, display: "flex", flexDirection: "column", gap: 44 }}>
         {study.sections.map((section) => (
           <section key={section.heading} id={slugify(section.heading)} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(28px,3cqi,36px)", lineHeight: 1.05, letterSpacing: "-0.03em" }}>{section.heading}</h2>
+            <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(28, "3cqi", 36), lineHeight: 1.05, letterSpacing: "-0.03em" }}>{section.heading}</h2>
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph} style={{ margin: 0, fontSize: 18, lineHeight: 1.65 }}>{paragraph}</p>
             ))}
@@ -44,7 +45,7 @@ export function CaseBody({ study, marker }: { study: CaseStudy; marker: string }
           </section>
         ))}
         <section id={LIMITS_ID} style={{ background: "#FFFFFF", border: "2px dashed var(--kv-muted)", borderRadius: 28, padding: "22px 24px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
-          <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24, lineHeight: "28px", letterSpacing: "-0.02em" }}>Limits of what I measured</h2>
+          <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(24), lineHeight: lh(24, 28), letterSpacing: "-0.02em" }}>Limits of what I measured</h2>
           <ul style={{ margin: 0, padding: "0 0 0 20px", display: "flex", flexDirection: "column", gap: 8, fontSize: 15, lineHeight: "23px", color: "var(--kv-text)" }}>
             {study.caveats.map((caveat) => (
               <li key={caveat}>{caveat}</li>

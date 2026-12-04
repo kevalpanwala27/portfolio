@@ -43,7 +43,7 @@ while (queue.length > 0) {
 }
 
 describe("server and client components", () => {
-  it('only the seven interactive pieces are marked "use client"', () => {
+  it('only the seven interactive pieces and the two phone-layout helpers are marked "use client"', () => {
     expect(entries.map(rel).sort()).toEqual([
       "app/resume/PrintButton.tsx",
       "components/ai/PermissionsPanel.tsx",
@@ -52,6 +52,8 @@ describe("server and client components", () => {
       "components/cases/WaterDemo.tsx",
       "components/hero/HeroDevices.tsx",
       "components/nutriscan/AppLibrary.tsx",
+      "components/phone/Fold.tsx",
+      "components/phone/Swipe.tsx",
     ]);
   });
 
@@ -84,6 +86,8 @@ describe("server and client components", () => {
       "components/hero/PhoneHome.tsx",
       "components/hero/Watch.tsx",
       "components/nutriscan/AppLibrary.tsx",
+      "components/phone/Fold.tsx",
+      "components/phone/Swipe.tsx",
       "components/ui/Eyebrow.tsx",
       "components/ui/Icon.tsx",
       "content/activity.ts",
@@ -93,6 +97,7 @@ describe("server and client components", () => {
       "hooks/usePhoneApps.ts",
       "hooks/useWaterQueue.ts",
       "lib/chart.ts",
+      "lib/type.ts",
     ]);
   });
 

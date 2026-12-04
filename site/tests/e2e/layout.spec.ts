@@ -19,8 +19,11 @@ function measureOverflow(page: Page) {
         const overflow = getComputedStyle(parent).overflowX;
         if (overflow === "auto" || overflow === "hidden" || overflow === "scroll") {
           const box = parent.getBoundingClientRect();
-          if (box.right <= width + 1 && box.left >= -1) clipped = true;
-          break;
+          if (box.right <= width + 1 && box.left >= -1) {
+            clipped = true;
+            break;
+          }
+          // a clipping box that is itself past the edge (an icon in a card of a sideways row): its own holder decides
         }
         parent = parent.parentElement;
       }

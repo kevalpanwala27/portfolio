@@ -5,7 +5,7 @@ interface ChapterProps {
   id: string;
   background: string;
   color?: string;
-  /** Vertical padding in px. */
+  /** Vertical padding in px. Halved on a phone (--kv-pad in globals.css). */
   paddingTop: number;
   paddingBottom: number;
   /** Layout of the inner container (flex direction, gap and so on). */
@@ -17,7 +17,7 @@ interface ChapterProps {
 export function Chapter({ id, background, color, paddingTop, paddingBottom, style, children }: ChapterProps) {
   return (
     <section id={id} style={{ background, color }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: `${paddingTop}px clamp(16px,4cqi,32px) ${paddingBottom}px`, ...style }}>{children}</div>
+      <div style={{ maxWidth: 1240, margin: "0 auto", padding: `calc(${paddingTop}px * var(--kv-pad)) clamp(16px,4cqi,32px) calc(${paddingBottom}px * var(--kv-pad))`, ...style }}>{children}</div>
     </section>
   );
 }

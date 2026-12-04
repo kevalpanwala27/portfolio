@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { syncBlocks, syncBuilds } from "@/content/cases";
+import { fs, lh } from "@/lib/type";
 
 const CREAM = "#FFF6E6";
 const INK = "var(--kv-ink)";
@@ -29,7 +30,7 @@ export function LanesDemo() {
         ))}
       </div>
       <div aria-live="polite" style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 14px" }}>
-        <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 40, lineHeight: "44px", letterSpacing: "-0.04em", color: "#FFD23F" }}>{build.time}</span>
+        <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(40), lineHeight: lh(40, 44), letterSpacing: "-0.04em", color: "#FFD23F" }}>{build.time}</span>
         <span style={{ fontSize: 15, lineHeight: "22px" }}>{build.note}</span>
       </div>
       <div style={{ fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>Each block is one data type. The blocks are not drawn to scale.</div>

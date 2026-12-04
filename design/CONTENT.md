@@ -446,3 +446,19 @@ Keval Panwala · Software Engineer · Bengaluru · LinkedIn · GitHub · X · Re
 
 The design file is drawn in indigo. The built site shows one of ten base colours, picked at random on each visit
 (docs/decisions.md row 29). The canvas page "Colour options" shows all ten. No wording changes with the colour.
+
+## Phone layout (2026-12-04, site only)
+
+Below 641px wide the home page uses a shorter layout. The words above are unchanged and all of them stay in the
+page. What a phone adds is a few labels of its own, which are not in the design:
+
+- Version history: "Newest first. The version numbers are a joke, the dates are real." replaces the line about
+  "oldest first, left to right", because a phone lists the newest update first. Button: "Show all 12 updates" /
+  "Show the newest only".
+- Case studies: each shows its tag, number, title and "Read the full story". Button: "What happened and the fix" /
+  "Hide the details".
+- App library: five notes show. Button: "Show all N release notes" / "Show five".
+- Reports: "Show the test results" / "Hide the test results". Skills: "Show all N groups" / "Show five groups".
+- The hero's "Open to:" line is not drawn on a phone (the line above the heading already says it).
+
+Rules: site/src/app/globals.css, "The phone layout". Tablets and laptops are not affected.

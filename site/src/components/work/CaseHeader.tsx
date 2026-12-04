@@ -2,6 +2,7 @@ import { caseApps } from "@/components/cases/caseApps";
 import { AppBar } from "@/components/shell/AppBar";
 import { Icon } from "@/components/ui/Icon";
 import type { CaseStudy } from "@/content/caseStudies";
+import { fsClamp } from "@/lib/type";
 
 interface CaseHeaderProps {
   study: CaseStudy;
@@ -32,7 +33,7 @@ export function CaseHeader({ study, position, next }: CaseHeaderProps) {
           </div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 15, lineHeight: "22px" }}>{study.date}</div>
         </div>
-        <h1 style={{ margin: 0, maxWidth: 900, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(34px,4.6cqi,64px)", lineHeight: 1, letterSpacing: "-0.035em", textWrap: "balance" }}>{study.title}</h1>
+        <h1 style={{ margin: 0, maxWidth: 900, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(34, "4.6cqi", 64), lineHeight: 1, letterSpacing: "-0.035em", textWrap: "balance" }}>{study.title}</h1>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "10px 36px" }}>
           <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: headlineSize(study.headline.value), lineHeight: 0.86, letterSpacing: "-0.05em", textWrap: "balance" }}>{study.headline.value}</div>
           <div style={{ flex: "1 1 240px", minWidth: 0, maxWidth: 420, paddingBottom: 8, fontWeight: 700, fontSize: "clamp(18px,1.9cqi,22px)", lineHeight: 1.3 }}>{study.headline.label}</div>

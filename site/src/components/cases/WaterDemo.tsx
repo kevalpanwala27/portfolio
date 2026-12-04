@@ -3,6 +3,7 @@
 import { Icon } from "@/components/ui/Icon";
 import { useWaterQueue } from "@/hooks/useWaterQueue";
 import { formatCount } from "@/lib/chart";
+import { fs, lh } from "@/lib/type";
 
 const INK = "var(--kv-ink)";
 const CREAM = "#FFF6E6";
@@ -31,8 +32,8 @@ export function WaterDemo() {
               <span style={{ fontFamily: "var(--font-mono)", fontSize: 14 }}>today</span>
             </div>
             <div aria-live="polite" style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 52, lineHeight: "50px", letterSpacing: "-0.04em" }}>{formatCount(water.total)}</span>
-              <span style={{ fontWeight: 800, fontSize: 20 }}>ml</span>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(52), lineHeight: lh(52, 50), letterSpacing: "-0.04em" }}>{formatCount(water.total)}</span>
+              <span style={{ fontWeight: 800, fontSize: fs(20) }}>ml</span>
             </div>
             <div style={{ display: "flex", gap: 6 }}>
               <button type="button" onClick={() => water.add(250)} style={{ flex: "1 1 0", font: "inherit", fontSize: 14, fontWeight: 800, cursor: "pointer", minHeight: 46, padding: "0 4px", border: 0, borderRadius: "23px 23px 14px 14px", background: "var(--kv-ink)", color: "#FFF6E6", boxShadow: "0 4px 0 #2291CC" }}>+250 ml</button>
@@ -43,11 +44,11 @@ export function WaterDemo() {
           <div style={{ display: "flex", gap: 10 }}>
             <div style={{ flex: "1 1 0", minWidth: 0, background: "#DDF8EE", borderRadius: 20, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 2 }}>
               <span style={{ fontSize: 14, lineHeight: "18px", fontWeight: 600 }}>Saved in database</span>
-              <span aria-live="polite" style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 28, lineHeight: "32px", letterSpacing: "-0.03em" }}>{formatCount(water.saved)} ml</span>
+              <span aria-live="polite" style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 32), letterSpacing: "-0.03em" }}>{formatCount(water.saved)} ml</span>
             </div>
             <div style={{ flex: "1 1 0", minWidth: 0, background: water.waiting > 0 ? "#FFD23F" : "#FFFFFF", borderRadius: 20, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 2 }}>
               <span style={{ fontSize: 14, lineHeight: "18px", fontWeight: 600 }}>Waiting to sync</span>
-              <span aria-live="polite" style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 28, lineHeight: "32px", letterSpacing: "-0.03em" }}>{water.waitingLabel}</span>
+              <span aria-live="polite" style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 32), letterSpacing: "-0.03em" }}>{water.waitingLabel}</span>
             </div>
           </div>
           <div aria-live="polite" style={{ minHeight: 40, fontSize: 14, lineHeight: "20px", fontWeight: 600, color: "var(--kv-text)" }}>{water.message}</div>
