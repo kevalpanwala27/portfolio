@@ -1,0 +1,23 @@
+import type { CSSProperties, ReactNode } from "react";
+
+interface ChapterProps {
+  /** Anchor id. In-page links and the top navigation point at it. */
+  id: string;
+  background: string;
+  color?: string;
+  /** Vertical padding in px. */
+  paddingTop: number;
+  paddingBottom: number;
+  /** Layout of the inner container (flex direction, gap and so on). */
+  style?: CSSProperties;
+  children: ReactNode;
+}
+
+/** A full-width chapter band with the shared 1240px container and side padding. */
+export function Chapter({ id, background, color, paddingTop, paddingBottom, style, children }: ChapterProps) {
+  return (
+    <section id={id} style={{ background, color }}>
+      <div style={{ maxWidth: 1240, margin: "0 auto", padding: `${paddingTop}px clamp(16px,4cqi,32px) ${paddingBottom}px`, ...style }}>{children}</div>
+    </section>
+  );
+}

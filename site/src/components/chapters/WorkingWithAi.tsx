@@ -1,0 +1,89 @@
+import { PermissionsPanel } from "@/components/ai/PermissionsPanel";
+import { Chapter } from "@/components/ui/Chapter";
+import { ChapterBadge } from "@/components/ui/ChapterBadge";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Icon } from "@/components/ui/Icon";
+import { range } from "@/lib/chart";
+
+export function WorkingWithAi() {
+  return (
+    <Chapter id="ai" background="var(--kv-ink)" color="#FFF6E6" paddingTop={96} paddingBottom={104} style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 18, paddingBottom: 20 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <ChapterBadge bg="#FF6B57" shade="#C63E2C"><Icon size={28} stroke="var(--kv-ink)" strokeWidth={2.2}><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6L12 3z" /><path d="M9 12l2.2 2.2L15 10" /></Icon></ChapterBadge>
+          <Eyebrow color="#FFD23F">Settings · Permissions · how I work with AI</Eyebrow>
+        </div>
+        <h2 style={{ margin: 0, maxWidth: 1040, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(44px,6.8cqi,100px)", lineHeight: 0.93, letterSpacing: "-0.04em", textWrap: "balance" }}>Agents can read production. <span style={{ color: "#FF6B57" }}>Guard scripts refuse their writes.</span></h2>
+        <p style={{ margin: 0, maxWidth: 640, fontSize: "clamp(19px,1.9cqi,24px)", lineHeight: 1.4, color: "var(--kv-pale)" }}>I build with AI coding agents every day. So I built the brakes first.</p>
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch", gap: 24 }}>
+        <PermissionsPanel />
+        <div style={{ flex: "1 1 340px", minWidth: 0, display: "flex", flexDirection: "column", gap: 24 }}>
+          <div style={{ flex: "1 1 auto", background: "#FFD23F", color: "var(--kv-ink)", borderRadius: 44, padding: "22px 28px 26px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 24px" }}>
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(128px,15cqi,208px)", lineHeight: 0.82, letterSpacing: "-0.06em" }}>2</span>
+            <span style={{ flex: "1 1 180px", minWidth: 0, display: "flex", flexDirection: "column", gap: 4 }}>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 30, lineHeight: "32px", letterSpacing: "-0.03em" }}>guard scripts</span>
+              <span style={{ fontSize: 17, lineHeight: "24px", fontWeight: 600 }}>run before an agent's tool call. Reads pass. Writes are refused.</span>
+            </span>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+            <div style={{ flex: "1.2 1 170px", minWidth: 0, boxSizing: "border-box", background: "#FF6B57", color: "var(--kv-ink)", borderRadius: 40, padding: "22px 24px", display: "flex", flexDirection: "column", gap: 8 }}>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(64px,7cqi,92px)", lineHeight: 0.88, letterSpacing: "-0.05em" }}>306</span>
+              <span style={{ fontSize: 16, lineHeight: "22px", fontWeight: 700 }}>They block all 306 write operations of one analytics tool, and refuse unknown operations by default.</span>
+            </div>
+            <div style={{ flex: "1 1 140px", minWidth: 0, boxSizing: "border-box", background: "#FFF6E6", color: "var(--kv-ink)", borderRadius: 40, padding: "22px 24px", display: "flex", flexDirection: "column", gap: 8 }}>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(64px,7cqi,92px)", lineHeight: 0.88, letterSpacing: "-0.05em" }}>51</span>
+              <span style={{ fontSize: 16, lineHeight: "22px", fontWeight: 700 }}>test cases keep the guards honest</span>
+            </div>
+          </div>
+          <div style={{ fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>Note: the guards check each command before it runs. They do not replace read-only credentials.</div>
+        </div>
+      </div>
+      <div style={{ background: "#B79CFF", color: "var(--kv-ink)", borderRadius: 48, padding: "clamp(22px,3.4cqi,44px)", boxShadow: "0 8px 0 #7F5FD6", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "26px 52px" }}>
+        <div style={{ flex: "1 1 380px", minWidth: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+          <Eyebrow as="div">The lesson</Eyebrow>
+          <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(34px,4.6cqi,64px)", lineHeight: 0.96, letterSpacing: "-0.04em" }}>42 tests passed. Then 17 of 17 writes got through.</h3>
+        </div>
+        <ol style={{ flex: "1 1 380px", minWidth: 0, listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10, fontSize: 17, lineHeight: "24px", fontWeight: 600 }}>
+          <li style={{ background: "#FFF6E6", borderRadius: "24px 24px 16px 16px", padding: "14px 18px" }}>My first version passed 42 tests I wrote by hand.</li>
+          <li style={{ background: "#FFF6E6", borderRadius: "24px 24px 16px 16px", padding: "14px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
+            <span>Then I asked an agent to attack it, and 17 of 17 writes got through.</span>
+            <span role="img" aria-label="17 squares, one for each write that got through." style={{ display: "flex", gap: 4 }}>
+              {range(17).map((i) => (
+                <span key={i} style={{ flex: "1 1 0", height: 20, borderRadius: "5px 5px 3px 3px", background: "#FF6B57" }} />
+              ))}
+            </span>
+          </li>
+          <li style={{ background: "var(--kv-ink)", color: "#FFF6E6", borderRadius: "24px 24px 16px 16px", padding: "14px 18px" }}>I rebuilt it to allow a short list and refuse everything else.</li>
+        </ol>
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+        <div style={{ flex: "1.3 1 340px", minWidth: 0, boxSizing: "border-box", background: "var(--kv-panel)", borderRadius: 40, padding: "24px 28px", display: "flex", flexDirection: "column", gap: 10 }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "clamp(72px,8cqi,104px)", lineHeight: 0.88, letterSpacing: "-0.05em", color: "#3DDBA5" }}>41</span>
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 28, letterSpacing: "-0.02em" }}>handoff notes</span>
+          </div>
+          <div style={{ fontSize: 17, lineHeight: "24px" }}>saved from my sessions between 1 Sep and 30 Oct 2026, so the next session starts where the last one stopped.</div>
+          <div style={{ fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>Note: the notes are written by the agent during my sessions. I review and keep them.</div>
+        </div>
+        <div style={{ flex: "1 1 300px", minWidth: 0, boxSizing: "border-box", background: "#5CC8FF", color: "var(--kv-ink)", borderRadius: 40, padding: "24px 28px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }}>
+          <Eyebrow as="div">On my own project, untold</Eyebrow>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "14px 28px" }}>
+            <span style={{ display: "flex", flexDirection: "column" }}>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 68, lineHeight: 0.9, letterSpacing: "-0.05em" }}>7</span>
+              <span style={{ fontWeight: 700, fontSize: 16, lineHeight: "22px" }}>project agents</span>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column" }}>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 68, lineHeight: 0.9, letterSpacing: "-0.05em" }}>4</span>
+              <span style={{ fontWeight: 700, fontSize: 16, lineHeight: "22px" }}>commands</span>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column" }}>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 68, lineHeight: 0.9, letterSpacing: "-0.05em" }}>6</span>
+              <span style={{ fontWeight: 700, fontSize: 16, lineHeight: "22px" }}>skills</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </Chapter>
+  );
+}

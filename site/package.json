@@ -1,0 +1,36 @@
+{
+  "name": "site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:parity": "node scripts/check-parity.mjs",
+    "check:cases": "node scripts/check-cases.mjs",
+    "test:live": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-live.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "qa": "node scripts/qa.mjs && node scripts/qa-pages.mjs",
+    "check": "export NEXT_TELEMETRY_DISABLED=1 && npm run lint && npm run typecheck && npm run build && npm run check:parity && npm run check:cases && npm test && npm run test:e2e"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  }
+}

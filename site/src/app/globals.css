@@ -1,0 +1,244 @@
+/* Almost all styling is inline on the components, as in the design.
+   This file holds what cannot be inline: fonts, page defaults, keyframes and focus. */
+
+:root {
+  /* The scale the site is drawn at. 1 on phones, smaller on wide screens (see the media rule below). */
+  --kv-zoom: 1;
+  /* The design's font stacks. The next/font variables come from layout.tsx. */
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: var(--font-figtree), Figtree, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--kv-ink);
+}
+
+a {
+  color: var(--kv-ink);
+}
+
+a:hover {
+  color: var(--kv-primary);
+}
+
+/* The first screen of the home page, on laptop and desktop: nothing is cut off at the bottom edge.
+   On a short window the hero fills the window exactly and the "where I've worked" strip starts below it.
+   On a tall window the hero and the strip together fill the window, the strip resting on the bottom edge.
+   60px is the pinned bar. Lengths are divided by the scale because <body> is drawn smaller. */
+@media screen and (min-width: 1000px) {
+  .kv-hero-main {
+    min-height: calc(100svh / var(--kv-zoom) - 60px);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1304px !important; /* the same width as before: 1240 of content plus the side padding */
+  }
+}
+
+@media screen and (min-width: 1000px) and (min-height: 848px) {
+  .kv-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh / var(--kv-zoom) - 60px);
+  }
+
+  .kv-hero-main {
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+}
+
+/* Short laptop windows: the hero tightens in two steps so it still fits above the bottom edge. */
+@media screen and (min-width: 1000px) and (max-height: 765px) {
+  .kv-hero-main {
+    padding-top: 20px !important;
+    padding-bottom: 28px !important;
+  }
+
+  .kv-hero-copy {
+    gap: 16px !important;
+  }
+}
+
+@media screen and (min-width: 1000px) and (max-height: 699px) {
+  .kv-hero-main > * {
+    zoom: 0.88;
+  }
+}
+
+/* The bar at the top of every page stays pinned while the page scrolls. */
+.kv-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* a hairline under the bar, drawn as a shadow so the bar keeps its height */
+  box-shadow: 0 1px 0 rgba(255, 246, 230, 0.2);
+}
+
+/* Home page chapter links: inside the pinned bar when there is room, in their own row under it when there is not. */
+.kv-topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0 24px;
+}
+
+.kv-chapters-row {
+  display: none;
+}
+
+@container (max-width: 860px) {
+  .kv-topbar-links {
+    display: none;
+  }
+
+  .kv-chapters-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 14px;
+    padding: 6px clamp(16px, 4cqi, 32px) 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+/* Anchored chapters and case studies stop a little below the pinned bar (60px tall).
+   Links and buttons get the same margin, so keyboard focus is never scrolled under the bar. */
+[id],
+a,
+button {
+  scroll-margin-top: 84px;
+}
+
+/* A whole chapter lands flush under the pinned bar, so no sliver of the chapter above shows between them.
+   (2px less than the bar, so rounding never leaves a hairline.) */
+main > section[id] {
+  scroll-margin-top: 58px;
+}
+
+/* Two rings, so focus shows on the cream, yellow and indigo backgrounds alike. */
+:focus-visible {
+  outline: 3px solid var(--kv-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #ffd23f !important;
+}
+
+/* On laptop and desktop screens the whole site is drawn at 80%: at full size the type read as oversized
+   next to other sites at a browser zoom of 100%. Phones and small tablets keep full size. One number to tune. */
+@media screen and (min-width: 1000px) {
+  :root {
+    --kv-zoom: 0.8;
+  }
+
+  body {
+    zoom: var(--kv-zoom);
+  }
+
+  /* The focus ring keeps its full 3px on screen at the smaller scale. */
+  :focus-visible {
+    outline-width: 3.75px;
+    outline-offset: 3.75px;
+    box-shadow: 0 0 0 3.75px #ffd23f !important;
+  }
+}
+
+@keyframes kvpulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes kvring {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Nothing moves for people who ask for less motion: no animation, no transition, and jumps where there would be glides. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Shared by every page ---------- */
+
+/* Hidden until it gets keyboard focus, then it sits above the page. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 22px 22px 14px 14px;
+  background: #ffd23f;
+  color: var(--kv-ink);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- The chart that reshapes on a narrow page ----------
+   Each page's outer wrapper is a size container, so this follows the page width. */
+
+/* Stage timeline (ChatTimeline). */
+.kv-timeline {
+  min-width: 560px;
+}
+
+.kv-timeline-short {
+  display: none;
+}
+
+@container (max-width: 700px) {
+  .kv-timeline {
+    min-width: 0;
+  }
+}
+
+@container (max-width: 580px) {
+  /* the model block is too narrow for "4 · model writes SQL · 29 s": show the number, the legend has the rest */
+  .kv-timeline-full {
+    display: none;
+  }
+
+  .kv-timeline-short {
+    display: inline;
+  }
+}
+
+/* ---------- Paper ---------- */
+
+@media print {
+  body,
+  #top {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* navigation, the status bar strip, the footer and buttons stay on the screen */
+  .no-print,
+  .skip-link {
+    display: none !important;
+  }
+}
