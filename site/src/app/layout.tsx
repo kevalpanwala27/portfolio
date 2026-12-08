@@ -53,6 +53,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <a href="#content" className="skip-link">Skip to content</a>
         {children}
+        {/* Page-view counts from Vercel Web Analytics, without cookies. Added by hand so the site keeps no dependency beyond Next and React. Only on Vercel, where the script is served from this site's own address; a local build has nowhere to load it from. */}
+        {process.env.VERCEL ? (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}" }} />
+            <script defer src="/_vercel/insights/script.js" />
+          </>
+        ) : null}
       </body>
     </html>
   );
