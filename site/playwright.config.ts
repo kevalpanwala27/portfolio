@@ -3,7 +3,8 @@ import { defineConfig } from "@playwright/test";
 // End-to-end tests: `npm run test:e2e`.
 // They run in the installed Google Chrome (Playwright's own browsers are never downloaded) against a
 // production build that this config builds and starts on port 3210, then stops.
-const PORT = 3210;
+// E2E_PORT moves it to another port, for when 3210 is in use by a copy of the site that someone is looking at.
+const PORT = Number(process.env.E2E_PORT) || 3210;
 
 export default defineConfig({
   testDir: "tests/e2e",

@@ -25,6 +25,16 @@ export const paletteCss: string = [
   ...palettes.slice(1).map((palette) => `html[data-kv-colour="${palette.name}"]{${declarations(palette.vars)}}`),
 ].join("");
 
+/**
+ * The footer names the colour of this visit. All ten names are in the markup; these rules show the one that
+ * matches. With JavaScript off there is no attribute: the first name shows and the "reload" hint does not.
+ */
+export const paletteLabelCss: string = [
+  ".kv-colour-name{display:none}",
+  `${[`html:not([data-kv-colour]) .kv-colour-name[data-colour="${defaultPalette.name}"]`, ...palettes.map((palette) => `html[data-kv-colour="${palette.name}"] .kv-colour-name[data-colour="${palette.name}"]`)].join(",")}{display:inline}`,
+  "html:not([data-kv-colour]) .kv-colour-hint{display:none}",
+].join("");
+
 const themeColours = JSON.stringify(Object.fromEntries(palettes.map((palette) => [palette.name, palette.vars.primary])));
 
 /** Runs in <head>, before anything is drawn, so the page never flashes the default colour first. */

@@ -9,6 +9,10 @@ export const links = {
   resume: "/resume",
   /** The list of all seven case studies. */
   work: "/work",
+  /** The list of blog posts. */
+  blog: "/blog",
+  /** Where the posts are first published. */
+  medium: "https://medium.com/@kapanwala24",
   linkedin: "https://www.linkedin.com/in/kevalpanwala",
   github: "https://github.com/kevalpanwala27",
   x: "https://x.com/PanwalaKeval",

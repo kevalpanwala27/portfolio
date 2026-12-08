@@ -23,7 +23,10 @@ Voice: first person, plain, specific, a little dry. No hype words.
 - Direction line (small, near the role line): Targeting AI Engineer and Forward Deployed Engineer roles.
 - Sub: One year as a core engineer on NutriScan, an AI nutrition app on iOS, Android and Apple Watch in
   12 languages. Before that, he built and shipped a learning app alone as an intern.
+- Top bar links, in page order: NutriScan · Case studies · Blog · Working with AI · About, then "Email me".
 - Actions: "Email me" (mailto:kapanwala24@gmail.com) and "Read my resume".
+- Phone home screen, under the eight apps: three shortcuts to chapters further down, Notes (chapter 7b) ·
+  Files (chapter 11a) · Settings (chapter 13). Notes is a shortcut, not a ninth app.
 - Links: LinkedIn linkedin.com/in/kevalpanwala · GitHub github.com/kevalpanwala27 · X x.com/PanwalaKeval.
 - Live line: Latest release: NutriScan 1.10.9 on 3 Dec 2026 (from the App Store, checked hourly).
 - "Where I've worked" strip: one line of names under the hero, newest first, as text (never draw a logo), with a
@@ -48,18 +51,18 @@ Rules for this chapter: proof only, no adjectives about himself. Each tile is a 
 holds the proof. Keep each tile to a label, the problem in a few words, and one proof line.
 
 1. **Build the feature, end to end.** Proof: Intermittent Fasting. The app screens, a Live Activity on iOS,
-   a foreground service on Android and a notification scheduler on the server that respects time zones.
-2. **Make it fast.** Proof: the AI chat's database reads went from 1.24 s to 0.04 s. Measured on my machine.
-   0.08 s with the safety check that ships. (Links to case study 7.)
+   a foreground service on Android and a fasting notification scheduler on the server that respects time zones.
+2. **Make it fast.** Proof: AI chat answers took a minute because of a slow model endpoint and database reads
+   that each made five network round trips. I fixed the endpoint and cut the round trips to three. (Links to case study 7.)
 3. **Find the bug nobody can reproduce.** Proof: a date that vanished only for users in Sydney.
    (Links to the Sydney case study.)
 4. **Put AI in the product, and test it.** Proof: AI chat features, a merged fix in the official ElevenLabs
-   Flutter SDK, and 1,800 replayed scan runs before one model change. (Links to chapters 10 and 11a.)
+   Flutter SDK, and 1,800 replayed scan runs that showed a faster change got fewer hard cases right. (Links to chapters 10 and 11a.)
 5. **Answer a business question with data.** Proof: a revenue sources dashboard and an ads review, built
    from the production database. (Links to chapter 11a.)
-6. **Ship it.** Proof: builds 96 to 234 on two stores, with review rejections and over-the-air patches handled.
+6. **Ship it.** Proof: 77 version bumps, builds 147 to 234, on two stores, with review rejections and over-the-air patches handled.
    (Links to chapter 11b. Label: Proof in Megaphone.)
-7. **Check that it worked.** Proof: three A/B tests. Two of them said "don't ship it". (Links to chapter 11b.)
+7. **Check that it worked.** Proof: three A/B tests. One said "don't ship it". One cost sign-ups and was too small to call. (Links to chapter 11b.)
 
 ## 3. My path
 
@@ -91,19 +94,23 @@ Every workplace is in the timeline, with dates from the LinkedIn profile (read 2
 Intro: NutriScan reads a photo of your meal and tells you what is in it. I joined in December 2025.
 I work on all four layers, usually on the same feature.
 
-Chapter number: 1,110 commits. Split: app 951 · server 84 · chat API 48 · cron 14 · gallery 6 · docs 6 · workers 1.
+Chapter number: 1,105 commits (pushed branches, merges left out). Split: app 948 · server 82 · chat API 48 · cron 14 ·
+gallery 6 · docs 6 · workers 1.
 
 Four layers (one tile each, 4 to 5 items):
 
-- **Flutter, the app:** Intermittent Fasting · Onboarding v2 · Home 2.0 · Progress, vitals and glucose
-  monitoring · paywall, referral and cancel flows.
-- **Swift and Kotlin, the native code:** 7 Android home-screen widgets and their iOS versions · fasting Live
-  Activity · voice meal logging on Apple Watch · two-way water sync with Apple Health and Health Connect ·
-  per-day heart-rate summing in Kotlin.
-- **FastAPI and Postgres, the backend:** meal-scan cancellation · image move from Firebase to Cloudflare R2 ·
-  discovery engine written in SQL · time-zone-aware notification scheduler · rate limiting and error alerting.
-- **LLM agents, the AI:** NutriBites chat features · agent backend with timeouts and a backup model ·
-  read-only SQL for model-written queries · voice assistant features · diet-plan prompt rules.
+- **Flutter, the app:** Intermittent Fasting · cancel flow and paywall · Vacation Mode and Home 2.0 · a faster
+  first health sync · Onboarding v2 and Progress, co-built.
+- **Swift and Kotlin, the native code:** 5 of the 6 live home-screen widgets, plus a water widget in testing ·
+  fasting Live Activity, and its Android foreground service · per-day health summaries in Kotlin and Swift ·
+  52% of the app's live Kotlin · a launch-crash fix on a teammate's Apple Watch app.
+- **FastAPI and Postgres, the backend:** discovery engine in SQL, with its tests · server side of the image move
+  to Cloudflare R2 · backend for the cancel screen, in one database call · fasting notifications that respect
+  each user's time zone · first version of meal-scan cancellation.
+- **LLM agents, the AI:** chat history with sessions, background answers, weekly limit · a faster model endpoint
+  and fewer database round trips · chat API trusts only the signed-in user's token, with tests ·
+  voice assistant: 12 of its 51 app tools, fixes for dropped calls · a live test of generated diet plans, and
+  prompt rules for real-food checks and three new goals.
 
 "One tap, four layers" process strip (6 steps, the water widget). A small "in testing" tag sits beside the heading:
 
@@ -116,70 +123,83 @@ Four layers (one tile each, 4 to 5 items):
 
 Beyond features (one number per tile):
 
-- 1,209 lint problems fixed by hand, plus 4,919 fixed automatically, with a check that blocks new ones.
+- 1,209 lint problems the auto-fixer could not handle, plus 4,919 fixed automatically, with a check that blocks new ones.
 - About 2.6M redundant analytics events found per month. Note: estimate from the audit before the fix.
-- 1.24 s to 0.04 s per database read in the chat assistant. Measured on my machine. 0.08 s with the safety
-  check that ships.
+- 5 round trips to 3 per database read in the chat assistant, on the server. The read-only check that ships
+  is 2 of the 3.
 - Every release: crash triage, store submission, A/B tests. Also Meta ad campaigns and the daily reels.
 
 ### 4b. Everything I shipped (a dense index; one short line each, grouped; this is the "release notes" of the year)
 
 In the app
-- Home 2.0: a home screen you can rearrange, with pinned macro widgets, a Today's Count gauge and a fibre trend.
-- Intermittent Fasting, end to end: timers, targets, streaks, weekly charts, a Live Activity on iOS and a
-  foreground service on Android.
-- Water: two-way sync with Apple Health and Health Connect, and custom amounts. A home-screen widget is in
-  testing, not yet released.
-- Progress: readiness score, micronutrient coverage, streaks, a BMI card and monthly comparisons.
-- Health monitoring: heart rate, wrist temperature and other vitals, plus blood-glucose logging with consent.
-- Body measurements tracking, and a Units page for metric, imperial or a custom mix.
-- Vacation Mode: pause auto-logging, with a calendar and a banner.
-- Onboarding v2: new flow with animations, a plan reveal and full-funnel analytics.
-- Paywall and subscriptions: plan cards, exit offer, scratch-card offer, a real diet-plan preview for free users.
-- Cancel flow: a progress screen built from the user's own data, shown before they leave.
-- Referral: codes, deep links, share messages in 12 languages.
-- Club: weekly leaderboard screen, a "vs" comparison card, sharing, and a privacy toggle.
-- Meal scan: cancel with confirmation, zoom controls and label autofocus on a teammate's camera screen, and
-  Vegetable, Bakery and Microwave categories.
-- Meal tools: copy a meal to up to 5 days at once, filters, favourites search, sodium and fibre tracking.
-- Health report: weight journey chart, weekly trends, net calories.
-- Email sign-in with a one-time code, with throwaway email addresses blocked.
-- Store rating prompt that follows both stores' rules, with 27 tests.
-- Deep links for 18+ paths, Siri suggestions, and notifications that open the right tab.
-- Light and dark theme, one shared family of bottom sheets, and layouts for tablets, small phones and normal phones.
-- Data export request screen and a redesigned account-deletion flow.
-- Maintenance screen that remembers visitors and tells them when the app is back.
+- Intermittent Fasting: End to end: timers, targets, streaks, weekly charts, a Live Activity on iOS and a foreground service on Android.
+- Discovery cards: The app side of my discovery engine: suggestion cards in fixed spots on Home, the meal screen and Progress, and a report of each card shown, used or dismissed.
+- Cancel flow: A progress screen built from the user's own data, shown before they leave, then a reason step and an offer.
+- Paywall: Plan cards, a scratch-card offer, an exit offer started by a teammate, and a real diet-plan preview for free users.
+- Vacation Mode: Pause auto-logging, with a calendar and a banner.
+- Home 2.0: A home screen you can rearrange, with pinned macro widgets, a Today's Count gauge and a fibre trend.
+- Recommended calories: Rows on Home that suggest calories for each meal slot, with tap to log.
+- Onboarding v2: Co-built with a teammate, who wrote the first flow, its animations and the plan reveal. I built most of the paywall screens, reworked the flow and added about half of the funnel analytics.
+- Coach marks: A reusable spotlight and a first-scan hint that walk a new user to their first scan.
+- Progress: Co-built with a teammate. My parts: readiness score, micronutrient coverage, a BMI card, and weekly and monthly comparison cards.
+- Health monitoring: Co-built with a teammate. I rebuilt the vitals side (heart rate, HRV, blood oxygen, breathing rate and body temperature) to read Apple Health and Health Connect on demand, and built its shared chart.
+- Water: Two-way sync with Apple Health and Health Connect on a teammate's water tracker, and a quick-add button that remembers your last custom amount. A home-screen widget is in testing, not yet released.
+- Body measurements: Tracking, and a Units page for metric, imperial or a custom mix.
+- Memories: A daily "Ask Yourself" question card on Home that builds up a profile of the user.
+- Meal detail sheets: Meal feedback, edit macros, refresh meal, missing-item suggestions with units, and the short video shown while a scan runs.
+- Referral: On a teammate's referral system: the referral-code step in onboarding, share messages in 12 languages and the referral card.
+- Club: The weekly leaderboard screen, built on an earlier one by a teammate, a "vs" comparison card on Home, and a toggle to hide your profile from the ranking.
+- Meal scan: Cancel with confirmation, zoom controls and label autofocus on a teammate's camera screen, and Vegetable, Bakery and Microwave categories.
+- Meal tools: Copy a meal to up to 5 days at once, filters, favourites search, sodium and fibre tracking.
+- Health report: Weight journey chart and weekly trend tiles. Calories burned on the Home calorie ring.
+- Email sign-in: On phones: I took a teammate's web-only one-time-code flow and made it work on iOS and Android, with a switch between phone and email, and throwaway addresses blocked.
+- Store rating prompt: Built around both stores' rules, with 34 tests.
+- Deep links: A tested catalogue of 23 destinations, and notifications that open the right tab.
+- Themes and layouts: Light and dark theme (with a teammate), one shared way of opening bottom sheets across the app, and layouts for tablets, small phones and normal phones.
+- Account deletion: A dialog that explains why deletion is blocked, a billing reminder sheet and a reworked confirmation dialog, on a teammate's deletion page. I also polished a teammate's data-export request screen.
+- Maintenance screen: It remembers visitors and tells them when the app is back.
+- Feedback phone number: An optional phone number in feedback, with a country picker and validation.
+- A/B experiments: Three tests, built in the app: the new logging hub, a paywall before sign-in on Android, and the referral screen.
 
 On the phone itself (native)
-- 7 Android home-screen widgets in Kotlin and their iOS versions in Swift.
-- Fasting Live Activity on iOS.
-- Apple Watch (extending a teammate's app): Today slide, voice meal logging, fasting screen, a launch-crash fix.
-- Fixes for platform crashes on both systems.
+- Home-screen widgets: On Android (Kotlin) and iOS (Swift). I wrote five of the six that are live and a teammate added the sixth, Quick Scan. A seventh, for water, is mine and in testing.
+- Live Activity: Fasting Live Activity on iOS, and the foreground service that keeps the fasting timer running on Android.
+- Health summaries: Per-day heart-rate and vitals summaries in Kotlin and Swift, so a month of raw readings never crosses to the app. 52% of the app's live Kotlin is mine, and 60% of the Health Connect bridge file.
+- Apple Watch: On a teammate's Apple Watch app: a launch-crash fix on watchOS 27, paid-access gating, a restyled Today slide and fasting screen, and fixes so a voice meal log is not lost or logged twice.
+- Crash fixes: Crash fixes in native code on both systems: an out-of-memory crash in the Health Connect reader, an Apple Watch launch crash, a dead camera shutter on iOS, and an Android guard for Health Connect and billing crashes.
 
 In the AI chat (NutriBites)
-- Chat history with sessions, follow-up questions and attachments.
-- A chat that keeps going when you switch apps.
-- A weekly limit for free users with an upgrade card.
-- Answers about glucose, vitals, water, weight and body measurements.
-- A voice assistant that no longer drops the call when the phone locks.
+- Chat history: With sessions, and a follow-up chip you can tap.
+- Background chat: A chat that keeps going when you switch apps.
+- Weekly limit: For free users, with an upgrade card.
+- Faster answers: Found that a slow model endpoint caused the minute-long answers and changed the default, then cut each database read from five network round trips to three.
+- Backup model: When the first model fails to start its answer, the chat now falls through to the backup model, with the cached system prompt restored.
+- Signed-in user only: The chat API takes the user from the verified sign-in token, so a request naming another user is refused. With tests.
+- Attachments: Moved chat attachment storage on the server from Firebase to Cloudflare R2, and fixed an out-of-memory crash when attaching files.
+- Health answers: Answers about glucose, vitals, water, weight and body measurements.
+- Voice assistant: 12 of its 51 app tools. The screen now stays awake during a call, so auto-lock no longer cuts it off, and I fixed four other causes of dropped or silent calls.
+- Diet-plan evaluation: A live test that generates real plans for 48 profiles and checks each against targets worked out independently and against safety rules.
 
 On the servers
-- Meal data export as a CSV file, sent by email.
-- Presigned image uploads to Cloudflare R2, with server-side image compression.
-- A discovery engine in SQL that decides which card a user sees next, with rate limits and tests.
-- A fasting notification scheduler that respects each user's time zone, and a glucose check reminder.
-- Push notification templates in 12 languages.
-- Error alerts across three services, then a pass to stop them flooding.
-- A rate limit per IP address and tighter security on the public gallery.
-- A check that blocks throwaway email addresses.
+- Discovery engine: Built in four layers: SQL rules, a server client, a rate-limited API endpoint and the app cards, with SQL and unit tests. 7,049 lines, all mine.
+- Cancel screen backend: The endpoint behind the cancel flow. It loads from one database call, because one new connection cost about 2.2 s on our servers.
+- Image uploads: Presigned uploads to Cloudflare R2, and image compression on the server for the photos it uploads.
+- Fasting notifications: A fasting notification scheduler with quiet hours in each user's time zone, and a glucose check reminder.
+- Maintenance recall: The server records who saw the maintenance screen, and a scheduled job tells them in 12 languages when the app is back.
+- Server SQL: Over a quarter of the live SQL in the main server is mine, in 27 files that are all mine.
+- Meal data export: The first version: the request handler, a one-a-day limit and the email flow. A teammate later rebuilt the file formats.
+- Push templates: Wrote the 12-language templates for the fasting, subscription, billing, referral, export, vacation, daily-summary and maintenance pushes.
+- Error alerts: Added error alerts at failure points across three services, then a pass to stop them flooding.
+- Rate limit: A per-IP rate limit on the public gallery endpoints, and tighter access checks there. A teammate hardened both the same day.
+- Email check: A check that blocks throwaway email addresses.
 
 Quality
-- Added Vietnamese and took the app to 12 languages, with a translation style guide and a check that fails the
-  build when a language is missing a line.
-- A check before every commit, and a pipeline that runs the tests on every change.
-- Android updated to target SDK 36 for Play Store rules.
-- About 100 version bumps and store releases.
-- Developer docs for deep links, remote config and onboarding.
+- 12 languages: Added Vietnamese and took the app to 12 languages, with a translation style guide and a check that fails the build when a language is missing a line.
+- Checks: A check before every commit, and a pipeline that runs the tests on every change.
+- Maestro flows: Wrote 44 of the 68 end-to-end test flows, about three quarters of the flow lines.
+- Android SDK 36: Android updated to target SDK 36 for Play Store rules.
+- Releases: 77 version bumps, builds 147 to 234.
+- Developer docs: For deep links and remote config.
 
 ### 4c. Short stories (small tiles, one number each)
 
@@ -187,7 +207,7 @@ Quality
   database call, not several in parallel.
 - 83 files. An app-wide smoothness pass, checked by hand on a real Android phone, 24 checks, before it
   shipped.
-- 27 tests. The store rating prompt, covering every way the sheet can close. It replaced a prompt that broke
+- 34 tests. The store rating prompt, covering every way the sheet can close. It replaced a prompt that broke
   both stores' rules.
 - 3 down to 1. Subscription offers were fetched 3 times on every app open.
 - 5 days. Copy one meal to as many as five dates in one go.
@@ -199,12 +219,13 @@ Live tile: NutriScan 1.10.9, released 3 Dec 2026. The app is rated 4.6 on the US
 as of 4 Dec 2026.
 Note: that is the app's rating, the work of the whole team.
 
-Credit line (small): I'm one of the core engineers. The meal-scan and diet-plan engines, the camera and the
-watch app's first version are my teammates' work.
+Credit line (small): I'm one of the core engineers. Over 40% of the app code written since I joined is mine,
+measured with git blame on the released code, tests and generated files left out. The meal-scan and diet-plan
+engines, the camera, the water tracking screens and the watch app's first version are my teammates' work.
 
 ## 5. How I work, measured (REMOVED 2026-12-04)
 
-Removed at Keval's request. The Habits app in the hero phone keeps the short version: 277 of 363 active days, peak
+Removed at Keval's request. The Habits app in the hero phone keeps the short version: 276 of 363 active days, peak
 month, peak hours, longest streak, busiest day. Its button now reads "See what I shipped" and goes to the release
 notes in chapter 4.
 
@@ -251,7 +272,7 @@ Each has: tag, title, headline number, what happened, cause, fix, proof. Cases 1
    - What: for people whose watch records heart rate every few seconds, the Android app crashed about 15 s
      after every launch.
    - Cause: the app pulled 30 days of raw readings into memory in one message. That can be 1.3 million samples.
-   - Fix: sum the readings per day in Kotlin. About 30 day rows cross to the app, not 1.3 million samples.
+   - Fix: summarise the readings per day in Kotlin. About 30 day rows cross to the app, not 1.3 million samples.
    - Proof: peak memory fell to between 49 and 164 MB. All 6 vitals matched an independent calculation.
    - Note: tested on Android 16 and 17 emulators with generated data.
 5. **Cancelling an AI scan that runs on another server** · FastAPI, Postgres · headline "2 checkpoints"
@@ -259,8 +280,9 @@ Each has: tag, title, headline number, what happened, cause, fix, proof. Cases 1
    - Fix: two layers. If the scan is on this server, stop it at once so no more AI tokens are spent. Always
      write a "cancelled" flag to the database, which the scan checks before the costly model call and before
      saving.
-   - Result: no half-finished meal in the user's history. Rows already created are cleaned from 5 tables.
-   - Server side built in one day, 3 Apr 2026. The app's confirm dialog followed on 7 Apr.
+   - Result: in my version, rows already created were removed from 5 tables. A teammate later changed this to
+     hide the scan instead.
+   - Server side and the app's cancel action built in one day, 3 Apr 2026. The confirm dialog followed on 7 Apr.
 6. **When Notion slowed down, so did we** · Python · headline "5 calls"
    - What: on 1 Oct 2026 Notion's API slowed down. Feedback replies, which read from Notion, hung. Features
      that have nothing to do with Notion timed out on the same server: food search and location lookup.
@@ -272,28 +294,55 @@ Each has: tag, title, headline number, what happened, cause, fix, proof. Cases 1
    - Honest detail: that second change, a fix to the location lookup, treated a symptom. I reverted it the
      next day and moved two more blocking endpoints off the main loop.
 
-7. **Why the AI chat took a minute to answer** · FastAPI, Postgres, LLM agents · headline "1.24 s to 0.04 s"
+7. **Why the AI chat took a minute to answer** · FastAPI, Postgres, LLM agents · headline "5 round trips to 3"
    - What: on our test server, two NutriBites answers took 54 s and 66 s.
    - How I found it: I read the traces step by step, timing every stage of one answer.
    - Cause 1: the AI model's endpoint. Its three calls, two for planning and one that writes SQL, took 36.9 s
      of the 53.9 s. The same request took 2.2 to 3.7 s through one endpoint and 5.9 to 27.5 s through the
      other, 6 runs each.
-   - Cause 2: database reads ran one after another: 3 queries and 4 fetches added 6.2 s.
+   - Cause 2: database reads ran one after another: 3 queries and 4 fetches added 6.2 s. Each read made five
+     network round trips, 1.24 s on the test server.
    - Ruled out: the model's "thinking" setting. I measured it and it made no difference.
-   - Fix: fetch what every heavy question needs once, at the start of the request. One round trip per read.
-     The planned-meal read became one SQL statement. Known questions skip the slow step where the model writes SQL.
-   - Proof: 1.24 s to 0.04 s per database read, and 0.47 s to 0.04 s for the planned-meal read. Note: measured
-     on my machine; the live server keeps a read-only safety check that costs more.
-   - Also in this work: timeouts with a backup model, and a database connection that can only read.
+   - Fix: use the faster model endpoint by default. Fetch what every heavy question needs once, at the start of
+     the request. Fewer round trips per read. The planned-meal read became one SQL statement. Known questions
+     skip the slow step where the model writes SQL.
+   - Proof: on the server each read made 5 round trips before and 3 after, with the read-only check that ships.
+     On my machine a read then took 0.04 s, or 0.08 s with the check. Note: the server was not timed after the
+     change.
+   - Later: two weeks later I made the chat fall through to the existing backup model when the first model fails
+     to start its answer. The read-only check and the backup model were already there; I removed the check to save round trips, review caught it,
+     and I put it back the same morning.
    - Dates: 10 and 11 Sep 2026.
    - This case should get a simple visual: a timeline bar of one 54 s answer split into its stages
      (model 29 s is the largest block), drawn with CSS boxes. Stage values: start 1.3 s · planner 1.5 s ·
      query 1.2 s · model writes SQL 29 s · query 1.3 s · planner again 6.4 s · 3 queries and 4 fetches 6.2 s ·
      answer 5 s · save 0.9 s. Note: stages rounded, from one trace of 53.9 s.
 
+## 7b. Notes: the blog (added 2026-12-07; sits between the case studies and Ostello)
+
+- Chapter label: Notes · the blog. Headline: Some fixes need more room.
+- Sub: Longer notes on problems from my work, including the parts that went wrong.
+- One card for the newest post: its date and reading time, title, the line under the title, its topics,
+  "Read the post" (opens the post on this site) and "Also on Medium". Beside them, "In this post": the post's own
+  headings, each a link to that part of the post.
+- With more than one post: up to three earlier posts as small cards under it (date, reading time, title, the line
+  under the title), then "All N posts" to the list on /blog.
+- The post shown today, the only one published:
+  - 7 Dec 2026 · 5 min read · topics: AI chat · Postgres · Performance.
+  - Title: Thirteen seconds of our AI chat had nothing to do with AI
+  - Line under the title: What I learned making a chat that writes its own SQL faster, including the one line I
+    shouldn't have deleted.
+  - In this post: 1 How a question turns into an answer · 2 A slow read with no AI in it · 3 Then the round trips ·
+    4 The line I deleted · 5 My clever fix, and the simple one · 6 The bug I shipped in the fix ·
+    7 What I'm still not sure about.
+  - It is the long form of case study 7 (the AI chat).
+- Rule: a post's title, the line under it and its body are Keval's words from the .md file in his blog folder,
+  shown exactly as written. Nothing in them is reworded here or on the site (`npm run check:posts` compares them).
+  Only published posts are shown.
+
 ## 8. Quote (quiet chapter)
 
-REMOVED 2026-12-04 until the quote arrives (Keval). Was: a quote from Nesan · Software Engineer, NutriScan.
+REMOVED 2026-12-04 until the quote arrives (Keval). Was: a quote from a teammate.
 
 ## 9. Ostello (second full chapter, Jun to Sep 2025, intern, remote)
 
@@ -319,7 +368,8 @@ the Play Store and the App Store.
     encrypted peer chat. 12 languages.
   - Flutter, FastAPI, Supabase.
   - How it is built: I'm the product owner. Claude writes most of the code under my direction, and I run
-    every build and every database change myself.
+    every build and every database change myself. Two other developers have
+    written part of the app.
 - **Headtalk** · not launched yet
   - A calm self-help app: AI chat, mood check-ins, calming exercises, and a safety layer with helplines for
     each country.
@@ -332,20 +382,24 @@ the Play Store and the App Store.
 
 ## 11. How I work with AI
 
-Intro: I build with AI coding agents every day. So I built the brakes first.
+Intro: I build with AI coding agents every day, so I built brakes for them.
 
 - Headline idea: Agents can read production. Guard scripts refuse their writes.
 - 2 guard scripts run before an agent's tool call. Reads pass. Writes are refused.
-- They block all 306 write operations of one analytics tool, and refuse unknown operations by default.
+- One of them blocks all 306 write operations of our analytics connector. Both refuse anything they do not
+  recognise.
 - Note (small, in this chapter): the guards check each command before it runs. They do not replace read-only
   credentials.
-- 51 test cases keep the guards honest.
-- The lesson (give this its own tile): my first version passed 42 tests I wrote by hand. Then I asked an agent
-  to attack it, and 17 of 17 writes got through. I rebuilt it to allow a short list and refuse everything else.
-- 41 handoff notes saved from my sessions between 1 Sep and 30 Oct 2026, so the next session starts where
-  the last one stopped.
-- Agents test on devices: I set up an agent that drives the iOS simulator and the Android emulator.
-- On my own project, untold: 7 project agents, 4 commands and 6 skills.
+- 51 test cases keep the command guard honest.
+- The lesson (give this its own tile): the first version passed all 42 of its hand-written test cases. Then I
+  asked the agent to check it once more. Its attack suite got 17 of 17 writes through. It never
+  stripped quotes, so a wrapped command slipped past. I fixed that and made it open scripts, Makefiles
+  and npm scripts too.
+- 41 session notes saved between 1 Sep and 30 Oct 2026, 17 of them handoff notes, so the next session starts
+  where the last one stopped.
+- Agents test on devices: I use an agent that drives the iOS simulator and the Android emulator. I added its
+  device skills and updated its rules in our repo, and set it up on my own project.
+- On my own project, untold: 6 project agents, 4 commands and 6 skills.
 - Note: the notes are written by the agent during my sessions. I review and keep them.
 
 ## 11a. Reports and tools I build with Claude (a full chapter; pages my team opens and reads)
@@ -359,43 +413,47 @@ their contents, never invent a chart or a figure for them, and never show a reve
   - Revenue sources dashboard. Where paying users come from, by platform, country and channel. Built from
     the production database and the subscription platform, in 14 datasets, all read-only. Dec 2026.
   - Ads review. How many users the ads really bring, checked against our own database. Dec 2026.
-  - Daily business snapshot. One table a day from three systems. It reads all three and writes to none.
+  - Daily business snapshot. One table from three systems, made when I ask for it. It reads all three and
+    writes to none.
 - **Engineering studies**
   - Meal scan speed study. Where every second of a scan goes, measured read-only in production. Every claim
     is tagged as code, data or unverified. Nov 2026.
   - Before and after test (give this the largest tile in the chapter). I tested one speed-up before it could
-    ship: 300 stored scans replayed 3 times per version, 1,800 runs, plus 51 hard cases, with every database
-    write blocked. It was faster: 26.8 s to 16.4 s. But hard cases passing fell from 46 of 51 to 41 of 51.
-    It did not ship. Note: my tech lead set the goal and made the final call. I built the test and the page.
+    ship: 300 stored scans replayed 3 times per version, 1,800 runs, plus the team's 51 hard cases, with every
+    database write blocked. It was faster: 26.8 s to 16.4 s (median scan time, estimated end to end). But hard
+    cases passing fell from 46 of 51 to 41 of 51. It did not ship. Note: my tech lead set the goal, wrote the
+    51 hard cases and made the final call. I built the replay test and the page.
   - State-machine audit. Every feature that moves through states, reviewed by 11 agents with one area each,
     then a lead pass on every serious finding. My manager asked for it. Nov 2026.
 - **Design before code**
-  - Line: I draw the screen before I build it, from the app's real components.
+  - Line: I draw the screen before it is built, from the app's real components.
   - Five screens, as five small tiles: units settings · body measurements · new diet-plan goals ·
     calories-burned ring · Club post and comments.
 - **Content tooling**
   - Reels pipeline. Python tools render each reel: text goes where the shot is calm, cuts land on the beat,
-    and no clip is used twice. 500 clips in 25 batches.
+    and no clip was used twice in those 500. 500 reels rendered in 25 batches.
 
 ## 11b. Beyond the code: ads, experiments and releases (a short chapter: one row of four cards)
 
-Intro: I'm an engineer first. When the product needs its ads checked, a test read or a release pushed, I do that too.
+Intro: I'm an engineer first. When the product needs its ads checked, an A/B test built or a release pushed, I do
+that too.
 
 Shortened on 2026-12-04 at Keval's request. One fact per card, no charts:
 
-- **Tracking audit · Sep 2026.** 64% of Google and Apple sign-ups never sent the sign-up event. I checked what the
+- **Tracking audit · Sep 2026.** Google and Apple sign-ups, 64% of all sign-ups, never sent the sign-up event. I checked what the
   app really sent to the ad platform. Android purchases were counted twice. I turned the double count off.
-- **Experiments · three A/B tests.** Two of three tests said "don't ship it". The old logging button beat the new
-  hub: 34.3% of new users logged a meal, against 29.8%. A paywall before sign-in on Android cost about 12 points of
-  sign-ups, so we stopped it. The third test started in Nov 2026.
-- **Releases.** App Store and Play Console submissions. About 100 version bumps and store releases: build 96 to
-  build 234, version 1.5.6 to 1.10.9. Review rejections, policy forms and over-the-air patches included.
+- **Experiments · three A/B tests.** One test said "don't ship it". One cost sign-ups and was too small to call. The old logging button beat the new
+  hub: 34.3% of new users logged a meal, against 29.8%. In the week it ran, a paywall before sign-in on Android cost
+  about 12 points of sign-ups. Purchases were too few to call. The third test started in Nov 2026.
+- **Releases.** App Store and Play Console submissions. 77 version bumps, build 147 to build 234 (version 1.7.9
+  to 1.10.9), plus the store submissions that went with them. Review rejections, policy forms and over-the-air
+  patches included.
 - **Ads and reels.** I ran NutriScan's campaigns in Ads Manager. Budgets, targeting and the ad creatives. I also
   make NutriScan's daily Instagram reels. (Ad results are not shown. Add them only if NutriScan agrees.)
 
 ## 12. Quote (quiet chapter)
 
-REMOVED 2026-12-04 until the quote arrives (Keval). Was: a quote from Akash · Founder, NutriScan.
+REMOVED 2026-12-04 until the quote arrives (Keval). Was: a quote from the founder.
 
 ## 13. Skills and education
 
@@ -437,10 +495,27 @@ is not drawn anywhere: Python is already in the skills list from work.
 - Headline: Hiring an AI or Forward Deployed Engineer? Email me.
 - Sub: I can walk you through any of this live: a case study, how the widget works, or my agent setup.
 - kapanwala24@gmail.com · Read my resume · LinkedIn · GitHub · X.
+- Beside the email button, a small button: Copy address. After a tap it reads Copied for a moment (Not copied if
+  the browser refuses), and a screen reader is told "Email address copied." The email button stays the main action.
 
 ## Footer
 
-Keval Panwala · Software Engineer · Bengaluru · LinkedIn · GitHub · X · Resume · Back to top.
+On every page, on the dark ink band (2026-12-08; the canvas does not draw the footer):
+
+- Keval Panwala · Software Engineer · Bengaluru
+- This visit is painted in [the name of the base colour]. Reload for another. (The ten names are the labels in
+  design/tools/palettes.py: Indigo (the original), Cobalt blue, Midnight navy, Deep teal, Forest green, Charcoal,
+  Espresso brown, Burgundy, Plum, Royal purple. With JavaScript off the page is indigo and "Reload for another."
+  is not shown.)
+- Back to top
+- This site: NutriScan · Case studies · Blog · Resume. (The site adds "Home" first on every page except the home
+  page.)
+- Elsewhere: LinkedIn · GitHub · X · Medium
+- Contact: kapanwala24@gmail.com
+- The name once more, Keval Panwala, drawn as wide as the page in the visit's colour. It is decoration and is
+  hidden from screen readers.
+
+Not in the printed resume.
 
 ## Base colour (2026-12-04)
 
@@ -460,5 +535,63 @@ page. What a phone adds is a few labels of its own, which are not in the design:
 - App library: five notes show. Button: "Show all N release notes" / "Show five".
 - Reports: "Show the test results" / "Hide the test results". Skills: "Show all N groups" / "Show five groups".
 - The hero's "Open to:" line is not drawn on a phone (the line above the heading already says it).
+- Notes: the card keeps everything except "In this post", the list of the post's headings. On a post's own page
+  the "On this page" list is not drawn either, so the post starts on the first screen.
 
 Rules: site/src/app/globals.css, "The phone layout". Tablets and laptops are not affected.
+
+## Blog pages (2026-12-07, site only)
+
+The canvas draws the home page. The blog also has two kinds of page of its own on the site, drawn like the case
+pages (one app opened full screen):
+
+- `/blog`, the list. Label: Notes · the blog. Headline: Notes from my work. Sub: Longer pieces on problems I
+  worked on, including the parts that went wrong. Newest first. Then one card per post, the same card as on the home
+  page, and a last line: The posts are also on Medium: medium.com/@kapanwala24.
+- `/blog/<slug>`, one post, in yellow (the Notes app). Top: "Blog" (back to the list) and "Also on Medium"; the
+  label Notes with the topics; the date and reading time; the title; the line under it. Then "On this page" and the
+  post itself. After the last line: "First published on Medium on <date>." with "Read it on Medium"; a card "The case
+  study behind this post" that opens that case page; and, once there is more than one post, "Next post" and
+  "All N posts".
+- The AI chat case page links back: a card "On the blog" with the post's date, reading time and title.
+- A post first published on Medium names its Medium address as the page's canonical address, and is left out of
+  the sitemap. `/blog` itself is always in it.
+
+## Resume page (2026-12-08, site only)
+
+The canvas draws the home page. `/resume` is a page of its own, drawn as a document opened in the Files app, and it
+prints to a plain A4 sheet. Its words live in `site/src/content/resume.ts`.
+
+- Order: name and role line, contact links, one-line summary, Experience, Earlier experience, Projects and open
+  source, Skills, Education, Currently learning.
+- Contact links: email, LinkedIn, GitHub, Medium, X. No phone number, and no PDF to download: the page has a
+  "Print or save as PDF" button instead.
+- NutriScan has seven bullets. The first gives the git counts, as chapter 4 does: 1,105 commits across 7
+  repositories and 77 version bumps (builds 147 to 234) in 12 months, and "Over 40% of the app code written since I
+  joined is mine". The other six are the one-page resume's own sentences: the faster text-to-SQL chat, the safer
+  chat, the LLM evaluations, what was built end to end, experiments and audits, and a last "Also" line.
+- Ostello uses chapter 9 as three bullets. Earlier experience uses chapter 3, newest first.
+- Projects and open source uses chapter 10, plus one entry for the Medium post "Thirteen seconds of our AI chat had
+  nothing to do with AI", and one more line on Headtalk: its chat service has a 224-case evaluation suite.
+- Skills, Education and Currently learning use chapter 13 and the learning card, with one item left out: the
+  resume page names no AI coding tool, so "Claude Code with MCP servers" is not in its AI tooling row.
+
+## Motion (2026-12-08, site only)
+
+The canvas is still. The site moves a little, the way a phone does, and never in print or for a reader who has
+asked for less motion:
+
+- an app on the hero phone grows out of the icon that was tapped, and the home screen settles back in;
+- buttons and pill links give under a press; on a device with a pointer, cards that are links lift and the
+  arrow of a "read more" link moves;
+- each block of a chapter rises into place as it is scrolled to;
+- the case studies, the blog and the resume arrive over a short slide;
+- the demos, the app library tabs and the "show more" parts change over a moment;
+- case studies and posts show a thin reading bar under the pinned bar;
+- when the home page is first drawn, the hero phone's icons settle in one after the other, its commit bars grow
+  and its active-days meter fills, once, in under half a second; the headline does not move;
+- the watch's number rolls in when it changes;
+- the header underlines the link of the chapter being read, and its bar turns a shade darker after the hero.
+
+No words change with any of it. The tokens and the rules are in the "Motion" section of
+`site/src/app/globals.css`.

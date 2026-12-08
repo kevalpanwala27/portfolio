@@ -19,23 +19,23 @@ export function Growth() {
           <Eyebrow color="#FFD23F">Megaphone · beyond the code</Eyebrow>
         </div>
         <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(34, "4cqi", 56), lineHeight: 1, letterSpacing: "-0.035em" }}>Beyond the code: <span style={{ color: "#FFD23F" }}>ads, experiments and releases.</span></h2>
-        <p style={{ margin: 0, maxWidth: 680, fontSize: 19, lineHeight: 1.4 }}>I'm an engineer first. When the product needs its ads checked, a test read or a release pushed, I do that too.</p>
+        <p style={{ margin: 0, maxWidth: 680, fontSize: 19, lineHeight: 1.4 }}>I'm an engineer first. When the product needs its ads checked, an A/B test built or a release pushed, I do that too.</p>
       </div>
       <Swipe style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch", gap: 16 }}>
         <div style={{ ...card, background: "#FFD23F" }}>
           <Eyebrow as="div">Tracking audit · Sep 2026</Eyebrow>
-          <div style={cardTitle}>64% of Google and Apple sign-ups never sent the sign-up event.</div>
+          <div style={cardTitle}>Google and Apple sign-ups, 64% of all sign-ups, never sent the sign-up event.</div>
           <div style={cardText}>I checked what the app really sent to the ad platform. Android purchases were counted twice. I turned the double count off.</div>
         </div>
         <div style={{ ...card, background: "#FFF6E6" }}>
           <Eyebrow as="div" color="var(--kv-muted)">Experiments · three A/B tests</Eyebrow>
-          <div style={cardTitle}>Two of three tests said "don't ship it".</div>
-          <div style={cardText}>The old logging button beat the new hub: 34.3% of new users logged a meal, against 29.8%. A paywall before sign-in on Android cost about 12 points of sign-ups, so we stopped it. The third test started in Nov 2026.</div>
+          <div style={cardTitle}>One test said "don't ship it". One cost sign-ups and was too small to call.</div>
+          <div style={cardText}>The old logging button beat the new hub: 34.3% of new users logged a meal, against 29.8%. In the week it ran, a paywall before sign-in on Android cost about 12 points of sign-ups. Purchases were too few to call. The third test started in Nov 2026.</div>
         </div>
         <div style={{ ...card, background: "#B8E04A" }}>
           <Eyebrow as="div">Releases</Eyebrow>
           <div style={cardTitle}>App Store and Play Console submissions.</div>
-          <div style={cardText}>About 100 version bumps and store releases: build 96 to build 234, version 1.5.6 to 1.10.9. Review rejections, policy forms and over-the-air patches included.</div>
+          <div style={cardText}>77 version bumps, build 147 to build 234 (version 1.7.9 to 1.10.9), plus the store submissions that went with them. Review rejections, policy forms and over-the-air patches included.</div>
         </div>
         <div style={{ ...card, background: "#FF7EB0" }}>
           <Eyebrow as="div">Ads and reels</Eyebrow>

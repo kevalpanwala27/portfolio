@@ -7,7 +7,7 @@ from palettes import PALETTES, mapping
 
 SRC = 'project/PhoneOS.dc.html'
 KEEP = ['handme', 'path', 'growth', 'skills', 'contact']   # after the hero, in page order
-PAGE_H, SLICE_H = 25700, 6600                               # measured on the built site at 1440 wide, plus a margin
+PAGE_H, SLICE_H = 26600, 6800                               # measured on the built site at 1440 wide, plus a margin
 
 src = open(SRC, encoding='utf-8').read()
 

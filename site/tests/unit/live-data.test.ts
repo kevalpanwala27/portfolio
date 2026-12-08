@@ -66,7 +66,7 @@ describe("getLiveData", () => {
   });
 
   it("the commit total is the fixed, dated figure, and the months add up to it", () => {
-    expect(commitTotal).toBe(1110);
+    expect(commitTotal).toBe(1105);
     expect(monthlyCommits.reduce((total, month) => total + month.commits, 0)).toBe(commitTotal);
   });
 });

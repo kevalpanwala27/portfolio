@@ -53,7 +53,7 @@ export function Projects() {
             <span style={{ fontWeight: 800, fontSize: 19 }}>languages</span>
           </div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-muted)" }}>Flutter · FastAPI · Supabase</div>
-          <div style={{ marginTop: "auto", background: "var(--kv-wash)", borderRadius: 22, padding: "14px 16px", fontSize: 15, lineHeight: "22px" }}><span style={{ fontWeight: 800 }}>How it is built.</span> I'm the product owner. Claude writes most of the code under my direction, and I run every build and every database change myself.</div>
+          <div style={{ marginTop: "auto", background: "var(--kv-wash)", borderRadius: 22, padding: "14px 16px", fontSize: 15, lineHeight: "22px" }}><span style={{ fontWeight: 800 }}>How it is built.</span> I'm the product owner. Claude writes most of the code under my direction, and I run every build and every database change myself. Two other developers have written part of the app.</div>
         </div>
         <div style={{ background: "#FFFFFF", borderRadius: 44, padding: "26px 26px 28px", boxShadow: "0 8px 0 #E7DCC3", display: "flex", flexDirection: "column", gap: 14 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>

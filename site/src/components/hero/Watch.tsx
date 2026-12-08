@@ -18,7 +18,8 @@ export function Watch({ seenCount }: { seenCount: number }) {
               <span>apps opened</span>
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 5 }}>
-              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 60, lineHeight: "60px", letterSpacing: "-0.03em", color: "#FFD23F" }}>{seenCount}</span>
+              {/* keyed by the count, so each new number is a new element and rolls in (globals.css, "Motion" 8) */}
+              <span key={seenCount} className={seenCount > 0 ? "kv-tick" : undefined} style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 60, lineHeight: "60px", letterSpacing: "-0.03em", color: "#FFD23F" }}>{seenCount}</span>
               <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 22, lineHeight: "26px" }}>/ 8</span>
             </div>
             <div style={{ fontSize: 14, lineHeight: "18px", fontWeight: 600 }}>{watchLine(seenCount)}</div>

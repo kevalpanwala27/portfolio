@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, open, test } from "./fixtures";
+import { POST_ROUTES, expect, open, test } from "./fixtures";
 
 interface Stop {
   /** Tag, accessible name or text, and where it lives. */
@@ -99,7 +99,7 @@ test.describe("keyboard only", () => {
     expect(box?.x).toBeCloseTo(12 * zoom, 0);
 
     const next: Stop[] = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
       await page.keyboard.press("Tab");
       next.push((await focused(page)) as Stop);
     }
@@ -107,6 +107,7 @@ test.describe("keyboard only", () => {
       "Keval Panwala #top",
       "NutriScan #nutriscan",
       "Case studies #cases",
+      "Blog #blog",
       "Working with AI #ai",
       "About #about",
       "Email me mailto:kapanwala24@gmail.com",
@@ -247,15 +248,16 @@ test.describe("keyboard only", () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(before);
   });
 
-  for (const route of ["/work", "/work/sydney-missing-day", "/work/water-widget-offline-taps", "/work/health-sync-speed", "/resume", "/nope"]) {
+  for (const route of ["/work", "/work/sydney-missing-day", "/work/water-widget-offline-taps", "/work/health-sync-speed", "/blog", POST_ROUTES[0], "/resume", "/nope"]) {
     test(`${route}: skip link first, then every link and button in page order, each with a focus ring`, async ({ page }) => {
       await open(page, route);
       const stops = await tabThrough(page);
       expect(stops[0]).toMatchObject({ tag: "a", label: "Skip to content", href: "#content" });
       expect(stops[1]).toMatchObject({ tag: "a", label: "Keval Panwala", href: "/" });
       stops.forEach(expectRing);
+      // a block of code in a post can be scrolled sideways, so it takes focus too
       const expected = await page.evaluate(() =>
-        [...document.querySelectorAll<HTMLElement>("a[href], button")]
+        [...document.querySelectorAll<HTMLElement>("a[href], button, pre[tabindex]")]
           .filter((el) => el.getClientRects().length > 0)
           .map((el) => `${el.tagName.toLowerCase()} ${window.nameOf(el)}`),
       );

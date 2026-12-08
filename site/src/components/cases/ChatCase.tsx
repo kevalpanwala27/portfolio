@@ -19,7 +19,7 @@ export function ChatCase() {
             <span aria-hidden="true" style={{ flex: "0 0 48px", width: 48, height: 48, borderRadius: "24px 24px 15px 15px", background: "#B79CFF", boxShadow: "0 4px 0 #7F5FD6", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon size={24} stroke="var(--kv-ink)" strokeWidth={2.2}>{caseApps["ai-chat-latency"].icon}</Icon></span>
             <span style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--kv-muted)" }}>Slow Answer · FastAPI, Postgres, LLM agents</span>
           </div>
-          <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(44, "4.8cqi", 68), lineHeight: 0.9, letterSpacing: "-0.05em", color: "var(--kv-primary)" }}>1.24 s to 0.04 s</div>
+          <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(44, "4.8cqi", 68), lineHeight: 0.9, letterSpacing: "-0.05em", color: "var(--kv-primary)" }}>5 round trips to 3</div>
           <h3 style={{ margin: "0 0 6px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(26, "2.8cqi", 36), lineHeight: 1.05, letterSpacing: "-0.03em" }}>Why the AI chat took a minute to answer</h3>
           <div className="kv-extra" style={{ display: "flex", flexDirection: "column", fontSize: 16, lineHeight: "24px" }}>
             <FactRow label="What" labelWidth={78}>On our test server, two NutriBites answers took 54 s and 66 s.</FactRow>
@@ -32,16 +32,16 @@ export function ChatCase() {
             <div key={read.name} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               <Eyebrow as="div" color="var(--kv-soft)">{read.name}</Eyebrow>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <span style={{ flex: "0 0 124px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(38), lineHeight: lh(38, 42), letterSpacing: "-0.04em" }}>{read.before.toFixed(2)} s</span>
+                <span style={{ flex: "0 0 124px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(38), lineHeight: lh(38, 42), letterSpacing: "-0.04em" }}>{read.before}</span>
                 <span aria-hidden="true" style={{ flex: "1 1 0", minWidth: 0, display: "flex" }}><span style={{ width: percent(read.before, slowestChatRead), height: 28, borderRadius: "14px 14px 8px 8px", background: "#FF6B57" }} /></span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <span style={{ flex: "0 0 124px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(38), lineHeight: lh(38, 42), letterSpacing: "-0.04em", color: "#3DDBA5" }}>{read.after.toFixed(2)} s</span>
+                <span style={{ flex: "0 0 124px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(38), lineHeight: lh(38, 42), letterSpacing: "-0.04em", color: "#3DDBA5" }}>{read.after}</span>
                 <span aria-hidden="true" style={{ flex: "1 1 0", minWidth: 0, display: "flex" }}><span style={{ width: percent(read.after, slowestChatRead), minWidth: 12, height: 28, borderRadius: 6, background: "#3DDBA5" }} /></span>
               </div>
             </div>
           ))}
-          <div style={{ fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>Before and after, drawn to one scale. Note: measured on my machine, not on the live server.</div>
+          <div style={{ fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>Before and after, drawn to one scale. Counted from the code. The server was not timed after the change.</div>
         </div>
         </div>
       </div>
@@ -52,11 +52,11 @@ export function ChatCase() {
           <FactRow label="Cause 1" labelWidth={78}>The AI model's endpoint. Its three calls, two for planning and one that writes SQL, took 36.9 s of the 53.9 s. The same request took 2.2 to 3.7 s through one endpoint and 5.9 to 27.5 s through the other, 6 runs each.</FactRow>
           <FactRow label="Cause 2" labelWidth={78}>Database reads ran one after another: 3 queries and 4 fetches added 6.2 s.</FactRow>
           <FactRow label="Ruled out" labelWidth={78}>The model's "thinking" setting. I measured it and it made no difference.</FactRow>
-          <FactRow label="Also" labelWidth={78}>In the same work: timeouts with a backup model, and a database connection that can only read.</FactRow>
+          <FactRow label="Later" labelWidth={78}>Two weeks later I made the chat fall through to the existing backup model when the first model fails to start its answer.</FactRow>
         </div>
         <div style={{ flex: "1 1 420px", minWidth: 0, display: "flex", flexDirection: "column" }}>
-          <FactRow label="Fix" labelWidth={78} strong>Fetch what every heavy question needs once, at the start of the request. One round trip per read. The planned-meal read became one SQL statement. Known questions skip the slow step where the model writes SQL.</FactRow>
-          <FactRow label="Proof" labelWidth={78}>1.24 s to 0.04 s per database read, and 0.47 s to 0.04 s for the planned-meal read. <span style={{ fontSize: 14, color: "var(--kv-muted)" }}>Note: measured on my machine; the live server keeps a read-only safety check that costs more.</span></FactRow>
+          <FactRow label="Fix" labelWidth={78} strong>Use the faster model endpoint by default. Fetch what every heavy question needs once, at the start of the request. Fewer round trips per read. The planned-meal read became one SQL statement. Known questions skip the slow step where the model writes SQL.</FactRow>
+          <FactRow label="Proof" labelWidth={78}>On the server each read made 5 round trips before and 3 after, with the read-only check that ships. On my machine a read then took 0.04 s, or 0.08 s with the check. <span style={{ fontSize: 14, color: "var(--kv-muted)" }}>Note: the server was not timed after the change.</span></FactRow>
           <FactRow label="Dates" labelWidth={78}>10 and 11 Sep 2026.</FactRow>
         </div>
       </div>

@@ -1,13 +1,16 @@
 import { test as base, expect, type Page } from "@playwright/test";
 import { caseStudies } from "../../src/content/caseStudies";
+import { posts } from "../../src/content/posts";
 
 export { expect };
 
 /** Every page of the site. */
 export const CASE_ROUTES = caseStudies.map((study) => `/work/${study.slug}`);
-export const PAGE_ROUTES = ["/", "/work", ...CASE_ROUTES, "/resume"];
-/** Two addresses with no page: an unknown top-level path and an unknown case. */
-export const MISSING_ROUTES = ["/nope", "/work/x"];
+/** The blog: its list, then each post, newest first. */
+export const POST_ROUTES = posts.map((post) => `/blog/${post.slug}`);
+export const PAGE_ROUTES = ["/", "/work", ...CASE_ROUTES, "/blog", ...POST_ROUTES, "/resume"];
+/** Three addresses with no page: an unknown top-level path, an unknown case and an unknown post. */
+export const MISSING_ROUTES = ["/nope", "/work/x", "/blog/x"];
 export const ALL_ROUTES = [...PAGE_ROUTES, ...MISSING_ROUTES];
 
 export const DESKTOP = { width: 1440, height: 900 };
@@ -20,7 +23,7 @@ interface Watch {
 
 /**
  * Every test gets a page that records what should never happen, and fails at the end if anything did.
- * A 404 for the document itself is allowed only on the two addresses that are meant to be missing.
+ * A 404 for the document itself is allowed only on the three addresses that are meant to be missing.
  */
 export const test = base.extend<{ watch: Watch; colour: string | null }>({
   /**
@@ -84,6 +87,24 @@ export async function open(page: Page, route: string) {
     return !button || Object.keys(button).some((key) => key.startsWith("__reactProps"));
   });
   return response;
+}
+
+/**
+ * Holds the page still while `measure` runs, then lets it move again.
+ * The site fades things in: an app on the hero phone, a page that has just opened, a chapter block as it crosses
+ * the bottom of the window. A colour or contrast reading taken in the middle of a fade would be a reading of the
+ * fade, and would change from run to run. Asking for reduced motion removes every animation and transition at
+ * once (globals.css), so the reading is of the design. motion.spec.ts proves separately that, with motion on,
+ * everything ends fully opaque and in place.
+ */
+export async function still<T>(page: Page, measure: () => Promise<T>): Promise<T> {
+  const moving = await page.evaluate(() => matchMedia("(prefers-reduced-motion: no-preference)").matches);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  try {
+    return await measure();
+  } finally {
+    if (moving) await page.emulateMedia({ reducedMotion: "no-preference" });
+  }
 }
 
 /** Text of a locator with runs of whitespace squashed to one space. */

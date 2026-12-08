@@ -12,6 +12,7 @@
 <style>
 body{margin:0;background:#1D0A2B}
 a{color:#1D0A2B}a:hover{color:#651F92}
+h1,h2,h3,h4{text-wrap:balance}
 @keyframes kvpulse{0%{opacity:1}50%{opacity:0.3}100%{opacity:1}}
 @keyframes kvring{0%{transform:scale(0.92);opacity:0.9}100%{transform:scale(1.55);opacity:0}}
 </style>
@@ -27,6 +28,7 @@ a{color:#1D0A2B}a:hover{color:#651F92}
 <nav aria-label="Chapters" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;font-size:16px;font-weight:600">
 <a href="#nutriscan" style="color:#FFF6E6;text-decoration:none;padding:11px 0">NutriScan</a>
 <a href="#cases" style="color:#FFF6E6;text-decoration:none;padding:11px 0">Case studies</a>
+<a href="#blog" style="color:#FFF6E6;text-decoration:none;padding:11px 0">Blog</a>
 <a href="#ai" style="color:#FFF6E6;text-decoration:none;padding:11px 0">Working with AI</a>
 <a href="#about" style="color:#FFF6E6;text-decoration:none;padding:11px 0">About</a>
 <a href="mailto:kapanwala24@gmail.com" style="text-decoration:none;background:#FFF6E6;color:#1D0A2B;font-weight:800;padding:10px 20px;border-radius:22px 22px 14px 14px;box-shadow:0 4px 0 #C9BFA6">Email me</a>
@@ -76,23 +78,23 @@ a{color:#1D0A2B}a:hover{color:#651F92}
 <div style="height:160px;box-sizing:border-box;background:#1D0A2B;color:#FFF6E6;border:4px solid #FFFFFF;border-radius:30px;padding:14px 16px;display:flex;gap:14px;transform:rotate(-1.2deg);box-shadow:0 10px 18px rgba(29,10,43,0.22)">
 <div style="flex:0 0 auto;display:flex;flex-direction:column;justify-content:space-between">
 <div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#D3C1E4">commits</div>
-<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:48px;line-height:48px;letter-spacing:-0.03em;color:#FFD23F">1,110</div>
+<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:48px;line-height:48px;letter-spacing:-0.03em;color:#FFD23F">1,105</div>
 <div style="font-size:14px;line-height:18px;font-weight:600">in one year</div>
 </div>
 <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px">
-<div role="img" aria-label="Bar chart of commits per month, December 2025 to December 2026. September was the highest month with 142." style="display:flex;align-items:flex-end;gap:4px;height:86px">
+<div role="img" aria-label="Bar chart of commits per month, December 2025 to December 2026. September was the highest month with 141." style="display:flex;align-items:flex-end;gap:4px;height:86px">
 <sc-for list="{{months}}" as="m" hint-placeholder-count="13">
 <div style="flex:1 1 0;height:{{m.h}};background:{{m.bg}};border-radius:5px 5px 2px 2px"></div>
 </sc-for>
 </div>
-<div style="display:flex;justify-content:space-between;gap:6px;font-size:14px;line-height:18px;font-weight:600"><span style="color:#D3C1E4">per month</span><span style="color:#FFD23F">peak 142</span></div>
+<div style="display:flex;justify-content:space-between;gap:6px;font-size:14px;line-height:18px;font-weight:600"><span style="color:#D3C1E4">per month</span><span style="color:#FFD23F">peak 141</span></div>
 </div>
 </div>
 
 <div style="display:flex;gap:12px;height:120px">
 <div style="flex:1 1 0;min-width:0;box-sizing:border-box;background:#3DDBA5;border:4px solid #FFFFFF;border-radius:30px;padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(1.4deg);box-shadow:0 10px 18px rgba(29,10,43,0.18)">
 <div style="font-size:14px;line-height:18px;font-weight:700">active days</div>
-<div style="display:flex;align-items:baseline;gap:6px"><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:40px;line-height:40px;letter-spacing:-0.03em">277</span><span style="font-size:14px;line-height:18px;font-weight:600">of 363</span></div>
+<div style="display:flex;align-items:baseline;gap:6px"><span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:40px;line-height:40px;letter-spacing:-0.03em">276</span><span style="font-size:14px;line-height:18px;font-weight:600">of 363</span></div>
 <div aria-hidden="true" style="height:8px;border-radius:4px;background:#1BA277"><div style="width:76%;height:8px;border-radius:4px;background:#1D0A2B"></div></div>
 </div>
 <div style="flex:1 1 0;min-width:0;box-sizing:border-box;background:#FF7EB0;border:4px solid #FFFFFF;border-radius:30px;padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-1.6deg);box-shadow:0 10px 18px rgba(29,10,43,0.18)">
@@ -115,9 +117,10 @@ a{color:#1D0A2B}a:hover{color:#651F92}
 <button type="button" onClick="{{ openMail }}" style="font:inherit;background:none;border:0;margin:0;padding:0;cursor:pointer;min-height:95px;display:flex;flex-direction:column;align-items:center;gap:11px;color:#1D0A2B"><span aria-hidden="true" style="width:64px;height:64px;border-radius:32px 32px 20px 20px;background:#3DDBA5;box-shadow:0 5px 0 #1BA277,0 12px 14px rgba(29,10,43,0.22);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1D0A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7.5l8.5 6 8.5-6"></path></svg></span><span style="font-size:14px;line-height:20px;font-weight:700;white-space:nowrap">Mail</span></button>
 </div>
 
-<div style="display:flex;gap:8px;height:40px">
-<a href="#reports" style="flex:1 1 0;min-width:0;box-sizing:border-box;height:44px;margin:-2px 0;display:flex;align-items:center;gap:8px;padding:0 10px 0 7px;text-decoration:none;background:#FFFFFF;color:#1D0A2B;border-radius:22px 22px 14px 14px;box-shadow:0 2px 6px rgba(29,10,43,0.12);font-size:14px;line-height:18px;font-weight:700"><span aria-hidden="true" style="flex:0 0 32px;width:32px;height:30px;border-radius:16px 16px 10px 10px;background:#5CC8FF;box-shadow:0 3px 0 #2291CC;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D0A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5"></path></svg></span><span style="white-space:nowrap">Files</span></a>
-<a href="#skills" style="flex:1 1 0;min-width:0;box-sizing:border-box;height:44px;margin:-2px 0;display:flex;align-items:center;gap:8px;padding:0 10px 0 7px;text-decoration:none;background:#FFFFFF;color:#1D0A2B;border-radius:22px 22px 14px 14px;box-shadow:0 2px 6px rgba(29,10,43,0.12);font-size:14px;line-height:18px;font-weight:700"><span aria-hidden="true" style="flex:0 0 32px;width:32px;height:30px;border-radius:16px 16px 10px 10px;background:#B8E04A;box-shadow:0 3px 0 #86AB1F;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D0A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16"></path><path d="M4 16h16"></path><circle cx="9" cy="8" r="2.4" fill="#B8E04A"></circle><circle cx="15" cy="16" r="2.4" fill="#B8E04A"></circle></svg></span><span style="white-space:nowrap">Settings</span></a>
+<div style="display:flex;gap:6px;height:40px">
+<a href="#blog" style="flex:1 1 auto;min-width:0;box-sizing:border-box;height:44px;margin:-2px 0;display:flex;align-items:center;gap:7px;padding:0 10px 0 7px;text-decoration:none;background:#FFFFFF;color:#1D0A2B;border-radius:22px 22px 14px 14px;box-shadow:0 2px 6px rgba(29,10,43,0.12);font-size:14px;line-height:18px;font-weight:700"><span aria-hidden="true" style="flex:0 0 32px;width:32px;height:30px;border-radius:16px 16px 10px 10px;background:#FFD23F;box-shadow:0 3px 0 #D19F0A;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D0A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect><path d="M9 8h6"></path><path d="M9 12h6"></path><path d="M9 16h3"></path></svg></span><span style="white-space:nowrap">Notes</span></a>
+<a href="#reports" style="flex:1 1 auto;min-width:0;box-sizing:border-box;height:44px;margin:-2px 0;display:flex;align-items:center;gap:7px;padding:0 10px 0 7px;text-decoration:none;background:#FFFFFF;color:#1D0A2B;border-radius:22px 22px 14px 14px;box-shadow:0 2px 6px rgba(29,10,43,0.12);font-size:14px;line-height:18px;font-weight:700"><span aria-hidden="true" style="flex:0 0 32px;width:32px;height:30px;border-radius:16px 16px 10px 10px;background:#5CC8FF;box-shadow:0 3px 0 #2291CC;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D0A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5"></path></svg></span><span style="white-space:nowrap">Files</span></a>
+<a href="#skills" style="flex:1 1 auto;min-width:0;box-sizing:border-box;height:44px;margin:-2px 0;display:flex;align-items:center;gap:7px;padding:0 10px 0 7px;text-decoration:none;background:#FFFFFF;color:#1D0A2B;border-radius:22px 22px 14px 14px;box-shadow:0 2px 6px rgba(29,10,43,0.12);font-size:14px;line-height:18px;font-weight:700"><span aria-hidden="true" style="flex:0 0 32px;width:32px;height:30px;border-radius:16px 16px 10px 10px;background:#B8E04A;box-shadow:0 3px 0 #86AB1F;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D0A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16"></path><path d="M4 16h16"></path><circle cx="9" cy="8" r="2.4" fill="#B8E04A"></circle><circle cx="15" cy="16" r="2.4" fill="#B8E04A"></circle></svg></span><span style="white-space:nowrap">Settings</span></a>
 </div>
 
 <a href="#handme" style="margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;text-decoration:none;background:#1D0A2B;color:#FFF6E6;font-weight:700;font-size:15px;border-radius:26px 26px 18px 18px"><span>The long version is below</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg></a>
@@ -136,13 +139,13 @@ a{color:#1D0A2B}a:hover{color:#651F92}
 <div style="display:flex;flex-direction:column;gap:10px;padding-bottom:8px">
 <div style="background:#B79CFF;border-radius:34px 34px 20px 20px;padding:16px 18px 18px;margin-bottom:6px;box-shadow:0 5px 0 #7F5FD6;display:flex;flex-direction:column;gap:6px">
 <div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;letter-spacing:0.04em;text-transform:uppercase">Dec 2025 to now</div>
-<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:38px;line-height:40px;letter-spacing:-0.03em">1,110 commits</div>
+<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:38px;line-height:40px;letter-spacing:-0.03em">1,105 commits</div>
 <div style="font-size:17px;line-height:22px;font-weight:700">NutriScan, on all four layers</div>
 </div>
-<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Flutter</div><div style="font-weight:700;line-height:20px">Intermittent Fasting, Onboarding v2, Home 2.0</div></div>
-<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Swift and Kotlin</div><div style="font-weight:700;line-height:20px">7 Android home-screen widgets and their iOS versions</div></div>
-<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">FastAPI and Postgres</div><div style="font-weight:700;line-height:20px">Meal-scan cancellation, images moved to Cloudflare R2</div></div>
-<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">LLM agents</div><div style="font-weight:700;line-height:20px">NutriBites chat features, read-only SQL for model-written queries</div></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Flutter</div><div style="font-weight:700;line-height:20px">Intermittent Fasting, the cancel flow, the paywall</div></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Swift and Kotlin</div><div style="font-weight:700;line-height:20px">5 of the 6 live home-screen widgets, a Live Activity</div></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">FastAPI and Postgres</div><div style="font-weight:700;line-height:20px">Discovery engine in SQL, images moved to Cloudflare R2</div></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">LLM agents</div><div style="font-weight:700;line-height:20px">Chat history, faster answers, a token check on every request</div></div>
 <a href="#nutriscan" style="margin-top:6px;display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;background:#1D0A2B;color:#FFF6E6;font-weight:700;font-size:16px;border-radius:24px 24px 14px 14px;box-shadow:0 4px 0 #3E2950">Open the full chapter below</a>
 </div>
 </sc-if>
@@ -194,10 +197,10 @@ a{color:#1D0A2B}a:hover{color:#651F92}
 <div style="display:flex;flex-direction:column;gap:10px;padding-bottom:8px">
 <div style="background:#FF8A3D;border-radius:34px 34px 20px 20px;padding:16px 18px 18px;margin-bottom:6px;box-shadow:0 5px 0 #C85A12;display:flex;flex-direction:column;gap:6px">
 <div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;letter-spacing:0.04em;text-transform:uppercase">How I work, measured</div>
-<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:38px;line-height:40px;letter-spacing:-0.03em">277 of 363</div>
+<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:38px;line-height:40px;letter-spacing:-0.03em">276 of 363</div>
 <div style="font-size:17px;line-height:22px;font-weight:700">active days. Sundays are mostly off.</div>
 </div>
-<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Peak month</div><div style="font-weight:700;line-height:20px">September, 142 commits</div></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Peak month</div><div style="font-weight:700;line-height:20px">September, 141 commits</div></div>
 <div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Peak hours</div><div style="font-weight:700;line-height:20px">3 PM and 4 PM</div></div>
 <div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Longest streak</div><div style="font-weight:700;line-height:20px">14 days, 31 Aug to 13 Sep 2026</div></div>
 <div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Busiest day</div><div style="font-weight:700;line-height:20px">8 Oct 2026, 22 commits</div></div>
@@ -210,11 +213,11 @@ a{color:#1D0A2B}a:hover{color:#651F92}
 <div style="background:#FF6B57;border-radius:34px 34px 20px 20px;padding:16px 18px 18px;margin-bottom:6px;box-shadow:0 5px 0 #C63E2C;display:flex;flex-direction:column;gap:6px">
 <div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;letter-spacing:0.04em;text-transform:uppercase">How I work with AI</div>
 <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:34px;line-height:36px;letter-spacing:-0.03em">Read: allowed. Write: blocked.</div>
-<div style="font-size:17px;line-height:22px;font-weight:700">I built the brakes first.</div>
+<div style="font-size:17px;line-height:22px;font-weight:700">I built brakes for my agents.</div>
 </div>
 <div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Guards</div><div style="font-weight:700;line-height:20px">2 scripts run before an agent's tool call</div></div>
-<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Blocked</div><div style="font-weight:700;line-height:20px">All 306 write operations of one analytics tool</div></div>
-<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Tests</div><div style="font-weight:700;line-height:20px">51 test cases keep the guards honest</div></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Blocked</div><div style="font-weight:700;line-height:20px">All 306 write operations of our analytics connector</div></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:10px 14px"><div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:18px;color:#4D3860">Tests</div><div style="font-weight:700;line-height:20px">51 test cases keep the command guard honest</div></div>
 <a href="#ai" style="margin-top:6px;display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;background:#1D0A2B;color:#FFF6E6;font-weight:700;font-size:16px;border-radius:24px 24px 14px 14px;box-shadow:0 4px 0 #3E2950">Open Permissions below</a>
 </div>
 </sc-if>
@@ -309,7 +312,7 @@ a{color:#1D0A2B}a:hover{color:#651F92}
 <span style="flex:0 0 48px;height:48px;border-radius:24px 24px 15px 15px;background:#1D0A2B;color:#FFD23F;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px">{{t.n}}</span>
 <span aria-hidden="true" style="flex:0 0 62px;box-sizing:border-box;height:36px;border-radius:18px 18px 11px 11px;background:#1D0A2B;padding:0 5px;display:flex;align-items:center;justify-content:flex-end"><span style="width:26px;height:26px;border-radius:13px 13px 8px 8px;background:#FFF6E6"></span></span>
 </span>
-<span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:28px;line-height:30px;letter-spacing:-0.03em">{{t.problem}}</span>
+<span style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:28px;line-height:30px;letter-spacing:-0.03em;text-wrap:balance">{{t.problem}}</span>
 <span style="font-size:15px;line-height:21px;font-weight:600">{{t.proof}}</span>
 <span style="margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:20px"><span>{{t.where}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D0A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 20px"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg></span>
 </a>
@@ -357,23 +360,23 @@ a{color:#1D0A2B}a:hover{color:#651F92}
 <span style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:20px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD23F">Megaphone · beyond the code</span>
 </div>
 <h2 style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(34px,4cqi,56px);line-height:1;letter-spacing:-0.035em">Beyond the code: <span style="color:#FFD23F">ads, experiments and releases.</span></h2>
-<p style="margin:0;max-width:680px;font-size:19px;line-height:1.4">I'm an engineer first. When the product needs its ads checked, a test read or a release pushed, I do that too.</p>
+<p style="margin:0;max-width:680px;font-size:19px;line-height:1.4">I'm an engineer first. When the product needs its ads checked, an A/B test built or a release pushed, I do that too.</p>
 </div>
 <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:16px">
 <div style="flex:1 1 250px;min-width:0;box-sizing:border-box;color:#1D0A2B;border-radius:36px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;background:#FFD23F">
 <div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:20px;letter-spacing:0.08em;text-transform:uppercase">Tracking audit · Sep 2026</div>
-<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;line-height:28px;letter-spacing:-0.025em">64% of Google and Apple sign-ups never sent the sign-up event.</div>
+<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;line-height:28px;letter-spacing:-0.025em">Google and Apple sign-ups, 64% of all sign-ups, never sent the sign-up event.</div>
 <div style="font-size:16px;line-height:22px">I checked what the app really sent to the ad platform. Android purchases were counted twice. I turned the double count off.</div>
 </div>
 <div style="flex:1 1 250px;min-width:0;box-sizing:border-box;color:#1D0A2B;border-radius:36px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;background:#FFF6E6">
 <div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:20px;letter-spacing:0.08em;text-transform:uppercase;color:#4D3860">Experiments · three A/B tests</div>
-<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;line-height:28px;letter-spacing:-0.025em">Two of three tests said "don't ship it".</div>
-<div style="font-size:16px;line-height:22px">The old logging button beat the new hub: 34.3% of new users logged a meal, against 29.8%. A paywall before sign-in on Android cost about 12 points of sign-ups, so we stopped it. The third test started in Nov 2026.</div>
+<div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;line-height:28px;letter-spacing:-0.025em">One test said "don't ship it". One cost sign-ups and was too small to call.</div>
+<div style="font-size:16px;line-height:22px">The old logging button beat the new hub: 34.3% of new users logged a meal, against 29.8%. In the week it ran, a paywall before sign-in on Android cost about 12 points of sign-ups. Purchases were too few to call. The third test started in Nov 2026.</div>
 </div>
 <div style="flex:1 1 250px;min-width:0;box-sizing:border-box;color:#1D0A2B;border-radius:36px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;background:#B8E04A">
 <div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:20px;letter-spacing:0.08em;text-transform:uppercase">Releases</div>
 <div style="font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;line-height:28px;letter-spacing:-0.025em">App Store and Play Console submissions.</div>
-<div style="font-size:16px;line-height:22px">About 100 version bumps and store releases: build 96 to build 234, version 1.5.6 to 1.10.9. Review rejections, policy forms and over-the-air patches included.</div>
+<div style="font-size:16px;line-height:22px">77 version bumps, build 147 to build 234 (version 1.7.9 to 1.10.9), plus the store submissions that went with them. Review rejections, policy forms and over-the-air patches included.</div>
 </div>
 <div style="flex:1 1 250px;min-width:0;box-sizing:border-box;color:#1D0A2B;border-radius:36px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;background:#FF7EB0">
 <div style="font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:20px;letter-spacing:0.08em;text-transform:uppercase">Ads and reels</div>
@@ -491,7 +494,10 @@ a{color:#1D0A2B}a:hover{color:#651F92}
 <div style="font-family:'DM Mono',ui-monospace,monospace;font-size:15px;line-height:22px;letter-spacing:0.08em;text-transform:uppercase;color:#FFD23F">Incoming call · your next engineer</div>
 <h2 style="margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:clamp(42px,7.8cqi,104px);line-height:0.92;letter-spacing:-0.045em;text-wrap:balance">Hiring an AI or Forward Deployed Engineer? <span style="color:#FFD23F">Email me.</span></h2>
 <p style="margin:0;max-width:640px;font-size:clamp(19px,1.9cqi,23px);line-height:1.45">I can walk you through any of this live: a case study, how the widget works, or my agent setup.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 16px;max-width:100%">
 <a href="mailto:kapanwala24@gmail.com" style="display:flex;align-items:center;gap:12px;max-width:100%;box-sizing:border-box;text-decoration:none;background:#FFD23F;color:#1D0A2B;font-weight:800;font-size:clamp(18px,2.4cqi,28px);line-height:1.2;padding:20px clamp(22px,3.4cqi,40px);border-radius:40px 40px 24px 24px;box-shadow:0 7px 0 #D19F0A,0 24px 36px rgba(32,0,52,0.45);overflow-wrap:anywhere"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D0A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 28px"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7.5l8.5 6 8.5-6"></path></svg><span>kapanwala24@gmail.com</span></a>
+<button type="button" style="font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-width:188px;min-height:48px;padding:0 20px;border:0;border-radius:24px 24px 15px 15px;background:#FFF6E6;box-shadow:0 4px 0 #C9BFA6;color:#1D0A2B;font-size:17px;line-height:22px;font-weight:800"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D0A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 20px"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span>Copy address</span></button>
+</div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 28px;font-size:18px;font-weight:700">
 <span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 10px"><a href="#contact" style="color:#FFF6E6;padding:11px 0;text-underline-offset:4px">Read my resume</a><span style="font-family:'DM Mono',ui-monospace,monospace;font-weight:400;font-size:14px;color:#E1D4EE">[RESUME PDF LINK]</span></span>
 <a href="https://www.linkedin.com/in/kevalpanwala" style="color:#FFF6E6;padding:11px 0;text-underline-offset:4px">LinkedIn</a>
@@ -503,7 +509,7 @@ a{color:#1D0A2B}a:hover{color:#651F92}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"caseColor":{"editor":"color","default":"#FFD23F","options":["#FFD23F","#FF6B57","#3DDBA5","#FF7EB0"]},"$preview":{"width":1440,"height":6600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"caseColor":{"editor":"color","default":"#FFD23F","options":["#FFD23F","#FF6B57","#3DDBA5","#FF7EB0"]},"$preview":{"width":1440,"height":6800}}'>
 class Component extends DCLogic {
 renderVals() {
 var self = this;
@@ -594,12 +600,12 @@ if (seenCount > 3) { watchLine = 'Past halfway. Nosy.'; }
 if (seenCount > 7) { watchLine = 'All eight. Email me.'; }
 var idx = order.indexOf(open);
 
-var rawMonths = [60, 92, 75, 97, 93, 77, 90, 96, 86, 142, 126, 63, 13];
+var rawMonths = [60, 92, 75, 97, 93, 77, 90, 93, 86, 141, 126, 62, 13];
 var months = rawMonths.map(function (v, i) {
-var peak = v === 142;
+var peak = v === 141;
 return {
 v: v,
-h: Math.max(6, Math.round(v / 142 * 86)) + 'px',
+h: Math.max(6, Math.round(v / 141 * 86)) + 'px',
 bg: peak ? '#FFD23F' : '#A784C6'
 };
 });
@@ -635,8 +641,8 @@ tag: cur ? 'installed' : ''
 });
 
 var split = [
-{ name: 'app', v: 951, bg: '#651F92' },
-{ name: 'server', v: 84, bg: '#FF6B57' },
+{ name: 'app', v: 948, bg: '#651F92' },
+{ name: 'server', v: 82, bg: '#FF6B57' },
 { name: 'chat API', v: 48, bg: '#1BA277' },
 { name: 'cron', v: 14, bg: '#FF8A3D' },
 { name: 'gallery', v: 6, bg: '#D24A80' },
@@ -694,57 +700,74 @@ return { n: b.i, bg: b.i < 4 ? '#3DDBA5' : (b.i < 7 ? '#5CC8FF' : '#FFD23F') };
 var lib = st.lib || 0;
 var libGroups = [
 { tab: 'In the app', title: 'In the app', bg: '#B8E04A', shade: '#86AB1F', items: [
-['Home 2.0', "A home screen you can rearrange, with pinned macro widgets, a Today's Count gauge and a fibre trend."],
 ['Intermittent Fasting', 'End to end: timers, targets, streaks, weekly charts, a Live Activity on iOS and a foreground service on Android.'],
-['Water', 'Two-way sync with Apple Health and Health Connect, and custom amounts. A home-screen widget is in testing, not yet released.'],
-['Progress', 'Readiness score, micronutrient coverage, streaks, a BMI card and monthly comparisons.'],
-['Health monitoring', 'Heart rate, wrist temperature and other vitals, plus blood-glucose logging with consent.'],
-['Body measurements', 'Tracking, and a Units page for metric, imperial or a custom mix.'],
+['Discovery cards', 'The app side of my discovery engine: suggestion cards in fixed spots on Home, the meal screen and Progress, and a report of each card shown, used or dismissed.'],
+['Cancel flow', "A progress screen built from the user's own data, shown before they leave, then a reason step and an offer."],
+['Paywall', 'Plan cards, a scratch-card offer, an exit offer started by a teammate, and a real diet-plan preview for free users.'],
 ['Vacation Mode', 'Pause auto-logging, with a calendar and a banner.'],
-['Onboarding v2', 'New flow with animations, a plan reveal and full-funnel analytics.'],
-['Paywall and subscriptions', 'Plan cards, exit offer, scratch-card offer, a real diet-plan preview for free users.'],
-['Cancel flow', "A progress screen built from the user's own data, shown before they leave."],
-['Referral', 'Codes, deep links, share messages in 12 languages.'],
-['Club', 'Weekly leaderboard screen, a "vs" comparison card, sharing, and a privacy toggle.'],
+['Home 2.0', "A home screen you can rearrange, with pinned macro widgets, a Today's Count gauge and a fibre trend."],
+['Recommended calories', 'Rows on Home that suggest calories for each meal slot, with tap to log.'],
+['Onboarding v2', 'Co-built with a teammate, who wrote the first flow, its animations and the plan reveal. I built most of the paywall screens, reworked the flow and added about half of the funnel analytics.'],
+['Coach marks', 'A reusable spotlight and a first-scan hint that walk a new user to their first scan.'],
+['Progress', 'Co-built with a teammate. My parts: readiness score, micronutrient coverage, a BMI card, and weekly and monthly comparison cards.'],
+['Health monitoring', 'Co-built with a teammate. I rebuilt the vitals side (heart rate, HRV, blood oxygen, breathing rate and body temperature) to read Apple Health and Health Connect on demand, and built its shared chart.'],
+['Water', "Two-way sync with Apple Health and Health Connect on a teammate's water tracker, and a quick-add button that remembers your last custom amount. A home-screen widget is in testing, not yet released."],
+['Body measurements', 'Tracking, and a Units page for metric, imperial or a custom mix.'],
+['Memories', 'A daily "Ask Yourself" question card on Home that builds up a profile of the user.'],
+['Meal detail sheets', 'Meal feedback, edit macros, refresh meal, missing-item suggestions with units, and the short video shown while a scan runs.'],
+['Referral', "On a teammate's referral system: the referral-code step in onboarding, share messages in 12 languages and the referral card."],
+['Club', 'The weekly leaderboard screen, built on an earlier one by a teammate, a "vs" comparison card on Home, and a toggle to hide your profile from the ranking.'],
 ['Meal scan', "Cancel with confirmation, zoom controls and label autofocus on a teammate's camera screen, and Vegetable, Bakery and Microwave categories."],
 ['Meal tools', 'Copy a meal to up to 5 days at once, filters, favourites search, sodium and fibre tracking.'],
-['Health report', 'Weight journey chart, weekly trends, net calories.'],
-['Email sign-in', 'With a one-time code, with throwaway email addresses blocked.'],
-['Store rating prompt', "It follows both stores' rules, with 27 tests."],
-['Deep links', 'For 18+ paths, Siri suggestions, and notifications that open the right tab.'],
-['Themes and layouts', 'Light and dark theme, one shared family of bottom sheets, and layouts for tablets, small phones and normal phones.'],
-['Data export', 'A request screen, and a redesigned account-deletion flow.'],
-['Maintenance screen', 'It remembers visitors and tells them when the app is back.']
+['Health report', 'Weight journey chart and weekly trend tiles. Calories burned on the Home calorie ring.'],
+['Email sign-in', "On phones: I took a teammate's web-only one-time-code flow and made it work on iOS and Android, with a switch between phone and email, and throwaway addresses blocked."],
+['Store rating prompt', "Built around both stores' rules, with 34 tests."],
+['Deep links', 'A tested catalogue of 23 destinations, and notifications that open the right tab.'],
+['Themes and layouts', 'Light and dark theme (with a teammate), one shared way of opening bottom sheets across the app, and layouts for tablets, small phones and normal phones.'],
+['Account deletion', "A dialog that explains why deletion is blocked, a billing reminder sheet and a reworked confirmation dialog, on a teammate's deletion page. I also polished a teammate's data-export request screen."],
+['Maintenance screen', 'It remembers visitors and tells them when the app is back.'],
+['Feedback phone number', 'An optional phone number in feedback, with a country picker and validation.'],
+['A/B experiments', 'Three tests, built in the app: the new logging hub, a paywall before sign-in on Android, and the referral screen.']
 ] },
 { tab: 'Native', title: 'On the phone itself (native)', bg: '#5CC8FF', shade: '#2291CC', items: [
-['Home-screen widgets', '7 Android home-screen widgets in Kotlin and their iOS versions in Swift.'],
-['Live Activity', 'Fasting Live Activity on iOS.'],
-['Apple Watch', "Extending a teammate's app: Today slide, voice meal logging, fasting screen, a launch-crash fix."],
-['Crash fixes', 'Fixes for platform crashes on both systems.']
+['Home-screen widgets', 'On Android (Kotlin) and iOS (Swift). I wrote five of the six that are live and a teammate added the sixth, Quick Scan. A seventh, for water, is mine and in testing.'],
+['Live Activity', 'Fasting Live Activity on iOS, and the foreground service that keeps the fasting timer running on Android.'],
+['Health summaries', "Per-day heart-rate and vitals summaries in Kotlin and Swift, so a month of raw readings never crosses to the app. 52% of the app's live Kotlin is mine, and 60% of the Health Connect bridge file."],
+['Apple Watch', "On a teammate's Apple Watch app: a launch-crash fix on watchOS 27, paid-access gating, a restyled Today slide and fasting screen, and fixes so a voice meal log is not lost or logged twice."],
+['Crash fixes', 'Crash fixes in native code on both systems: an out-of-memory crash in the Health Connect reader, an Apple Watch launch crash, a dead camera shutter on iOS, and an Android guard for Health Connect and billing crashes.']
 ] },
 { tab: 'AI chat', title: 'In the AI chat (NutriBites)', bg: '#B79CFF', shade: '#7F5FD6', items: [
-['Chat history', 'With sessions, follow-up questions and attachments.'],
+['Chat history', 'With sessions, and a follow-up chip you can tap.'],
 ['Background chat', 'A chat that keeps going when you switch apps.'],
 ['Weekly limit', 'For free users, with an upgrade card.'],
+['Faster answers', 'Found that a slow model endpoint caused the minute-long answers and changed the default, then cut each database read from five network round trips to three.'],
+['Backup model', "When the first model fails to start its answer, the chat now falls through to the backup model, with the cached system prompt restored."],
+['Signed-in user only', 'The chat API takes the user from the verified sign-in token, so a request naming another user is refused. With tests.'],
+['Attachments', 'Moved chat attachment storage on the server from Firebase to Cloudflare R2, and fixed an out-of-memory crash when attaching files.'],
 ['Health answers', 'Answers about glucose, vitals, water, weight and body measurements.'],
-['Voice assistant', 'It no longer drops the call when the phone locks.']
+['Voice assistant', '12 of its 51 app tools. The screen now stays awake during a call, so auto-lock no longer cuts it off, and I fixed four other causes of dropped or silent calls.'],
+['Diet-plan evaluation', 'A live test that generates real plans for 48 profiles and checks each against targets worked out independently and against safety rules.']
 ] },
 { tab: 'Servers', title: 'On the servers', bg: '#FFD23F', shade: '#D19F0A', items: [
-['Meal data export', 'As a CSV file, sent by email.'],
-['Image uploads', 'Presigned uploads to Cloudflare R2, with server-side image compression.'],
-['Discovery engine', 'Written in SQL. It decides which card a user sees next, with rate limits and tests.'],
-['Notification scheduler', "A fasting scheduler that respects each user's time zone, and a glucose check reminder."],
-['Push templates', 'Push notification templates in 12 languages.'],
-['Error alerts', 'Across three services, then a pass to stop them flooding.'],
-['Rate limit', 'Per IP address, and tighter security on the public gallery.'],
+['Discovery engine', "Built in four layers: SQL rules, a server client, a rate-limited API endpoint and the app cards, with SQL and unit tests. 7,049 lines, all mine."],
+['Cancel screen backend', 'The endpoint behind the cancel flow. It loads from one database call, because one new connection cost about 2.2 s on our servers.'],
+['Image uploads', 'Presigned uploads to Cloudflare R2, and image compression on the server for the photos it uploads.'],
+['Fasting notifications', "A fasting notification scheduler with quiet hours in each user's time zone, and a glucose check reminder."],
+['Maintenance recall', 'The server records who saw the maintenance screen, and a scheduled job tells them in 12 languages when the app is back.'],
+['Server SQL', 'Over a quarter of the live SQL in the main server is mine, in 27 files that are all mine.'],
+['Meal data export', 'The first version: the request handler, a one-a-day limit and the email flow. A teammate later rebuilt the file formats.'],
+['Push templates', 'Wrote the 12-language templates for the fasting, subscription, billing, referral, export, vacation, daily-summary and maintenance pushes.'],
+['Error alerts', 'Added error alerts at failure points across three services, then a pass to stop them flooding.'],
+['Rate limit', 'A per-IP rate limit on the public gallery endpoints, and tighter access checks there. A teammate hardened both the same day.'],
 ['Email check', 'A check that blocks throwaway email addresses.']
 ] },
 { tab: 'Quality', title: 'Quality', bg: '#3DDBA5', shade: '#1BA277', items: [
 ['12 languages', 'Added Vietnamese and took the app to 12 languages, with a translation style guide and a check that fails the build when a language is missing a line.'],
 ['Checks', 'A check before every commit, and a pipeline that runs the tests on every change.'],
+['Maestro flows', 'Wrote 44 of the 68 end-to-end test flows, about three quarters of the flow lines.'],
 ['Android SDK 36', 'Android updated to target SDK 36 for Play Store rules.'],
-['Releases', 'About 100 version bumps and store releases.'],
-['Developer docs', 'For deep links, remote config and onboarding.']
+['Releases', '77 version bumps, builds 147 to 234.'],
+['Developer docs', 'For deep links and remote config.']
 ] }
 ];
 if (lib < 0 || lib >= libGroups.length) { lib = 0; }
@@ -777,24 +800,24 @@ bg: stageBg[r[2]],
 inLabel: r[1] >= 20 ? (i + 1) + ' · ' + r[0] + ' · ' + sec : String(i + 1)
 };
 });
-var chatReads = [['Per database read', 1.24, 0.04], ['Planned-meal read', 0.47, 0.04]].map(function (r) {
+var chatReads = [['Network round trips per database read', 5, 3], ['Requests for the planned-meal read', 4, 1]].map(function (r) {
 return {
 name: r[0],
-before: r[1].toFixed(2) + ' s',
-after: r[2].toFixed(2) + ' s',
-bw: (Math.round(r[1] / 1.24 * 1000) / 10) + '%',
-aw: (Math.round(r[2] / 1.24 * 1000) / 10) + '%'
+before: String(r[1]),
+after: String(r[2]),
+bw: (Math.round(r[1] / 5 * 1000) / 10) + '%',
+aw: (Math.round(r[2] / 5 * 1000) / 10) + '%'
 };
 });
 
 var handMe = [
-['Build the feature, end to end.', 'Intermittent Fasting: the app screens, a Live Activity on iOS, a foreground service on Android and a notification scheduler on the server that respects time zones.', '#shipped', 'Proof in App library', '#B8E04A', '#86AB1F'],
-['Make it fast.', "The AI chat's database reads went from 1.24 s to 0.04 s. Measured on my machine. 0.08 s with the safety check that ships.", '#case-chat', 'Proof in Slow Answer', '#B79CFF', '#7F5FD6'],
+['Build the feature, end to end.', 'Intermittent Fasting: the app screens, a Live Activity on iOS, a foreground service on Android and a fasting notification scheduler on the server that respects time zones.', '#shipped', 'Proof in App library', '#B8E04A', '#86AB1F'],
+['Make it fast.', "AI chat answers took a minute because of a slow model endpoint and database reads that each made five network round trips. I fixed the endpoint and cut the round trips to three.", '#case-chat', 'Proof in Slow Answer', '#B79CFF', '#7F5FD6'],
 ['Find the bug nobody can reproduce.', 'A date that vanished only for users in Sydney.', '#case-sydney', 'Proof in Lost Day', '#FF7EB0', '#D24A80'],
-['Put AI in the product, and test it.', 'AI chat features, a merged fix in the official ElevenLabs Flutter SDK, and 1,800 replayed scan runs before one model change.', '#projects', 'Proof in App drawer, more in Files', '#FF8A3D', '#C85A12'],
+['Put AI in the product, and test it.', 'AI chat features, a merged fix in the official ElevenLabs Flutter SDK, and 1,800 replayed scan runs that showed a faster change got fewer hard cases right.', '#projects', 'Proof in App drawer, more in Files', '#FF8A3D', '#C85A12'],
 ['Answer a business question with data.', 'A revenue sources dashboard and an ads review, built from the production database.', '#reports', 'Proof in Files', '#5CC8FF', '#2291CC'],
-['Ship it.', 'Builds 96 to 234 on two stores, with review rejections and over-the-air patches handled.', '#growth', 'Proof in Megaphone', '#FFD23F', '#D19F0A'],
-['Check that it worked.', 'Three A/B tests. Two of them said "don\'t ship it".', '#growth', 'Proof in Megaphone', '#3DDBA5', '#1BA277']
+['Ship it.', '77 version bumps, builds 147 to 234, on two stores, with review rejections and over-the-air patches handled.', '#growth', 'Proof in Megaphone', '#FFD23F', '#D19F0A'],
+['Check that it worked.', 'Three A/B tests. One said "don\'t ship it". One cost sign-ups and was too small to call.', '#growth', 'Proof in Megaphone', '#3DDBA5', '#1BA277']
 ].map(function (r, i) {
 return { n: i + 1, problem: r[0], proof: r[1], href: r[2], where: r[3], bg: r[4], shade: r[5] };
 });
@@ -802,7 +825,7 @@ return { n: i + 1, problem: r[0], proof: r[1], href: r[2], where: r[3], bg: r[4]
 var closedDocs = [
 ['dashboard', 'Revenue sources dashboard', 'Where paying users come from, by platform, country and channel.', 'Built from the production database and the subscription platform, in 14 datasets, all read-only.', 'Dec 2026', '#5CC8FF', '#2291CC'],
 ['review', 'Ads review', 'How many users the ads really bring.', 'Checked against our own database.', 'Dec 2026', '#FFD23F', '#D19F0A'],
-['daily table', 'Daily business snapshot', 'One table a day from three systems.', 'It reads all three and writes to none.', 'Daily', '#3DDBA5', '#1BA277']
+['table on request', 'Daily business snapshot', 'One table from three systems, made when I ask for it.', 'It reads all three and writes to none.', 'On request', '#3DDBA5', '#1BA277']
 ].map(function (r) {
 return { kind: r[0], title: r[1], line: r[2], built: r[3], date: r[4], bg: r[5], shade: r[6] };
 });

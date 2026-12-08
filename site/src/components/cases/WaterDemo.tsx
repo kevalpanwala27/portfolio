@@ -19,8 +19,8 @@ export function WaterDemo() {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
             <span style={{ fontFamily: "var(--font-mono)", fontSize: 14, color: "var(--kv-muted)" }}>Network</span>
             <span style={{ display: "flex", gap: 6 }}>
-              <button type="button" onClick={() => water.setOnline(false)} aria-pressed={!water.online} style={{ font: "inherit", fontWeight: 700, cursor: "pointer", minHeight: 44, padding: "0 16px", border: "2px solid var(--kv-ink)", borderRadius: "22px 22px 14px 14px", background: water.online ? "#FFFFFF" : INK, color: water.online ? INK : CREAM }}>Offline</button>
-              <button type="button" onClick={() => water.setOnline(true)} aria-pressed={water.online} style={{ font: "inherit", fontWeight: 700, cursor: "pointer", minHeight: 44, padding: "0 16px", border: "2px solid var(--kv-ink)", borderRadius: "22px 22px 14px 14px", background: water.online ? "#1BA277" : "#FFFFFF", color: INK }}>Online</button>
+              <button type="button" onClick={() => water.setOnline(false)} aria-pressed={!water.online} className="kv-tint" style={{ font: "inherit", fontWeight: 700, cursor: "pointer", minHeight: 44, padding: "0 16px", border: "2px solid var(--kv-ink)", borderRadius: "22px 22px 14px 14px", background: water.online ? "#FFFFFF" : INK, color: water.online ? INK : CREAM }}>Offline</button>
+              <button type="button" onClick={() => water.setOnline(true)} aria-pressed={water.online} className="kv-tint" style={{ font: "inherit", fontWeight: 700, cursor: "pointer", minHeight: 44, padding: "0 16px", border: "2px solid var(--kv-ink)", borderRadius: "22px 22px 14px 14px", background: water.online ? "#1BA277" : "#FFFFFF", color: INK }}>Online</button>
             </span>
           </div>
           <div style={{ background: "#5CC8FF", border: "4px solid #FFFFFF", borderRadius: 30, padding: "14px 14px 16px", boxShadow: "0 10px 18px rgba(var(--kv-ink-rgb),0.22)", transform: "rotate(-1deg)", display: "flex", flexDirection: "column", gap: 10 }}>
@@ -46,7 +46,7 @@ export function WaterDemo() {
               <span style={{ fontSize: 14, lineHeight: "18px", fontWeight: 600 }}>Saved in database</span>
               <span aria-live="polite" style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 32), letterSpacing: "-0.03em" }}>{formatCount(water.saved)} ml</span>
             </div>
-            <div style={{ flex: "1 1 0", minWidth: 0, background: water.waiting > 0 ? "#FFD23F" : "#FFFFFF", borderRadius: 20, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 2 }}>
+            <div className="kv-tint" style={{ flex: "1 1 0", minWidth: 0, background: water.waiting > 0 ? "#FFD23F" : "#FFFFFF", borderRadius: 20, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 2 }}>
               <span style={{ fontSize: 14, lineHeight: "18px", fontWeight: 600 }}>Waiting to sync</span>
               <span aria-live="polite" style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 32), letterSpacing: "-0.03em" }}>{water.waitingLabel}</span>
             </div>

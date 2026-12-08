@@ -64,7 +64,7 @@ export const waterWidgetOfflineTaps: CaseStudy = {
         "When the app runs, it drains the queue. Each tap goes through the same code path as an in-app tap, so it is also mirrored to Apple Health or Health Connect, the phone's health data store. Finished tap ids go into a done list.",
         "The widget shows the saved total plus queued taps not yet marked done.",
         "Limits: a tap older than 3 days is dropped, a tap that fails 5 times for non-network reasons is dropped, and undo goes back 20 sips. Each tap carries the account id, so a tap made under another login is never logged to the wrong account.",
-        "I wrote the display rules once in Dart, ported them line for line to Swift and Kotlin, and pinned them with tests.",
+        "I wrote the display rules once in Dart, ported them line for line to Swift and Kotlin, and pinned the Dart rules with 19 tests.",
         "I removed both slow first approaches. iOS now uses a plain app intent. Android uses a broadcast receiver, a small component that queues the tap and redraws the widget.",
       ],
     },

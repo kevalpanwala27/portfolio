@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeroDevices } from "@/components/hero/HeroDevices";
+import { HeaderSpy } from "@/components/home/HeaderSpy";
 import { AboutApp } from "@/components/hero/apps/AboutApp";
 import { GuardsApp } from "@/components/hero/apps/GuardsApp";
 import { HabitsApp } from "@/components/hero/apps/HabitsApp";
@@ -15,14 +16,15 @@ import { workplaces } from "@/content/path";
 import type { LiveData } from "@/lib/live";
 import { fs, fsClamp } from "@/lib/type";
 
-/** The four chapter links. Drawn twice: inside the pinned bar on a wide page, in a row under it on a narrow one. */
+/** The five chapter links. Drawn twice: inside the pinned bar on a wide page, in a row under it on a narrow one. */
 function ChapterLinks() {
   return (
     <>
-      <a href="#nutriscan" style={{ color: "#FFF6E6", textDecoration: "none", padding: "11px 0" }}>NutriScan</a>
-      <a href="#cases" style={{ color: "#FFF6E6", textDecoration: "none", padding: "11px 0" }}>Case studies</a>
-      <a href="#ai" style={{ color: "#FFF6E6", textDecoration: "none", padding: "11px 0" }}>Working with AI</a>
-      <a href="#about" style={{ color: "#FFF6E6", textDecoration: "none", padding: "11px 0" }}>About</a>
+      <a href="#nutriscan" className="kv-link" style={{ color: "#FFF6E6", textDecoration: "none", padding: "11px 0" }}>NutriScan</a>
+      <a href="#cases" className="kv-link" style={{ color: "#FFF6E6", textDecoration: "none", padding: "11px 0" }}>Case studies</a>
+      <a href="#blog" className="kv-link" style={{ color: "#FFF6E6", textDecoration: "none", padding: "11px 0" }}>Blog</a>
+      <a href="#ai" className="kv-link" style={{ color: "#FFF6E6", textDecoration: "none", padding: "11px 0" }}>Working with AI</a>
+      <a href="#about" className="kv-link" style={{ color: "#FFF6E6", textDecoration: "none", padding: "11px 0" }}>About</a>
     </>
   );
 }
@@ -43,11 +45,12 @@ export function HomeHeader() {
       </a>
           <div style={{ display: "flex", alignItems: "center", gap: "0 24px", fontSize: 16, fontWeight: 600 }}>
             <nav aria-label="Chapters" className="kv-topbar-links"><ChapterLinks /></nav>
-            <a href={links.email} style={{ textDecoration: "none", background: "#FFF6E6", color: "var(--kv-ink)", fontWeight: 800, padding: "10px 20px", borderRadius: "22px 22px 14px 14px", boxShadow: "0 4px 0 #C9BFA6", whiteSpace: "nowrap" }}>Email me</a>
+            <a href={links.email} className="kv-press" style={{ textDecoration: "none", background: "#FFF6E6", color: "var(--kv-ink)", fontWeight: 800, padding: "10px 20px", borderRadius: "22px 22px 14px 14px", boxShadow: "0 4px 0 #C9BFA6", whiteSpace: "nowrap" }}>Email me</a>
           </div>
         </div>
       </header>
       <nav aria-label="Chapters" className="kv-chapters-row"><ChapterLinks /></nav>
+      <HeaderSpy />
     </>
   );
 }
@@ -66,11 +69,11 @@ export function Hero({ live }: { live: LiveData }) {
           <p style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: fsClamp(22, "2.2cqi", 30), lineHeight: 1.15, letterSpacing: "-0.01em", color: "#FFD23F", textWrap: "balance" }}>I build the app, the native code, the backend and the AI. Then I measure whether it worked.</p>
           <p style={{ margin: 0, maxWidth: 500, fontSize: 18 }}>One year as a core engineer on NutriScan, an AI nutrition app on iOS, Android and Apple Watch in 12 languages. Before that, I built and shipped a learning app alone as an intern.</p>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 16px" }}>
-            <a href={links.email} style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", background: "#FFD23F", color: "var(--kv-ink)", fontWeight: 800, fontSize: 18, lineHeight: "24px", padding: "15px 26px", borderRadius: "30px 30px 18px 18px", boxShadow: "0 5px 0 #D19F0A,0 16px 24px rgba(var(--kv-glow-rgb),0.4)" }}>
+            <a href={links.email} className="kv-press" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", background: "#FFD23F", color: "var(--kv-ink)", fontWeight: 800, fontSize: 18, lineHeight: "24px", padding: "15px 26px", borderRadius: "30px 30px 18px 18px", boxShadow: "0 5px 0 #D19F0A,0 16px 24px rgba(var(--kv-glow-rgb),0.4)" }}>
               <Icon size={22} stroke="var(--kv-ink)" strokeWidth={2.2}><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M3.5 7.5l8.5 6 8.5-6" /></Icon>
               <span>Email me</span>
             </a>
-            <Link href={links.resume} prefetch={false} style={{ textDecoration: "none", color: "#FFF6E6", fontWeight: 800, fontSize: 18, lineHeight: "24px", padding: "13px 24px", border: "2px solid #FFF6E6", borderRadius: "30px 30px 18px 18px" }}>Read my resume</Link>
+            <Link href={links.resume} prefetch={false} className="kv-press" style={{ textDecoration: "none", color: "#FFF6E6", fontWeight: 800, fontSize: 18, lineHeight: "24px", padding: "13px 24px", border: "2px solid #FFF6E6", borderRadius: "30px 30px 18px 18px" }}>Read my resume</Link>
           </div>
           <div style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: 12, background: "var(--kv-deep)", borderRadius: "24px 24px 14px 14px", padding: "12px 20px 12px 16px" }}>
             <span aria-hidden="true" style={{ flex: "0 0 10px", width: 10, height: 10, borderRadius: 5, background: "#3DDBA5", animation: "kvpulse 1.6s ease-in-out infinite" }} />

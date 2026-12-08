@@ -29,7 +29,7 @@ export function CrashCase() {
         <div className="kv-extra" style={{ display: "contents" }}>
         <FactRow label="What" labelWidth={54} compact>For people whose watch records heart rate every few seconds, the Android app crashed about 15 s after every launch.</FactRow>
         <FactRow label="Cause" labelWidth={54} compact>The app pulled 30 days of raw readings into memory in one message. That can be 1.3 million samples.</FactRow>
-        <FactRow label="Fix" labelWidth={54} compact strong>Sum the readings per day in Kotlin. About 30 day rows cross to the app, not 1.3 million samples.</FactRow>
+        <FactRow label="Fix" labelWidth={54} compact strong>Summarise the readings per day in Kotlin. About 30 day rows cross to the app, not 1.3 million samples.</FactRow>
         <FactRow label="Proof" labelWidth={54} compact>Peak memory fell to between 49 and 164 MB. All 6 vitals matched an independent calculation.</FactRow>
         <div style={{ paddingTop: 8, borderTop: "1px solid #E7DCC3", fontSize: 14, lineHeight: "20px", color: "var(--kv-muted)" }}>Note: tested on Android 16 and 17 emulators with generated data.</div>
         </div>

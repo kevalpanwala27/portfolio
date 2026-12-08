@@ -22,9 +22,9 @@
           ]
         },
         {
-          "heading": "How I found it",
+          "heading": "How it was found",
           "paragraphs": [
-            "An internal ticket was raised right after the clock change on 4 Oct 2026. Working through the app's date arithmetic for that week reproduced the skip."
+            "An internal ticket was raised after the clock change. I reproduced the skip by working through the app's date arithmetic for that week."
           ]
         },
         {
@@ -54,7 +54,7 @@
           "heading": "How I know it worked",
           "paragraphs": [
             "I set a real Android phone to the Australia/Sydney time zone. Every day from 5 October back to 28 September was reachable with its own meals. The calendar jump to 4 October worked. The copy-meal date list was correct.",
-            "A unit test walks back 6 steps from three anchor dates. They cover the Australian spring-forward, the European fall-back and the US fall-back. The test checks that every day is hit once and that the round-trip count matches."
+            "A unit test checks 6 dates, 5 steps back, from each of three anchor dates. They cover the Australian spring-forward, the European fall-back and the US fall-back. The test checks that every day is hit once and that the round-trip count matches."
           ]
         },
         {
@@ -141,7 +141,7 @@
             "When the app runs, it drains the queue. Each tap goes through the same code path as an in-app tap, so it is also mirrored to Apple Health or Health Connect, the phone's health data store. Finished tap ids go into a done list.",
             "The widget shows the saved total plus queued taps not yet marked done.",
             "Limits: a tap older than 3 days is dropped, a tap that fails 5 times for non-network reasons is dropped, and undo goes back 20 sips. Each tap carries the account id, so a tap made under another login is never logged to the wrong account.",
-            "I wrote the display rules once in Dart, ported them line for line to Swift and Kotlin, and pinned them with tests.",
+            "I wrote the display rules once in Dart, ported them line for line to Swift and Kotlin, and pinned the Dart rules with 19 tests.",
             "I removed both slow first approaches. iOS now uses a plain app intent. Android uses a broadcast receiver, a small component that queues the tap and redraws the widget."
           ]
         },
@@ -268,7 +268,7 @@
           "heading": "What I would still check",
           "paragraphs": [
             "The old production build was never timed, so I have no before number for the work as a whole.",
-            "The parity test was later removed from the branch at my tech lead's request, so nothing guards the calculation today.",
+            "The parity test was removed before I committed, at my tech lead's request, so nothing guards the calculation today.",
             "iOS was tested on a simulator with seeded data only. I have no measurement from a real iPhone or Apple Watch. Each timing is a single run on one test phone or one simulator."
           ]
         }
@@ -292,7 +292,7 @@
         {
           "value": "13 of 13",
           "label": "parity test results identical between old and new calculations",
-          "note": "The test was later removed at my tech lead's request, so nothing guards this today."
+          "note": "The test was removed before I committed, at my tech lead's request, so nothing guards this today."
         },
         {
           "value": "3 lanes",
@@ -323,7 +323,7 @@
         "value": "1.3M samples",
         "label": "heart-rate readings a watch can write in 30 days, read into memory in one message"
       },
-      "summary": "The Android app crashed about 15 seconds after every launch for people whose watch wrote heart rate every few seconds, because it tried to read a month of raw readings into memory at once. The fix sums the readings per day in native Kotlin, so only about 30 day rows reach the app.",
+      "summary": "The Android app crashed about 15 seconds after every launch for people whose watch wrote heart rate every few seconds, because it tried to read a month of raw readings into memory at once. The fix summarises the readings per day in native Kotlin, so only about 30 day rows reach the app.",
       "sections": [
         {
           "heading": "What went wrong",
@@ -425,7 +425,7 @@
         "Cloud Run",
         "Flutter"
       ],
-      "date": "Server 3 Apr 2026. App-side cancel dialog 7 Apr 2026.",
+      "date": "Server and the app's cancel action 3 Apr 2026. Confirmation dialog 7 Apr 2026.",
       "headline": {
         "value": "2 checkpoints",
         "label": "where a running scan checks the database for a cancelled flag"
@@ -448,7 +448,7 @@
         {
           "heading": "The fix",
           "paragraphs": [
-            "I built the server side in four commits on 3 Apr 2026. On 7 Apr 2026 I added the app side: a confirmation dialog before a scan in progress is cancelled.",
+            "I built the server side in four commits on 3 Apr 2026, and the app's cancel action the same day. On 7 Apr 2026 I added a confirmation dialog before a scan in progress is cancelled.",
             "The server cancel has two layers, plus cleanup:"
           ],
           "bullets": [
@@ -477,12 +477,12 @@
         },
         {
           "value": "5",
-          "label": "tables cleaned up after a cancel"
+          "label": "tables my first version cleaned up after a cancel"
         },
         {
           "value": "4",
           "label": "server commits, all on 3 Apr 2026",
-          "note": "The app-side dialog followed on 7 Apr 2026."
+          "note": "The app's cancel action came the same day. Its confirmation dialog followed on 7 Apr 2026."
         }
       ],
       "caveats": [
@@ -603,12 +603,38 @@
         "SQLAlchemy",
         "LLM agents"
       ],
-      "date": "10 and 11 Sep 2026.",
+      "date": "10 and 11 Sep 2026, with a follow-up on 24 Sep.",
       "headline": {
-        "value": "1.24 s to 0.04 s",
-        "label": "per database read in the chat assistant, measured on my machine"
+        "value": "5 round trips to 3",
+        "label": "per database read in the chat assistant, on the server"
       },
-      "summary": "On our test server, two answers from NutriBites, the AI chat inside NutriScan, took 54 s and 66 s. I timed every stage of one answer, then cut each database read from 1.24 s to 0.04 s, measured on my machine.",
+      "summary": "On our test server, two answers from NutriBites, the AI chat inside NutriScan, took 54 s and 66 s. I timed every stage of one answer, then fixed the two causes: a slow model endpoint, and database reads that each made five network round trips.",
+      "numbers": [
+        {
+          "value": "54 s and 66 s",
+          "label": "two chat answers on our test server"
+        },
+        {
+          "value": "5 to 3",
+          "label": "network round trips per database read on the server",
+          "note": "Before: 1.24 s per read on the test server. I did not time the server after the change. The read-only check that ships is 2 of the 3."
+        },
+        {
+          "value": "0.47 s to 0.04 s",
+          "label": "the planned-meal read",
+          "note": "Measured on my machine, before and after."
+        },
+        {
+          "value": "36.9 s",
+          "label": "of one 53.9 s answer was spent in three calls to the AI model",
+          "note": "The same request took 2.2 to 3.7 s through one endpoint and 5.9 to 27.5 s through the other, 6 runs each."
+        },
+        {
+          "value": "6.2 s",
+          "label": "added by 3 queries and 4 fetches running one after another",
+          "note": "Stages rounded, from one trace of 53.9 s."
+        }
+      ],
       "sections": [
         {
           "heading": "What went wrong",
@@ -639,29 +665,37 @@
           "heading": "The cause",
           "paragraphs": [
             "There were two causes. The first was the AI model's endpoint. Its three calls, two for planning and one that writes SQL, took 36.9 s of the 53.9 s. The same request took 2.2 to 3.7 s through one endpoint and 5.9 to 27.5 s through the other, over 6 runs each.",
-            "The second was the database. Reads ran one after another: 3 queries and 4 fetches added 6.2 s. Every read paid for several network round trips, and the same user data was fetched more than once per question.",
+            "The second was the database. Reads ran one after another: 3 queries and 4 fetches added 6.2 s. Each read made five network round trips, 1.24 s in all on the test server, and the same user data was fetched more than once per question.",
             "I ruled one thing out. I measured the model's thinking setting and it made no difference."
           ]
         },
         {
           "heading": "The fix",
           "paragraphs": [
-            "I changed how the chat reads the database. The same work included timeouts with a backup model, and a database connection that can only read. The chat engine already existed. I hardened it and sped it up.",
+            "The chat engine already existed. I sped it up. The service had been running on the slower endpoint by default, and I made the faster one the default.",
             "The changes to the reads:"
           ],
           "bullets": [
+            "The query wrapper is now built once, not for every query, so a read no longer re-reads the structure of every table first.",
             "A per-request prefetch starts the reads that every heavy question needs (targets, today's planned meal and memory) at the start of the request, and hands the same result to every caller.",
-            "Each read became a single round trip. The database engine stopped opening a transaction and pinging before each query.",
+            "Each read made fewer round trips. The database engine stopped opening a transaction and pinging before each query.",
             "The planned-meal read became one SQL statement, where before it was several REST calls.",
             "Known question templates run up front, so the planner can skip the slow step where the model writes SQL."
           ]
         },
         {
+          "heading": "The read-only check",
+          "paragraphs": [
+            "To save round trips I first removed the read-only guard on the chat's database connection. Review caught it and I put it back the same morning. It costs 2 of the 3 round trips a read makes today.",
+            "The guard and the backup model were already there before me. Two weeks later, on 24 Sep 2026, I made the chat fall through to the existing backup model when the first model fails to start its answer, and restored the cached system prompt when it does."
+          ]
+        },
+        {
           "heading": "How I know it worked",
           "paragraphs": [
-            "I timed it locally before and after. Per-query time went from 1.24 s to 0.04 s. The planned-meal read went from 0.47 s to 0.04 s.",
+            "I did not time the server after the change. On my machine a read then took 0.04 s, or 0.08 s with the read-only guard back. The planned-meal read went from 0.47 s to 0.04 s on my machine.",
             "The one-statement planned-meal result was byte-equal to the old path. On the read-only connection, Postgres refused writes: insert, update, delete and create table.",
-            "All of these numbers are from my machine. After review the hard read-only guard was restored. With it back, the local figure was 0.08 s. On the real server the guard costs about 2 round trips per query, so 0.04 s is the local best case."
+            "The 1.24 s comes from the test server's traces and the 0.04 s from my machine, so I do not set them side by side as a before and after."
           ]
         },
         {
@@ -672,38 +706,12 @@
           ]
         }
       ],
-      "numbers": [
-        {
-          "value": "54 s and 66 s",
-          "label": "two chat answers on our test server"
-        },
-        {
-          "value": "1.24 s to 0.04 s",
-          "label": "per database read",
-          "note": "Measured on my machine. The live server keeps a read-only safety check that costs more."
-        },
-        {
-          "value": "0.47 s to 0.04 s",
-          "label": "the planned-meal read",
-          "note": "Measured on my machine."
-        },
-        {
-          "value": "36.9 s",
-          "label": "of one 53.9 s answer was spent in three calls to the AI model",
-          "note": "The same request took 2.2 to 3.7 s through one endpoint and 5.9 to 27.5 s through the other, 6 runs each."
-        },
-        {
-          "value": "6.2 s",
-          "label": "added by 3 queries and 4 fetches running one after another",
-          "note": "Stages rounded, from one trace of 53.9 s."
-        }
-      ],
       "caveats": [
-        "All database timings were measured on my machine and are the local best case. None is a production number.",
-        "The live server keeps a hard read-only guard that costs about 2 round trips per query. With the guard back, the local figure was 0.08 s.",
+        "The 1.24 s figure is from the test server. The 0.04 s, 0.08 s and 0.47 s figures are from my machine. The server was not timed after the change.",
+        "The round-trip counts come from the code and my notes, not from a timed run.",
         "End-to-end chat response time after deploy was not measured.",
         "The stage values are rounded and come from one trace.",
-        "I did not build the chat engine. I hardened and sped up an existing one."
+        "I did not build the chat engine, its backup model or its read-only guard. I sped up an existing engine and kept the guard."
       ],
       "demo": "chat-timeline",
       "next": "sydney-missing-day"

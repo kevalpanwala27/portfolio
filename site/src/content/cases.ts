@@ -60,10 +60,10 @@ export const chatStages: ChatStage[] = [
   { name: "save", seconds: 0.9, kind: "other" },
 ];
 
-/** Database read times in seconds, before and after. Measured locally. */
+/** Counts per read, before and after: network round trips, and requests for the planned-meal read. From the code and notes, not a timed run. */
 export const chatReads = [
-  { name: "Per database read", before: 1.24, after: 0.04 },
-  { name: "Planned-meal read", before: 0.47, after: 0.04 },
+  { name: "Network round trips per database read", before: 5, after: 3 },
+  { name: "Requests for the planned-meal read", before: 4, after: 1 },
 ];
 
 /** Both read charts share one scale: the slowest read fills the bar. */

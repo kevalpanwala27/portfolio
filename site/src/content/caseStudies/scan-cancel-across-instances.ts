@@ -4,7 +4,7 @@ export const scanCancelAcrossInstances: CaseStudy = {
   slug: "scan-cancel-across-instances",
   title: "Cancelling an AI scan that runs on another server",
   stack: ["Python", "FastAPI", "Postgres", "Cloud Run", "Flutter"],
-  date: "Server 3 Apr 2026. App-side cancel dialog 7 Apr 2026.",
+  date: "Server and the app's cancel action 3 Apr 2026. Confirmation dialog 7 Apr 2026.",
   headline: {
     value: "2 checkpoints",
     label: "where a running scan checks the database for a cancelled flag",
@@ -18,12 +18,12 @@ export const scanCancelAcrossInstances: CaseStudy = {
     },
     {
       value: "5",
-      label: "tables cleaned up after a cancel",
+      label: "tables my first version cleaned up after a cancel",
     },
     {
       value: "4",
       label: "server commits, all on 3 Apr 2026",
-      note: "The app-side dialog followed on 7 Apr 2026.",
+      note: "The app's cancel action came the same day. Its confirmation dialog followed on 7 Apr 2026.",
     },
   ],
   sections: [
@@ -43,7 +43,7 @@ export const scanCancelAcrossInstances: CaseStudy = {
     {
       heading: "The fix",
       paragraphs: [
-        "I built the server side in four commits on 3 Apr 2026. On 7 Apr 2026 I added the app side: a confirmation dialog before a scan in progress is cancelled.",
+        "I built the server side in four commits on 3 Apr 2026, and the app's cancel action the same day. On 7 Apr 2026 I added a confirmation dialog before a scan in progress is cancelled.",
         "The server cancel has two layers, plus cleanup:",
       ],
       bullets: [

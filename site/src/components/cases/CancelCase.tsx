@@ -33,8 +33,8 @@ export function CancelCase() {
         <div className="kv-extra" style={{ display: "contents" }}>
         <FactRow label="What" labelWidth={54} compact>A meal scan runs for many seconds on one server. The cancel request can reach a different one.</FactRow>
         <FactRow label="Fix" labelWidth={54} compact strong>Two layers. If the scan is on this server, stop it at once so no more AI tokens are spent. Always write a "cancelled" flag to the database, which the scan checks before the costly model call and before saving.</FactRow>
-        <FactRow label="Result" labelWidth={54} compact>No half-finished meal in the user's history. Rows already created are cleaned from 5 tables.</FactRow>
-        <FactRow label="Built" labelWidth={54} compact>Server side built in one day, 3 Apr 2026. The app's confirm dialog followed on 7 Apr.</FactRow>
+        <FactRow label="Result" labelWidth={54} compact>In my version, rows already created were removed from 5 tables. A teammate later changed this to hide the scan instead.</FactRow>
+        <FactRow label="Built" labelWidth={54} compact>Server side and the app's cancel action built in one day, 3 Apr 2026. The confirm dialog followed on 7 Apr.</FactRow>
         </div>
         <StoryLink href={caseStudyPages.scanCancel} title="Cancelling an AI scan that runs on another server" />
       </div>

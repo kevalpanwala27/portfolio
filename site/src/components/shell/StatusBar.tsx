@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 /** The strip across the top of an opened app: who the phone belongs to, the notch, and the status pill. The page's banner landmark. Pinned to the top of the window. */
-export function StatusBar() {
+export function StatusBar({ progress = false }: { progress?: boolean }) {
   return (
     <header className="no-print kv-topbar" style={{ background: "var(--kv-ink)", color: "#FFF6E6" }}>
       <div style={{ maxWidth: 1240, margin: "0 auto", padding: "6px clamp(16px,4cqi,32px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
@@ -15,6 +15,8 @@ export function StatusBar() {
           <span>Open to roles</span>
         </span>
       </div>
+      {/* Reading progress. Drawn only where the browser can tie it to the scroll position (globals.css, "Motion" 6). */}
+      {progress ? <span aria-hidden="true" className="kv-read" /> : null}
     </header>
   );
 }

@@ -11,21 +11,21 @@ export function NutriApp() {
       </div>
       <div style={{ background: "#FFFFFF", borderRadius: 18, padding: "10px 14px" }}>
         <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "18px", color: "var(--kv-muted)" }}>Flutter</div>
-        <div style={{ fontWeight: 700, lineHeight: "20px" }}>Intermittent Fasting, Onboarding v2, Home 2.0</div>
+        <div style={{ fontWeight: 700, lineHeight: "20px" }}>Intermittent Fasting, the cancel flow, the paywall</div>
       </div>
       <div style={{ background: "#FFFFFF", borderRadius: 18, padding: "10px 14px" }}>
         <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "18px", color: "var(--kv-muted)" }}>Swift and Kotlin</div>
-        <div style={{ fontWeight: 700, lineHeight: "20px" }}>7 Android home-screen widgets and their iOS versions</div>
+        <div style={{ fontWeight: 700, lineHeight: "20px" }}>5 of the 6 live home-screen widgets, a Live Activity</div>
       </div>
       <div style={{ background: "#FFFFFF", borderRadius: 18, padding: "10px 14px" }}>
         <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "18px", color: "var(--kv-muted)" }}>FastAPI and Postgres</div>
-        <div style={{ fontWeight: 700, lineHeight: "20px" }}>Meal-scan cancellation, images moved to Cloudflare R2</div>
+        <div style={{ fontWeight: 700, lineHeight: "20px" }}>Discovery engine in SQL, images moved to Cloudflare R2</div>
       </div>
       <div style={{ background: "#FFFFFF", borderRadius: 18, padding: "10px 14px" }}>
         <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "18px", color: "var(--kv-muted)" }}>LLM agents</div>
-        <div style={{ fontWeight: 700, lineHeight: "20px" }}>NutriBites chat features, read-only SQL for model-written queries</div>
+        <div style={{ fontWeight: 700, lineHeight: "20px" }}>Chat history, faster answers, a token check on every request</div>
       </div>
-      <a href="#nutriscan" style={{ marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", minHeight: 48, textDecoration: "none", background: "var(--kv-ink)", color: "#FFF6E6", fontWeight: 700, fontSize: 16, borderRadius: "24px 24px 14px 14px", boxShadow: "0 4px 0 var(--kv-shade)" }}>Open the full chapter below</a>
+      <a href="#nutriscan" className="kv-press" style={{ marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", minHeight: 48, textDecoration: "none", background: "var(--kv-ink)", color: "#FFF6E6", fontWeight: 700, fontSize: 16, borderRadius: "24px 24px 14px 14px", boxShadow: "0 4px 0 var(--kv-shade)" }}>Open the full chapter below</a>
     </div>
   );
 }

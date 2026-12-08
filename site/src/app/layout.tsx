@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Mono, Figtree } from "next/font/google";
 import { jobTitle, siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
-import { paletteCss, paletteScript } from "@/lib/palettes";
+import { paletteCss, paletteLabelCss, paletteScript } from "@/lib/palettes";
 
 // Self-hosted by next/font: the browser makes no request to Google.
 const bricolage = Bricolage_Grotesque({
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${bricolage.variable} ${figtree.variable} ${dmMono.variable}`} suppressHydrationWarning>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: paletteCss }} />
+        <style dangerouslySetInnerHTML={{ __html: paletteCss + paletteLabelCss }} />
         <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
         {/* Marks that scripts run, so the phone layout only folds parts away when its "show more" buttons can work. */}
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.setAttribute("data-kv-js","")' }} />

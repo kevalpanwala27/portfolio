@@ -5,6 +5,7 @@ import { caseApps } from "@/components/cases/caseApps";
 import { caseStudies } from "@/content/caseStudies";
 import { handMeProblems } from "@/content/handMe";
 import { placeholders } from "@/content/placeholders";
+import { posts } from "@/content/posts";
 
 // Renders the real pages to HTML in Node (no browser, no server) and checks the links and anchors in that HTML.
 // Next's server-only pieces are stubbed, <Link> becomes a plain <a>, and fetch always fails, so the pages
@@ -48,11 +49,14 @@ beforeAll(async () => {
 });
 
 describe("home page", () => {
-  it("renders all thirteen chapters", () => {
+  it("renders all fourteen chapters", () => {
     expect(home.length).toBeGreaterThan(100_000);
-    // the hero has no id of its own; the other twelve chapters are sections with one
-    expect([...home.matchAll(/<section\b/g)]).toHaveLength(13);
-    expect([...home.matchAll(/<section id="/g)]).toHaveLength(12);
+    // the hero has no id of its own; the other thirteen chapters are sections with one
+    expect([...home.matchAll(/<section\b/g)]).toHaveLength(14);
+    expect([...home.matchAll(/<section id="/g)]).toHaveLength(13);
+    // the blog sits straight after the case studies
+    const order = [...home.matchAll(/<section id="([a-z-]+)"/g)].map((match) => match[1]);
+    expect(order.slice(order.indexOf("cases"), order.indexOf("cases") + 3)).toEqual(["cases", "blog", "ostello"]);
   });
 
   it("every in-page anchor has a matching id", () => {
@@ -88,7 +92,7 @@ describe("home page", () => {
   });
 
   it("internal links go only to pages that exist", () => {
-    const known = new Set(["/", "/work", "/resume", ...caseStudies.map((study) => `/work/${study.slug}`)]);
+    const known = new Set(["/", "/work", "/resume", "/blog", ...caseStudies.map((study) => `/work/${study.slug}`), ...posts.map((post) => `/blog/${post.slug}`)]);
     const internal = [...new Set(hrefs(home).filter((href) => href.startsWith("/")))];
     expect(internal.filter((href) => !known.has(href.split("#")[0]))).toEqual([]);
   });
@@ -126,7 +130,7 @@ describe("home page", () => {
     expect(words).toContain("from the App Store, checked hourly");
     expect(words).not.toContain("refresh every hour from GitHub");
     expect(words).not.toContain("GitHub's live count");
-    expect(words).toContain("1,110");
+    expect(words).toContain("1,105");
     expect(words).toContain("commits, across 7 repositories");
     // the dates of that year are given once
     expect(words.split("6 Dec 2025 to 3 Dec 2026")).toHaveLength(2);
@@ -165,9 +169,10 @@ describe("/work and the case pages", () => {
       const anchors = hrefs(html).filter((href) => href.startsWith("#"));
       expect(anchors.filter((href) => !present.has(href.slice(1))), study.slug).toEqual([]);
       expect(all.filter((id, i) => all.indexOf(id) !== i), study.slug).toEqual([]);
-      // the way back to the home page names an anchor that the home page has
+      // the way back to the home page names an anchor that the home page has; the footer adds its NutriScan link
       const back = hrefs(html).filter((href) => href.startsWith("/#"));
-      expect(back, study.slug).toEqual([`/#${caseApps[study.slug].anchor}`]);
+      expect(back, study.slug).toEqual([`/#${caseApps[study.slug].anchor}`, "/#nutriscan"]);
+      expect(ids(home), study.slug).toContain("nutriscan");
     }
   });
 

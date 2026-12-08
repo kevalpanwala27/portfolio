@@ -5,6 +5,7 @@ import { Contact } from "@/components/chapters/Contact";
 import { Growth } from "@/components/chapters/Growth";
 import { HandMe } from "@/components/chapters/HandMe";
 import { Hero, HomeHeader } from "@/components/chapters/Hero";
+import { Notes } from "@/components/chapters/Notes";
 import { NutriScan } from "@/components/chapters/NutriScan";
 import { Ostello } from "@/components/chapters/Ostello";
 import { Path } from "@/components/chapters/Path";
@@ -47,6 +48,7 @@ export default async function HomePage() {
         <Path />
         <NutriScan live={live} />
         <CaseStudies />
+        <Notes />
         <Ostello />
         <Projects />
         <WorkingWithAi />

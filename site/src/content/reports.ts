@@ -31,17 +31,17 @@ export const closedDocs: ClosedDoc[] = [
     shade: "#D19F0A",
   },
   {
-    kind: "daily table",
+    kind: "table on request",
     title: "Daily business snapshot",
-    line: "One table a day from three systems.",
+    line: "One table from three systems, made when I ask for it.",
     built: "It reads all three and writes to none.",
-    date: "Daily",
+    date: "On request",
     color: "#3DDBA5",
     shade: "#1BA277",
   },
 ];
 
-/** Before and after test: average scan time over the replayed scans, in seconds. */
+/** Before and after test: median scan time over the replayed scans (estimated end to end), in seconds. */
 export const replaySpeed = [
   { name: "Before", seconds: 26.8, color: "#FF6B57", labelColor: "#FFF6E6" },
   { name: "After", seconds: 16.4, color: "#3DDBA5", labelColor: "#3DDBA5" },

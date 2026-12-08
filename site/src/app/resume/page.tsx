@@ -10,10 +10,15 @@ import styles from "./resume.module.css";
 
 export const metadata: Metadata = pageMetadata({ title: "Resume", description: resumeSummary, path: "/resume", type: "profile" });
 
+// A resume names no AI coding tool. The home page's skills chapter may; this page drops that one item.
+const resumeSkillGroups = skillGroups
+  .map((group) => ({ ...group, items: group.items.filter((item) => !/Claude Code/.test(item)) }))
+  .filter((group) => group.items.length > 0);
+
 // On screen this is a document opened in the phone's Files app. On paper it is a plain A4 resume (see resume.module.css).
 export default function ResumePage() {
   return (
-    <AppScreen>
+    <AppScreen enter>
       <div className={styles.page}>
         <AppBar back={{ href: "/", label: "Home" }} action={<PrintButton />} />
         <div className={`${styles.crumbs} no-print`}>
@@ -89,7 +94,7 @@ export default function ResumePage() {
             <h2 id="resume-skills" className={styles.sectionTitle}>Skills</h2>
             <div className={styles.sectionBody}>
               <dl className={styles.rows}>
-                {skillGroups.map((group) => (
+                {resumeSkillGroups.map((group) => (
                   <div key={group.label} style={{ display: "contents" }}>
                     <dt>{group.label}</dt>
                     <dd>{group.items.join(", ")}</dd>

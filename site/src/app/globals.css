@@ -11,6 +11,17 @@
   --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: var(--font-figtree), Figtree, system-ui, sans-serif;
   --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+  /* Motion: the only durations, easings and distances the site moves by (see "Motion" below). */
+  --kv-t-press: 100ms; /* a control giving way under a finger */
+  --kv-t-fast: 180ms; /* hover, a toggle or a tab changing, content that was just revealed */
+  --kv-t-open: 260ms; /* an app opening on the hero phone */
+  --kv-t-page: 320ms; /* a page arriving */
+  --kv-ease: cubic-bezier(0.2, 0.7, 0.2, 1); /* quick start, soft landing */
+  --kv-ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1); /* the same with a small overshoot */
+  --kv-rise: 12px; /* how far a chapter block rises as it arrives */
+  --kv-rise-band: 180px; /* and over how much scrolling */
+  --kv-push: 16px; /* how far a page slides as it arrives */
+  --kv-stagger: 30ms; /* the gap between one icon of the hero phone settling in and the next */
 }
 
 html {
@@ -179,7 +190,305 @@ main > section[id] {
   }
 }
 
+/* ---------- Finding your way ----------
+   One hover for every plain link (kv-link: the header, the footer, the row under the email button): a 2px
+   underline. Pills press and cards lift instead (see "Motion" 2).
+   The header link of the chapter being read is underlined in yellow; HeaderSpy sets aria-current on it.
+   Once the hero has been left, the pinned bar turns a shade darker and casts a shadow. */
+@media (hover: hover) {
+  .kv-link:hover {
+    text-decoration: underline 2px !important;
+    text-underline-offset: 4px !important;
+  }
+}
+
+nav[aria-label="Chapters"] a[aria-current] {
+  text-decoration: underline 3px #ffd23f !important;
+  text-underline-offset: 7px !important;
+}
+
+html[data-kv-past-hero] .kv-topbar,
+html[data-kv-past-hero] .kv-chapters-row {
+  background: var(--kv-deep) !important;
+}
+
+html[data-kv-past-hero] .kv-topbar {
+  box-shadow: 0 1px 0 rgba(255, 246, 230, 0.2), 0 10px 22px rgba(var(--kv-glow-deep-rgb), 0.35);
+}
+
+/* Text for a screen reader only: it takes no room and is not drawn. */
+.kv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The footer's three lists: side by side, and on a phone two up with the address on a line of its own. */
+@media (max-width: 640px) {
+  .kv-footer-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .kv-footer-nav > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Motion ----------
+   The site is drawn as a phone, so it moves like one: short, quiet, and only where something just changed.
+   The effects are numbered below. The rules they all follow:
+     - Screen only, and only for people who have not asked for less motion. The rule above switches everything
+       off for them, and paper never animates (see "Paper").
+     - Nothing here hides content. Every keyframe ends at the element's own style, no opacity is set outside a
+       keyframe, and the two scroll-driven effects sit inside @supports: a browser without them shows the page
+       as it always was.
+     - Transform and opacity only. The one exception is the colour of a demo's own controls (kv-tint).
+     - Durations, easings and distances come from the --kv-t-*, --kv-ease* and --kv-rise/--kv-push tokens in :root.
+   To switch one effect off, delete its block. To switch all of it off, delete this section. */
+
+@keyframes kv-app-open {
+  from { opacity: 0; transform: scale(0.9); }
+  60% { opacity: 1; }
+}
+
+/* 1.03, not more: the home screen fills its phone, and anything larger would reach past the screen's padding
+   and give the screen a scrollbar for a moment. */
+@keyframes kv-home-in {
+  from { opacity: 0; transform: scale(1.03); }
+}
+
+@keyframes kv-rise {
+  from { opacity: 0; transform: translateY(var(--kv-rise)); }
+}
+
+@keyframes kv-page-in {
+  from { opacity: 0; transform: translateY(var(--kv-push)); }
+}
+
+@keyframes kv-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes kv-pop {
+  from { opacity: 0; transform: scale(0.8); }
+}
+
+@keyframes kv-icon-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.9); }
+}
+
+@keyframes kv-bar-in {
+  from { transform: scaleY(0); }
+}
+
+@keyframes kv-meter-in {
+  from { transform: scaleX(0); }
+}
+
+@keyframes kv-tick {
+  from { opacity: 0; transform: translateY(35%); }
+}
+
+@keyframes kv-read {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* 6. The reading bar is not drawn at all unless the rules below turn it on. */
+.kv-read {
+  display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* 1. Hero phone. An app grows out of the icon that was tapped: HeroDevices sets transform-origin to that icon.
+        Going Home, the home screen settles back from a touch larger. Enter only: nothing waits to leave. */
+  .kv-app-open {
+    animation: kv-app-open var(--kv-t-open) var(--kv-ease-spring) backwards;
+  }
+
+  .kv-home-in {
+    animation: kv-home-in var(--kv-t-fast) var(--kv-ease) backwards;
+  }
+
+  /* 2. Press and hover. Every button, and every link marked kv-press, gives a little under a finger or a click.
+        On a device with a real pointer, a card that is a link (kv-lift) rises 2px over a deeper shadow, and the
+        arrow of a "read more" link (kv-arrow) moves 3px. The shadow is a layer that fades in, so the card's own
+        shadow is never repainted. */
+  button,
+  .kv-press {
+    transition: transform var(--kv-t-press) var(--kv-ease);
+  }
+
+  @media (hover: hover) {
+    .kv-lift {
+      position: relative;
+      transition: transform var(--kv-t-fast) var(--kv-ease);
+    }
+
+    .kv-lift::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 14px 16px -10px rgba(var(--kv-ink-rgb), 0.16);
+      opacity: 0;
+      transition: opacity var(--kv-t-fast) var(--kv-ease);
+      pointer-events: none;
+    }
+
+    .kv-lift:hover {
+      transform: translateY(-2px);
+    }
+
+    .kv-lift:hover::after {
+      opacity: 1;
+    }
+
+    .kv-arrow {
+      transition: transform var(--kv-t-fast) var(--kv-ease);
+    }
+
+    a:hover .kv-arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  button:active,
+  .kv-press:active {
+    transform: scale(0.97);
+    transition-duration: var(--kv-t-press);
+  }
+
+  /* 4. A sub-page arrives like a pushed screen: its content fades in over a short slide. The pinned bar and the
+        footer do not move. */
+  .kv-page-in {
+    animation: kv-page-in var(--kv-t-page) var(--kv-ease) backwards;
+  }
+
+  /* 5. The demos, the tabs and the folds. A control that changes colour (kv-tint) changes over a moment, a
+        block that lands in a new place (kv-pop) pops in, and content that was just revealed (kv-reveal) fades in.
+        The components add kv-pop and kv-reveal only after the first tap, so nothing plays when the page loads. */
+  /* (Not box-shadow: the focus ring is drawn with it, and the ring must appear at once on every control.) */
+  .kv-tint {
+    transition:
+      background-color var(--kv-t-fast) var(--kv-ease),
+      border-color var(--kv-t-fast) var(--kv-ease),
+      color var(--kv-t-fast) var(--kv-ease),
+      transform var(--kv-t-press) var(--kv-ease);
+  }
+
+  .kv-pop {
+    animation: kv-pop var(--kv-t-fast) var(--kv-ease-spring) backwards;
+  }
+
+  .kv-reveal {
+    animation: kv-fade-in var(--kv-t-fast) var(--kv-ease) backwards;
+  }
+
+  .kv-fold-btn svg {
+    transition: transform var(--kv-t-fast) var(--kv-ease);
+  }
+
+  @media (max-width: 640px) {
+    /* a fold that was just opened on a phone */
+    html[data-kv-js] .kv-fold[data-open] .kv-extra {
+      animation: kv-fade-in var(--kv-t-fast) var(--kv-ease) backwards;
+    }
+  }
+
+  /* 7. The hero phone comes alive once, when the page is first drawn: the eight icons settle in one after the
+        other, the commit bars grow from their baseline and the active-days meter fills. Under half a second in
+        all. PhoneHome carries kv-intro only until the first app is opened, so it never plays again, and it is
+        tied to the clock, not to scrolling. The headline beside the phone is not part of it.
+        Where the browser cannot count siblings, everything arrives together instead of one after the other. */
+  .kv-intro .kv-intro-icons > * {
+    animation: kv-icon-in var(--kv-t-open) var(--kv-ease) backwards;
+  }
+
+  .kv-intro .kv-intro-bars > * {
+    transform-origin: 50% 100%;
+    animation: kv-bar-in var(--kv-t-open) var(--kv-ease) backwards;
+  }
+
+  .kv-intro .kv-intro-meter {
+    transform-origin: 0 50%;
+    animation: kv-meter-in var(--kv-t-page) var(--kv-ease) backwards;
+  }
+
+  @supports (animation-delay: calc(sibling-index() * 1ms)) {
+    .kv-intro .kv-intro-icons > * {
+      animation-delay: calc((sibling-index() - 1) * var(--kv-stagger));
+    }
+
+    .kv-intro .kv-intro-bars > * {
+      animation-delay: calc((sibling-index() - 1) * var(--kv-stagger) / 2);
+    }
+  }
+
+  /* 8. The watch counts the apps that have been opened. It is the one number on the page that the visitor
+        causes, so each new number rolls up into place. */
+  .kv-tick {
+    animation: kv-tick var(--kv-t-fast) var(--kv-ease-spring) backwards;
+  }
+
+  /* 9. The pinned bar changes shade over a moment when the hero is left or returned to. */
+  .kv-topbar,
+  .kv-chapters-row {
+    transition: background-color var(--kv-t-fast) var(--kv-ease);
+  }
+
+  /* 3. Chapters arrive on scroll. Each block of a chapter (its heading block, then each block of content)
+        rises and fades in while its top edge crosses the first --kv-rise-band of the window. The animation has
+        no fill: before and after that band the block is simply itself, so a block that is off screen is never
+        transparent, and anchors, find-in-page and full-page pictures see the page as it is. The hero has none. */
+  @supports (animation-timeline: view()) {
+    .kv-chapter > * {
+      animation-name: kv-rise;
+      animation-duration: 1ms; /* ignored: the scroll position drives it */
+      animation-timing-function: var(--kv-ease);
+      animation-fill-mode: none;
+      animation-timeline: view();
+      animation-range: entry 0px entry var(--kv-rise-band);
+    }
+  }
+
+  /* 6. Reading progress on a post or a case page: a thin bar on the bottom edge of the pinned bar that grows
+        with the page's scroll position. */
+  @supports (animation-timeline: scroll()) {
+    .kv-read {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 3px;
+      background: #ffd23f;
+      transform-origin: 0 50%;
+      animation-name: kv-read;
+      animation-duration: 1ms; /* ignored: the scroll position drives it */
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
 /* ---------- Shared by every page ---------- */
+
+/* A heading does not end on one short word alone: its lines are evened out. The number of lines stays the same,
+   so nothing below it moves. */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
 
 /* Hidden until it gets keyboard focus, then it sits above the page. */
 .skip-link {
@@ -415,18 +724,25 @@ main > section[id] {
     top: 52px;
     z-index: 49;
     flex-wrap: nowrap;
-    gap: 0 18px;
+    /* five links fit one line from 360px up: the gap closes as the screen narrows. Below that the row scrolls sideways. */
+    gap: 0 clamp(8px, calc((100vw - 328px) / 4), 18px);
     overflow-x: auto;
     scrollbar-width: none;
     white-space: nowrap;
     padding: 0 16px;
     background: var(--kv-primary);
     box-shadow: 0 1px 0 rgba(255, 246, 230, 0.2);
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 21px;
   }
 
   .kv-chapters-row::-webkit-scrollbar {
     display: none;
+  }
+
+  /* The four links under the email button stay on one line from 360px up, so "X" is never left alone on a second line. */
+  .kv-contact-links {
+    gap: 0 clamp(12px, calc((100vw - 316px) / 3), 28px) !important;
   }
 
   main > section[id] {
@@ -453,5 +769,14 @@ main > section[id] {
   .no-print,
   .skip-link {
     display: none !important;
+  }
+
+  /* Paper does not move. The motion rules are screen-only already; this also stops the two pulsing dots, so
+     nothing is ever printed part-way through a fade. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

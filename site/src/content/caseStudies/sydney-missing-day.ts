@@ -40,9 +40,9 @@ export const sydneyMissingDay: CaseStudy = {
       ],
     },
     {
-      heading: "How I found it",
+      heading: "How it was found",
       paragraphs: [
-        "An internal ticket was raised right after the clock change on 4 Oct 2026. Working through the app's date arithmetic for that week reproduced the skip.",
+        "An internal ticket was raised after the clock change. I reproduced the skip by working through the app's date arithmetic for that week.",
       ],
     },
     {
@@ -72,7 +72,7 @@ export const sydneyMissingDay: CaseStudy = {
       heading: "How I know it worked",
       paragraphs: [
         "I set a real Android phone to the Australia/Sydney time zone. Every day from 5 October back to 28 September was reachable with its own meals. The calendar jump to 4 October worked. The copy-meal date list was correct.",
-        "A unit test walks back 6 steps from three anchor dates. They cover the Australian spring-forward, the European fall-back and the US fall-back. The test checks that every day is hit once and that the round-trip count matches.",
+        "A unit test checks 6 dates, 5 steps back, from each of three anchor dates. They cover the Australian spring-forward, the European fall-back and the US fall-back. The test checks that every day is hit once and that the round-trip count matches.",
       ],
     },
     {

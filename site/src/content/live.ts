@@ -16,7 +16,7 @@ export const latestVersion = "1.10.9";
 export const releaseDate = "3 Dec 2026";
 
 /** Commits across all repositories, 6 Dec 2025 to 3 Dec 2026. A fixed, dated figure. */
-export const commitTotal = 1110;
+export const commitTotal = 1105;
 
 /** Commits per month, Dec 2025 to Dec 2026. The last entry is a partial month. */
 export const monthlyCommits: MonthlyCommits[] = [
@@ -27,10 +27,10 @@ export const monthlyCommits: MonthlyCommits[] = [
   { month: "Apr", commits: 93 },
   { month: "May", commits: 77 },
   { month: "Jun", commits: 90 },
-  { month: "Jul", commits: 96 },
+  { month: "Jul", commits: 93 },
   { month: "Aug", commits: 86 },
-  { month: "Sep", commits: 142 },
+  { month: "Sep", commits: 141 },
   { month: "Oct", commits: 126 },
-  { month: "Nov", commits: 63 },
+  { month: "Nov", commits: 62 },
   { month: "Dec", commits: 13 },
 ];

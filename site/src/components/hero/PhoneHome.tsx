@@ -8,12 +8,14 @@ import { barPx, formatCount } from "@/lib/chart";
 interface PhoneHomeProps {
   live: LiveData;
   onOpen: (id: PhoneAppId) => void;
+  /** True until the first app has been opened: the icons, the bars and the meter settle in once (globals.css, "Motion" 7). */
+  intro?: boolean;
 }
 
 /** The phone's home screen: three widgets, the eight app icons and two shortcuts. */
-export function PhoneHome({ live, onOpen }: PhoneHomeProps) {
+export function PhoneHome({ live, onOpen, intro = false }: PhoneHomeProps) {
   return (
-    <div style={{ height: 700, display: "flex", flexDirection: "column", gap: 12 }}>
+    <div className={intro ? "kv-intro" : undefined} style={{ height: 700, display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, height: 30 }}>
         <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 19, lineHeight: "30px", letterSpacing: "-0.02em" }}>kevOS</span>
         <span style={{ display: "flex", alignItems: "center", gap: 7, height: 28, padding: "0 12px", borderRadius: "14px 14px 9px 9px", background: "#FFFFFF", boxShadow: "0 2px 6px rgba(var(--kv-ink-rgb),0.12)", fontSize: 14, lineHeight: "18px", fontWeight: 700 }}>
@@ -28,7 +30,7 @@ export function PhoneHome({ live, onOpen }: PhoneHomeProps) {
           <div style={{ fontSize: 14, lineHeight: "18px", fontWeight: 600 }}>in one year</div>
         </div>
         <div style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 6 }}>
-          <div role="img" aria-label={`Bar chart of commits per month, December 2025 to December 2026. September was the highest month with ${peakMonthCommits}.`} style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 86 }}>
+          <div role="img" aria-label={`Bar chart of commits per month, December 2025 to December 2026. September was the highest month with ${peakMonthCommits}.`} className="kv-intro-bars" style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 86 }}>
             {months.map((m, i) => (
               <div key={i} style={{ flex: "1 1 0", height: barPx(m.commits, peakMonthCommits, 86, 6), background: m.isPeak ? "#FFD23F" : "var(--kv-mid)", borderRadius: "5px 5px 2px 2px" }} />
             ))}
@@ -43,10 +45,10 @@ export function PhoneHome({ live, onOpen }: PhoneHomeProps) {
         <div style={{ flex: "1 1 0", minWidth: 0, boxSizing: "border-box", background: "#3DDBA5", border: "4px solid #FFFFFF", borderRadius: 30, padding: "10px 14px", display: "flex", flexDirection: "column", justifyContent: "space-between", transform: "rotate(1.4deg)", boxShadow: "0 10px 18px rgba(var(--kv-ink-rgb),0.18)" }}>
           <div style={{ fontSize: 14, lineHeight: "18px", fontWeight: 700 }}>active days</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-            <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 40, lineHeight: "40px", letterSpacing: "-0.03em" }}>277</span>
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 40, lineHeight: "40px", letterSpacing: "-0.03em" }}>276</span>
             <span style={{ fontSize: 14, lineHeight: "18px", fontWeight: 600 }}>of 363</span>
           </div>
-          <div aria-hidden="true" style={{ height: 8, borderRadius: 4, background: "#1BA277" }}><div style={{ width: "76%", height: 8, borderRadius: 4, background: "var(--kv-ink)" }} /></div>
+          <div aria-hidden="true" style={{ height: 8, borderRadius: 4, background: "#1BA277" }}><div className="kv-intro-meter" style={{ width: "76%", height: 8, borderRadius: 4, background: "var(--kv-ink)" }} /></div>
         </div>
         <div style={{ flex: "1 1 0", minWidth: 0, boxSizing: "border-box", background: "#FF7EB0", border: "4px solid #FFFFFF", borderRadius: 30, padding: "10px 14px", display: "flex", flexDirection: "column", justifyContent: "space-between", transform: "rotate(-1.6deg)", boxShadow: "0 10px 18px rgba(var(--kv-ink-rgb),0.18)" }}>
           <div style={{ fontSize: 14, lineHeight: "18px", fontWeight: 700 }}>latest release</div>
@@ -58,7 +60,7 @@ export function PhoneHome({ live, onOpen }: PhoneHomeProps) {
         <Icon size={18} stroke="var(--kv-muted)" strokeWidth={2.2}><circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="8.5" /></Icon>
         <span>Tap an app. All eight open.</span>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: "12px 6px" }}>
+      <div className="kv-intro-icons" style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: "12px 6px" }}>
         <button type="button" onClick={() => onOpen("nutri")} style={{ font: "inherit", background: "none", border: 0, margin: 0, padding: 0, cursor: "pointer", minHeight: 95, display: "flex", flexDirection: "column", alignItems: "center", gap: 11, color: "var(--kv-ink)" }}>
           <span aria-hidden="true" style={{ width: 64, height: 64, borderRadius: "32px 32px 20px 20px", background: "#B79CFF", boxShadow: "0 5px 0 #7F5FD6,0 12px 14px rgba(var(--kv-ink-rgb),0.22)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Icon size={30} stroke="var(--kv-ink)" strokeWidth={2.2}><path d="M4 8V5a1 1 0 0 1 1-1h3" /><path d="M16 4h3a1 1 0 0 1 1 1v3" /><path d="M20 16v3a1 1 0 0 1-1 1h-3" /><path d="M8 20H5a1 1 0 0 1-1-1v-3" /><circle cx="12" cy="12" r="3.5" /></Icon>
@@ -100,17 +102,21 @@ export function PhoneHome({ live, onOpen }: PhoneHomeProps) {
           <span style={{ fontSize: 14, lineHeight: "20px", fontWeight: 700, whiteSpace: "nowrap" }}>Mail</span>
         </button>
       </div>
-      <div style={{ display: "flex", gap: 8, height: 40 }}>
-        <a href="#reports" style={{ flex: "1 1 0", minWidth: 0, boxSizing: "border-box", height: 44, margin: "-2px 0", display: "flex", alignItems: "center", gap: 8, padding: "0 10px 0 7px", textDecoration: "none", background: "#FFFFFF", color: "var(--kv-ink)", borderRadius: "22px 22px 14px 14px", boxShadow: "0 2px 6px rgba(var(--kv-ink-rgb),0.12)", fontSize: 14, lineHeight: "18px", fontWeight: 700 }}>
+      <div style={{ display: "flex", gap: 6, height: 40 }}>
+        <a href="#blog" className="kv-press" style={{ flex: "1 1 auto", minWidth: 0, boxSizing: "border-box", height: 44, margin: "-2px 0", display: "flex", alignItems: "center", gap: 7, padding: "0 10px 0 7px", textDecoration: "none", background: "#FFFFFF", color: "var(--kv-ink)", borderRadius: "22px 22px 14px 14px", boxShadow: "0 2px 6px rgba(var(--kv-ink-rgb),0.12)", fontSize: 14, lineHeight: "18px", fontWeight: 700 }}>
+          <span aria-hidden="true" style={{ flex: "0 0 32px", width: 32, height: 30, borderRadius: "16px 16px 10px 10px", background: "#FFD23F", boxShadow: "0 3px 0 #D19F0A", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon size={18} stroke="var(--kv-ink)" strokeWidth={2.4}><rect x="5" y="3" width="14" height="18" rx="2.5" /><path d="M9 8h6" /><path d="M9 12h6" /><path d="M9 16h3" /></Icon></span>
+          <span style={{ whiteSpace: "nowrap" }}>Notes</span>
+        </a>
+        <a href="#reports" className="kv-press" style={{ flex: "1 1 auto", minWidth: 0, boxSizing: "border-box", height: 44, margin: "-2px 0", display: "flex", alignItems: "center", gap: 7, padding: "0 10px 0 7px", textDecoration: "none", background: "#FFFFFF", color: "var(--kv-ink)", borderRadius: "22px 22px 14px 14px", boxShadow: "0 2px 6px rgba(var(--kv-ink-rgb),0.12)", fontSize: 14, lineHeight: "18px", fontWeight: 700 }}>
           <span aria-hidden="true" style={{ flex: "0 0 32px", width: 32, height: 30, borderRadius: "16px 16px 10px 10px", background: "#5CC8FF", boxShadow: "0 3px 0 #2291CC", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon size={18} stroke="var(--kv-ink)" strokeWidth={2.4}><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M14 3v5h5" /></Icon></span>
           <span style={{ whiteSpace: "nowrap" }}>Files</span>
         </a>
-        <a href="#skills" style={{ flex: "1 1 0", minWidth: 0, boxSizing: "border-box", height: 44, margin: "-2px 0", display: "flex", alignItems: "center", gap: 8, padding: "0 10px 0 7px", textDecoration: "none", background: "#FFFFFF", color: "var(--kv-ink)", borderRadius: "22px 22px 14px 14px", boxShadow: "0 2px 6px rgba(var(--kv-ink-rgb),0.12)", fontSize: 14, lineHeight: "18px", fontWeight: 700 }}>
+        <a href="#skills" className="kv-press" style={{ flex: "1 1 auto", minWidth: 0, boxSizing: "border-box", height: 44, margin: "-2px 0", display: "flex", alignItems: "center", gap: 7, padding: "0 10px 0 7px", textDecoration: "none", background: "#FFFFFF", color: "var(--kv-ink)", borderRadius: "22px 22px 14px 14px", boxShadow: "0 2px 6px rgba(var(--kv-ink-rgb),0.12)", fontSize: 14, lineHeight: "18px", fontWeight: 700 }}>
           <span aria-hidden="true" style={{ flex: "0 0 32px", width: 32, height: 30, borderRadius: "16px 16px 10px 10px", background: "#B8E04A", boxShadow: "0 3px 0 #86AB1F", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon size={18} stroke="var(--kv-ink)" strokeWidth={2.4}><path d="M4 8h16" /><path d="M4 16h16" /><circle cx="9" cy="8" r="2.4" fill="#B8E04A" /><circle cx="15" cy="16" r="2.4" fill="#B8E04A" /></Icon></span>
           <span style={{ whiteSpace: "nowrap" }}>Settings</span>
         </a>
       </div>
-      <a href="#handme" style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 52, textDecoration: "none", background: "var(--kv-ink)", color: "#FFF6E6", fontWeight: 700, fontSize: 15, borderRadius: "26px 26px 18px 18px" }}>
+      <a href="#handme" className="kv-press" style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 52, textDecoration: "none", background: "var(--kv-ink)", color: "#FFF6E6", fontWeight: 700, fontSize: 15, borderRadius: "26px 26px 18px 18px" }}>
         <span>The long version is below</span>
         <Icon size={20} stroke="#FFD23F" strokeWidth={2.4}><path d="M12 5v14" /><path d="M6 13l6 6 6-6" /></Icon>
       </a>

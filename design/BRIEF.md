@@ -19,7 +19,7 @@ chapter has something real in it.
 - Use the borrowed FORMAT only. Never another company's logo, name, colours, icons or exact layout.
   No Netflix red, no Apple store chrome, no real product names for the format. Invent the identity.
 - Facts come only from `CONTENT.md`. Never invent a number, a quote, a rating for Keval, a client or a date.
-  A missing fact is a visible placeholder such as `[QUOTE FROM NESAN]` or `[YOUR PHOTO]`.
+  A missing fact is a visible placeholder such as `[QUOTE FROM A TEAMMATE]` or `[YOUR PHOTO]`.
 - Jokes are welcome when they are obviously jokes and not factual claims.
 - No emoji. Icons are inline stroke SVG. No gradient washes, no rounded cards with a coloured left border.
 - Write plain, specific copy. No filler, no lorem ipsum.

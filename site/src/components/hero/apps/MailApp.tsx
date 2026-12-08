@@ -15,7 +15,7 @@ export function MailApp() {
           <span style={{ lineHeight: "20px", fontWeight: 700 }}>Interview?</span>
         </div>
         <p style={{ margin: 0, padding: "14px 0", color: "var(--kv-text)" }}>Hi Keval, I played with your phone for longer than I planned. When are you free to talk?</p>
-        <a href="mailto:kapanwala24@gmail.com?subject=Interview%3F" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 48, textDecoration: "none", background: "var(--kv-ink)", color: "#FFF6E6", fontWeight: 700, fontSize: 16, borderRadius: "24px 24px 14px 14px", boxShadow: "0 4px 0 var(--kv-shade)" }}>Send it for real</a>
+        <a href="mailto:kapanwala24@gmail.com?subject=Interview%3F" className="kv-press" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 48, textDecoration: "none", background: "var(--kv-ink)", color: "#FFF6E6", fontWeight: 700, fontSize: 16, borderRadius: "24px 24px 14px 14px", boxShadow: "0 4px 0 var(--kv-shade)" }}>Send it for real</a>
       </div>
     </div>
   );

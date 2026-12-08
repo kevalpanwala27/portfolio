@@ -1,5 +1,5 @@
-import { caseStudies } from "../../src/content/caseStudies";
-import { CASE_ROUTES, PAGE_ROUTES, expect, open, squash, test } from "./fixtures";
+import { posts } from "../../src/content/posts";
+import { CASE_ROUTES, PAGE_ROUTES, POST_ROUTES, expect, open, squash, test } from "./fixtures";
 
 test.describe("every page", () => {
   for (const route of PAGE_ROUTES) {
@@ -21,7 +21,10 @@ test.describe("every page", () => {
       }));
       expect(head.title).toContain("Keval Panwala");
       expect(head.description.length).toBeGreaterThan(40);
-      expect(new URL(head.canonical).pathname).toBe(route);
+      // A post that was published on Medium first names Medium as the original. Every other page names itself.
+      const original = posts.find((post) => `/blog/${post.slug}` === route)?.mediumUrl;
+      if (original) expect(head.canonical).toBe(original);
+      else expect(new URL(head.canonical).pathname).toBe(route);
       expect(head.image).toContain("/opengraph-image");
       expect(head.card).toBe("summary_large_image");
       // house rules for the text: no em dash, no phone number
@@ -31,7 +34,7 @@ test.describe("every page", () => {
     });
   }
 
-  for (const route of ["/work", CASE_ROUTES[0], "/resume", "/nope"]) {
+  for (const route of ["/work", CASE_ROUTES[0], "/blog", POST_ROUTES[0], "/resume", "/nope"]) {
     test(`${route} stays quiet: nothing is logged, even seconds after the footer comes into view`, async ({ page, watch }) => {
       await open(page, route);
       await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
@@ -76,24 +79,40 @@ test.describe("links", () => {
     expect(checked).toBeGreaterThan(80);
   });
 
-  test("outside links are https and go to the five known places", async ({ request }) => {
+  test("outside links are https and go to the six known places", async ({ request }) => {
     const outside = new Set<string>();
     for (const route of PAGE_ROUTES) {
       const html = await (await request.get(route)).text();
       for (const match of html.matchAll(/<a\b[^>]*\shref="(https?:[^"]+)"/g)) outside.add(new URL(match[1]).host);
       expect(html, `${route} has no http:// link`).not.toMatch(/<a\b[^>]*\shref="http:\/\//);
     }
-    expect([...outside].sort()).toEqual(["apps.apple.com", "github.com", "play.google.com", "www.linkedin.com", "x.com"]);
+    expect([...outside].sort()).toEqual(["apps.apple.com", "github.com", "medium.com", "play.google.com", "www.linkedin.com", "x.com"]);
   });
 });
 
 test.describe("site files", () => {
-  test("sitemap.xml lists the ten pages", async ({ request }) => {
+  test("sitemap.xml lists every page whose canonical address is on this site, and nothing else", async ({ request }) => {
     const response = await request.get("/sitemap.xml");
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("xml");
     const paths = [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-    expect([...paths].sort()).toEqual(["/", "/work", "/resume", ...caseStudies.map((study) => `/work/${study.slug}`)].sort());
+    expect(PAGE_ROUTES).toHaveLength(10 + 1 + posts.length);
+    // a post first published on Medium names Medium as its canonical address, so it is not in the sitemap
+    const elsewhere = new Set(posts.filter((post) => post.mediumUrl).map((post) => `/blog/${post.slug}`));
+    expect([...paths].sort()).toEqual(PAGE_ROUTES.filter((route) => !elsewhere.has(route)).sort());
+    expect(paths).toContain("/blog");
+  });
+
+  test("the sitemap holds each page's canonical address, and leaves a page out only when that address is on another site", async ({ page, request }) => {
+    const trim = (url: string) => url.replace(/\/$/, "");
+    const locs = [...(await (await request.get("/sitemap.xml")).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => trim(match[1]));
+    const host = new URL(locs[0]).host;
+    for (const route of PAGE_ROUTES) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+      const canonical = trim((await page.locator('link[rel="canonical"]').getAttribute("href")) ?? "");
+      if (new URL(canonical).host === host) expect(locs, route).toContain(canonical);
+      else expect(locs.map((loc) => new URL(loc).pathname), route).not.toContain(route);
+    }
   });
 
   test("robots.txt allows everything and names the sitemap", async ({ request }) => {

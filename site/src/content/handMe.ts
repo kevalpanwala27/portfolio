@@ -13,7 +13,7 @@ export interface HandMeProblem {
 export const handMeProblems: HandMeProblem[] = [
   {
     problem: "Build the feature, end to end.",
-    proof: "Intermittent Fasting: the app screens, a Live Activity on iOS, a foreground service on Android and a notification scheduler on the server that respects time zones.",
+    proof: "Intermittent Fasting: the app screens, a Live Activity on iOS, a foreground service on Android and a fasting notification scheduler on the server that respects time zones.",
     href: "#shipped",
     where: "Proof in App library",
     color: "#B8E04A",
@@ -21,7 +21,7 @@ export const handMeProblems: HandMeProblem[] = [
   },
   {
     problem: "Make it fast.",
-    proof: "The AI chat's database reads went from 1.24 s to 0.04 s. Measured on my machine. 0.08 s with the safety check that ships.",
+    proof: "AI chat answers took a minute because of a slow model endpoint and database reads that each made five network round trips. I fixed the endpoint and cut the round trips to three.",
     href: "#case-chat",
     where: "Proof in Slow Answer",
     color: "#B79CFF",
@@ -37,7 +37,7 @@ export const handMeProblems: HandMeProblem[] = [
   },
   {
     problem: "Put AI in the product, and test it.",
-    proof: "AI chat features, a merged fix in the official ElevenLabs Flutter SDK, and 1,800 replayed scan runs before one model change.",
+    proof: "AI chat features, a merged fix in the official ElevenLabs Flutter SDK, and 1,800 replayed scan runs that showed a faster change got fewer hard cases right.",
     href: "#projects",
     where: "Proof in App drawer, more in Files",
     color: "#FF8A3D",
@@ -53,7 +53,7 @@ export const handMeProblems: HandMeProblem[] = [
   },
   {
     problem: "Ship it.",
-    proof: "Builds 96 to 234 on two stores, with review rejections and over-the-air patches handled.",
+    proof: "77 version bumps, builds 147 to 234, on two stores, with review rejections and over-the-air patches handled.",
     href: "#growth",
     where: "Proof in Megaphone",
     color: "#FFD23F",
@@ -61,7 +61,7 @@ export const handMeProblems: HandMeProblem[] = [
   },
   {
     problem: "Check that it worked.",
-    proof: 'Three A/B tests. Two of them said "don\'t ship it".',
+    proof: 'Three A/B tests. One said "don\'t ship it". One cost sign-ups and was too small to call.',
     href: "#growth",
     where: "Proof in Megaphone",
     color: "#3DDBA5",

@@ -27,7 +27,7 @@ test.describe("home page", () => {
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle("Keval Panwala · Software Engineer");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hand me the problem.");
-    await expect(page.locator("main > section")).toHaveCount(13);
+    await expect(page.locator("main > section")).toHaveCount(14);
     // Walk down the whole page so everything that loads on scroll has loaded, then give late warnings
     // (Chrome reports an unused preload a few seconds after the page loads) time to arrive.
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -195,7 +195,7 @@ test.describe("home page", () => {
   test("header links jump to their chapters, and the page links to /work and /resume", async ({ page }) => {
     await open(page, "/");
     const nav = page.getByRole("navigation", { name: "Chapters" });
-    for (const [name, hash] of [["NutriScan", "#nutriscan"], ["Case studies", "#cases"], ["Working with AI", "#ai"], ["About", "#about"]] as const) {
+    for (const [name, hash] of [["NutriScan", "#nutriscan"], ["Case studies", "#cases"], ["Blog", "#blog"], ["Working with AI", "#ai"], ["About", "#about"]] as const) {
       await nav.getByRole("link", { name, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`${hash}$`));
       await expect.poll(async () => gapUnderBar(page, hash)).toBe(true);

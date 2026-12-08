@@ -11,12 +11,12 @@ export const months = monthlyCommits.map((entry, i) => ({
 }));
 
 const weekdayCounts = [
-  { day: "Mon", commits: 177 },
+  { day: "Mon", commits: 176 },
   { day: "Tue", commits: 202 },
   { day: "Wed", commits: 212 },
   { day: "Thu", commits: 168 },
-  { day: "Fri", commits: 186 },
-  { day: "Sat", commits: 153 },
+  { day: "Fri", commits: 183 },
+  { day: "Sat", commits: 152 },
   { day: "Sun", commits: 12 },
 ];
 
@@ -30,8 +30,8 @@ export const weekdays = weekdayCounts.map((entry) => ({
 }));
 
 const timeOfDayCounts = [
-  { name: "Morning", commits: 154 },
-  { name: "Afternoon", commits: 523 },
+  { name: "Morning", commits: 152 },
+  { name: "Afternoon", commits: 520 },
   { name: "Evening", commits: 336 },
   { name: "Night", commits: 97 },
 ];

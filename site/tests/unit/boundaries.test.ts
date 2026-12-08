@@ -43,7 +43,7 @@ while (queue.length > 0) {
 }
 
 describe("server and client components", () => {
-  it('only the seven interactive pieces and the two phone-layout helpers are marked "use client"', () => {
+  it('only the seven interactive pieces, the two phone-layout helpers and the two home-page helpers are marked "use client"', () => {
     expect(entries.map(rel).sort()).toEqual([
       "app/resume/PrintButton.tsx",
       "components/ai/PermissionsPanel.tsx",
@@ -51,15 +51,18 @@ describe("server and client components", () => {
       "components/cases/SydneyDemo.tsx",
       "components/cases/WaterDemo.tsx",
       "components/hero/HeroDevices.tsx",
+      // the "copy the address" button, and the observer that marks the header link of the chapter being read
+      "components/home/CopyEmail.tsx",
+      "components/home/HeaderSpy.tsx",
       "components/nutriscan/AppLibrary.tsx",
       "components/phone/Fold.tsx",
       "components/phone/Swipe.tsx",
     ]);
   });
 
-  it("all thirteen chapters are server components: none is a client file and none is imported by one", () => {
+  it("all fourteen chapters are server components: none is a client file and none is imported by one", () => {
     const chapters = all.filter((file) => rel(file).startsWith("components/chapters/"));
-    expect(chapters).toHaveLength(13);
+    expect(chapters).toHaveLength(14);
     for (const chapter of chapters) {
       expect(isClientEntry(chapter), rel(chapter)).toBe(false);
       expect(clientGraph.has(chapter), `${rel(chapter)} is not pulled into the browser`).toBe(false);
@@ -68,8 +71,8 @@ describe("server and client components", () => {
     }
   });
 
-  it("pages, layout, the page frame, the case pages and the hero's app screens are server components too", () => {
-    const serverOnly = all.filter((file) => /^(app\/(?!resume\/PrintButton)|components\/(shell|work|ui|hero\/apps)\/|components\/cases\/(?!SydneyDemo|WaterDemo|LanesDemo))/.test(rel(file)));
+  it("pages, layout, the page frame, the case pages, the blog and the hero's app screens are server components too", () => {
+    const serverOnly = all.filter((file) => /^(app\/(?!resume\/PrintButton)|components\/(shell|work|blog|ui|hero\/apps)\/|components\/cases\/(?!SydneyDemo|WaterDemo|LanesDemo))/.test(rel(file)));
     expect(serverOnly.length).toBeGreaterThan(30);
     for (const file of serverOnly) expect(isClientEntry(file), rel(file)).toBe(false);
   });
@@ -85,6 +88,8 @@ describe("server and client components", () => {
       "components/hero/PhoneAppBar.tsx",
       "components/hero/PhoneHome.tsx",
       "components/hero/Watch.tsx",
+      "components/home/CopyEmail.tsx",
+      "components/home/HeaderSpy.tsx",
       "components/nutriscan/AppLibrary.tsx",
       "components/phone/Fold.tsx",
       "components/phone/Swipe.tsx",
@@ -103,12 +108,13 @@ describe("server and client components", () => {
 
   it("no long copy and no server code is pulled into the browser", () => {
     for (const file of clientGraph) {
-      expect(rel(file)).not.toMatch(/^content\/(caseStudies|resume|placeholders)|^lib\/live\/|^components\/(chapters|work|shell)\//);
+      expect(rel(file)).not.toMatch(/^content\/(caseStudies|posts|resume|placeholders)|^lib\/live\/|^lib\/posts|^components\/(chapters|work|blog|shell)\//);
       expect(read(file), rel(file)).not.toMatch(/from ["'](server-only|next\/cache|next\/headers|node:[a-z]+)["']/);
     }
     // the whole source of the client side is small: no library, no data dump
     const bytes = [...clientGraph].reduce((total, file) => total + fs.statSync(file).size, 0);
-    expect(bytes).toBeLessThan(80_000);
+    // (80,000 until 2026-12-08, when CopyEmail and HeaderSpy were added: about 5,000 between them)
+    expect(bytes).toBeLessThan(86_000);
   });
 
   it("the site has no runtime dependency beyond Next and React", () => {

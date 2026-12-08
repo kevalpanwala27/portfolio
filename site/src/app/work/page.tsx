@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({ title: "Case studies", descript
 
 export default function WorkPage() {
   return (
-    <AppScreen>
+    <AppScreen enter>
       <header style={{ background: "var(--kv-primary)", color: "#FFF6E6", borderRadius: "0 0 clamp(28px,4cqi,56px) clamp(28px,4cqi,56px)", boxShadow: "0 10px 0 var(--kv-deep)" }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "18px clamp(16px,4cqi,32px) clamp(40px,5cqi,64px)", display: "flex", flexDirection: "column", gap: 22 }}>
           <AppBar back={{ href: "/", label: "Home" }} position="7 installed" />

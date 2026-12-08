@@ -29,7 +29,7 @@ export const healthSyncSpeed: CaseStudy = {
     {
       value: "13 of 13",
       label: "parity test results identical between old and new calculations",
-      note: "The test was later removed at my tech lead's request, so nothing guards this today.",
+      note: "The test was removed before I committed, at my tech lead's request, so nothing guards this today.",
     },
     {
       value: "3 lanes",
@@ -93,7 +93,7 @@ export const healthSyncSpeed: CaseStudy = {
       heading: "What I would still check",
       paragraphs: [
         "The old production build was never timed, so I have no before number for the work as a whole.",
-        "The parity test was later removed from the branch at my tech lead's request, so nothing guards the calculation today.",
+        "The parity test was removed before I committed, at my tech lead's request, so nothing guards the calculation today.",
         "iOS was tested on a simulator with seeded data only. I have no measurement from a real iPhone or Apple Watch. Each timing is a single run on one test phone or one simulator.",
       ],
     },

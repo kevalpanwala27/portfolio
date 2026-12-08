@@ -25,12 +25,12 @@ export function HandMe() {
         </div>
         <Swipe as="nav" aria-label="Seven problems, each linked to its proof" style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch", gap: "20px 16px" }}>
           {handMeProblems.map((item, i) => (
-            <a key={item.problem} href={item.href} style={{ flex: "1 1 250px", minWidth: 0, boxSizing: "border-box", textDecoration: "none", background: item.color, color: "var(--kv-ink)", borderRadius: 40, padding: "18px 20px 20px", boxShadow: `0 7px 0 ${item.shade}`, display: "flex", flexDirection: "column", gap: 10 }}>
+            <a key={item.problem} href={item.href} className="kv-press kv-lift" style={{ flex: "1 1 250px", minWidth: 0, boxSizing: "border-box", textDecoration: "none", background: item.color, color: "var(--kv-ink)", borderRadius: 40, padding: "18px 20px 20px", boxShadow: `0 7px 0 ${item.shade}`, display: "flex", flexDirection: "column", gap: 10 }}>
               <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, paddingBottom: 4 }}>
                 <span style={{ flex: "0 0 48px", height: 48, borderRadius: "24px 24px 15px 15px", background: "var(--kv-ink)", color: "#FFD23F", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(24) }}>{i + 1}</span>
                 <span aria-hidden="true" style={{ flex: "0 0 62px", boxSizing: "border-box", height: 36, borderRadius: "18px 18px 11px 11px", background: "var(--kv-ink)", padding: "0 5px", display: "flex", alignItems: "center", justifyContent: "flex-end" }}><span style={{ width: 26, height: 26, borderRadius: "13px 13px 8px 8px", background: "#FFF6E6" }} /></span>
               </span>
-              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 30), letterSpacing: "-0.03em" }}>{item.problem}</span>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 30), letterSpacing: "-0.03em", textWrap: "balance" }}>{item.problem}</span>
               <span style={{ fontSize: 15, lineHeight: "21px", fontWeight: 600 }}>{item.proof}</span>
               <span style={{ marginTop: "auto", paddingTop: 8, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px" }}>
                 <span>{item.where}</span>

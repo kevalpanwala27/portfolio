@@ -26,7 +26,7 @@ export function Reports() {
           <span aria-hidden="true" style={{ color: "var(--kv-muted)" }}>/</span>
           <span>Reports</span>
         </span>
-        <span style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-muted)" }}>4 folders · 12 items · pages my team opens and reads</span>
+        <span style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-muted)" }}>4 folders · 12 items</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 16, paddingTop: 14 }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px 20px", padding: "0 6px" }}>
@@ -70,7 +70,7 @@ export function Reports() {
             <div style={{ flex: "1.3 1 420px", minWidth: 0, display: "flex", flexDirection: "column", gap: 14 }}>
               <Eyebrow as="div" color="#FFD23F">Before and after test · engineering study</Eyebrow>
               <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(34, "4.6cqi", 64), lineHeight: 0.96, letterSpacing: "-0.04em" }}>I tested one speed-up before it could ship.</h3>
-              <p style={{ margin: 0, maxWidth: 600, fontSize: 18, lineHeight: "26px", color: "var(--kv-pale)" }}>300 stored scans replayed 3 times per version, plus 51 hard cases, with every database write blocked.</p>
+              <p style={{ margin: 0, maxWidth: 600, fontSize: 18, lineHeight: "26px", color: "var(--kv-pale)" }}>300 stored scans replayed 3 times per version, plus the team's 51 hard cases, with every database write blocked.</p>
             </div>
             <div style={{ flex: "1 1 300px", minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "6px 14px" }}>
               <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(96, "11cqi", 160), lineHeight: 0.8, letterSpacing: "-0.06em", color: "#FFD23F" }}>1,800</span>
@@ -81,7 +81,7 @@ export function Reports() {
             <div style={{ flex: "1 1 340px", minWidth: 0, boxSizing: "border-box", background: "var(--kv-panel)", borderRadius: 34, padding: "22px 24px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: "4px 16px" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 32), letterSpacing: "-0.02em" }}>It was faster.</div>
-                <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>speed · one scale</div>
+                <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>median scan time, estimated · one scale</div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {replaySpeed.map((run) => (
@@ -137,7 +137,7 @@ export function Reports() {
           </div>
           <div style={{ borderTop: "1px solid var(--kv-shade)", paddingTop: 24, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 40px" }}>
             <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(44, "6.4cqi", 92), lineHeight: 0.92, letterSpacing: "-0.045em", color: "#FF6B57" }}>It did not ship.</div>
-            <div style={{ flex: "1 1 300px", minWidth: 0, fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>Note: my tech lead set the goal and made the final call. I built the test and the page.</div>
+            <div style={{ flex: "1 1 300px", minWidth: 0, fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>Note: my tech lead set the goal, wrote the 51 hard cases and made the final call. I built the replay test and the page.</div>
           </div>
         </Fold>
         <Swipe style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch", gap: 24, paddingTop: 8 }}>
@@ -189,7 +189,7 @@ export function Reports() {
           <Icon size={20} stroke="var(--kv-muted)" strokeWidth={2.2}><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" /></Icon>
           <span>Folder · design before code</span>
         </div>
-        <h3 style={{ margin: 0, padding: "0 6px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(26, "3cqi", 38), lineHeight: 1.05, letterSpacing: "-0.03em" }}>I draw the screen before I build it, <span style={{ color: "var(--kv-primary)" }}>from the app's real components.</span></h3>
+        <h3 style={{ margin: 0, padding: "0 6px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(26, "3cqi", 38), lineHeight: 1.05, letterSpacing: "-0.03em" }}>I draw the screen before it is built, <span style={{ color: "var(--kv-primary)" }}>from the app's real components.</span></h3>
         <Swipe className="kv-swipe-small" style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
           {mockScreens.map((screen, i) => (
             <div key={screen.name} style={{ flex: "1 1 190px", minWidth: 0, boxSizing: "border-box", background: screen.color, borderRadius: 36, padding: "18px 20px 20px", display: "flex", flexDirection: "column", gap: 12 }}>
@@ -214,13 +214,13 @@ export function Reports() {
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8, fontSize: 17, lineHeight: "24px", fontWeight: 600 }}>
               <li style={{ background: "#FFF6E6", borderRadius: "24px 24px 16px 16px", padding: "12px 18px" }}>Text goes where the shot is calm.</li>
               <li style={{ background: "#FFF6E6", borderRadius: "24px 24px 16px 16px", padding: "12px 18px" }}>Cuts land on the beat.</li>
-              <li style={{ background: "var(--kv-ink)", color: "#FFF6E6", borderRadius: "24px 24px 16px 16px", padding: "12px 18px" }}>No clip is used twice.</li>
+              <li style={{ background: "var(--kv-ink)", color: "#FFF6E6", borderRadius: "24px 24px 16px 16px", padding: "12px 18px" }}>No clip was used twice in those 500.</li>
             </ul>
           </div>
           <div style={{ flex: "1 1 340px", minWidth: 0, display: "flex", flexDirection: "column", gap: 16 }}>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "6px 14px" }}>
               <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(96, "11cqi", 160), lineHeight: 0.8, letterSpacing: "-0.06em" }}>500</span>
-              <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: fs(28), letterSpacing: "-0.02em" }}>clips in 25 batches</span>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: fs(28), letterSpacing: "-0.02em" }}>reels rendered in 25 batches</span>
             </div>
             <div role="img" aria-label="25 blocks, one per batch." style={{ display: "flex", gap: 4 }}>
               {range(25).map((i) => (

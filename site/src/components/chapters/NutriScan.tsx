@@ -34,11 +34,11 @@ export function NutriScan({ live }: { live: LiveData }) {
           <div style={{ flex: "0 1 auto", minWidth: 0 }}>
             <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(92, "13cqi", 184), lineHeight: 0.84, letterSpacing: "-0.05em", color: "var(--kv-primary)" }}>{formatCount(commitTotal)}</div>
             <div style={{ fontWeight: 800, fontSize: fs(20), lineHeight: lh(20, 26), marginTop: 12 }}>commits, across 7 repositories</div>
-            <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-muted)", marginTop: 4 }}>6 Dec 2025 to 3 Dec 2026. Counted from git. The code is private, so only counts are shown.</div>
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-muted)", marginTop: 4 }}>6 Dec 2025 to 3 Dec 2026. Counted from git: pushed branches, merges left out. The code is private, so only counts are shown.</div>
           </div>
           <div style={{ flex: "1 1 420px", minWidth: 0, display: "flex", flexDirection: "column", gap: 12, paddingBottom: 4 }}>
             <Eyebrow as="div" color="var(--kv-muted)">Storage · where the commits went</Eyebrow>
-            <div role="img" aria-label="Stacked bar of commits by repository: app 951, server 84, chat API 48, cron 14, gallery 6, docs 6, workers 1." style={{ display: "flex", gap: 3, height: 56 }}>
+            <div role="img" aria-label="Stacked bar of commits by repository: app 948, server 82, chat API 48, cron 14, gallery 6, docs 6, workers 1." style={{ display: "flex", gap: 3, height: 56 }}>
               {commitSplit.map((part) => (
                 <div key={part.name} style={{ flexGrow: part.commits, flexShrink: 1, flexBasis: 0, minWidth: 9, background: part.color, borderRadius: "10px 10px 6px 6px" }} />
               ))}
@@ -67,10 +67,10 @@ export function NutriScan({ live }: { live: LiveData }) {
               </div>
               <ul style={{ listStyle: "none", margin: 0, padding: "0 12px", display: "flex", flexDirection: "column", gap: 10, fontSize: 16, lineHeight: "22px", fontWeight: 600 }}>
                 <li>Intermittent Fasting</li>
-                <li>Onboarding v2</li>
-                <li>Home 2.0</li>
-                <li>Progress, vitals and glucose monitoring</li>
-                <li>Paywall, referral and cancel flows</li>
+                <li>Cancel flow and paywall</li>
+                <li>Vacation Mode and Home 2.0</li>
+                <li>A faster first health sync</li>
+                <li>Onboarding v2 and Progress, co-built</li>
               </ul>
             </div>
             <div style={{ background: "#FFFFFF", borderRadius: 36, padding: "8px 8px 20px", boxShadow: "0 6px 0 #E7DCC3", display: "flex", flexDirection: "column", gap: 14 }}>
@@ -82,11 +82,11 @@ export function NutriScan({ live }: { live: LiveData }) {
                 </div>
               </div>
               <ul style={{ listStyle: "none", margin: 0, padding: "0 12px", display: "flex", flexDirection: "column", gap: 10, fontSize: 16, lineHeight: "22px", fontWeight: 600 }}>
-                <li>7 Android home-screen widgets and their iOS versions</li>
-                <li>Fasting Live Activity</li>
-                <li>Voice meal logging on Apple Watch</li>
-                <li>Two-way water sync with Apple Health and Health Connect</li>
-                <li>Per-day heart-rate summing in Kotlin</li>
+                <li>5 of the 6 live home-screen widgets, plus a water widget in testing</li>
+                <li>Fasting Live Activity, and its Android foreground service</li>
+                <li>Per-day health summaries in Kotlin and Swift</li>
+                <li>52% of the app's live Kotlin</li>
+                <li>A launch-crash fix on a teammate's Apple Watch app</li>
               </ul>
             </div>
             <div style={{ background: "#FFFFFF", borderRadius: 36, padding: "8px 8px 20px", boxShadow: "0 6px 0 #E7DCC3", display: "flex", flexDirection: "column", gap: 14 }}>
@@ -98,11 +98,11 @@ export function NutriScan({ live }: { live: LiveData }) {
                 </div>
               </div>
               <ul style={{ listStyle: "none", margin: 0, padding: "0 12px", display: "flex", flexDirection: "column", gap: 10, fontSize: 16, lineHeight: "22px", fontWeight: 600 }}>
-                <li>Meal-scan cancellation</li>
-                <li>Image move from Firebase to Cloudflare R2</li>
-                <li>Discovery engine written in SQL</li>
-                <li>Time-zone-aware notification scheduler</li>
-                <li>Rate limiting and error alerting</li>
+                <li>Discovery engine in SQL, with its tests</li>
+                <li>Server side of the image move to Cloudflare R2</li>
+                <li>Backend for the cancel screen, in one database call</li>
+                <li>Fasting notifications that respect each user's time zone</li>
+                <li>First version of meal-scan cancellation</li>
               </ul>
             </div>
             <div style={{ background: "#FFFFFF", borderRadius: 36, padding: "8px 8px 20px", boxShadow: "0 6px 0 #E7DCC3", display: "flex", flexDirection: "column", gap: 14 }}>
@@ -114,11 +114,11 @@ export function NutriScan({ live }: { live: LiveData }) {
                 </div>
               </div>
               <ul style={{ listStyle: "none", margin: 0, padding: "0 12px", display: "flex", flexDirection: "column", gap: 10, fontSize: 16, lineHeight: "22px", fontWeight: 600 }}>
-                <li>NutriBites chat features</li>
-                <li>Agent backend with timeouts and a backup model</li>
-                <li>Read-only SQL for model-written queries</li>
-                <li>Voice assistant features</li>
-                <li>Diet-plan prompt rules</li>
+                <li>Chat history with sessions, background answers, weekly limit</li>
+                <li>A faster model endpoint and fewer database round trips</li>
+                <li>Chat API trusts only the signed-in user's token, with tests</li>
+                <li>Voice assistant: 12 of its 51 app tools, fixes for dropped calls</li>
+                <li>A live test of generated diet plans, and prompt rules for real-food checks and three new goals</li>
               </ul>
             </div>
           </Swipe>
@@ -154,7 +154,7 @@ export function NutriScan({ live }: { live: LiveData }) {
             <div style={{ flex: "1.5 1 380px", minWidth: 0, boxSizing: "border-box", background: "#FFD23F", borderRadius: 40, padding: "26px 28px", display: "flex", flexDirection: "column", gap: 10 }}>
               <Eyebrow as="div">Lint</Eyebrow>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(72, "9cqi", 120), lineHeight: 0.88, letterSpacing: "-0.05em" }}>1,209</div>
-              <div style={{ fontWeight: 800, fontSize: fs(20), lineHeight: lh(20, 26) }}>lint problems fixed by hand</div>
+              <div style={{ fontWeight: 800, fontSize: fs(20), lineHeight: lh(20, 26) }}>lint problems the auto-fixer could not handle</div>
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 12px", fontSize: 16, lineHeight: "22px" }}>
                 <span style={{ background: "var(--kv-ink)", color: "#FFF6E6", borderRadius: "18px 18px 11px 11px", padding: "6px 14px", fontWeight: 700 }}>plus 4,919 fixed automatically</span>
                 <span>with a check that blocks new ones</span>
@@ -172,18 +172,18 @@ export function NutriScan({ live }: { live: LiveData }) {
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
             <div style={{ flex: "1.5 1 380px", minWidth: 0, boxSizing: "border-box", background: "var(--kv-ink)", color: "#FFF6E6", borderRadius: 40, padding: "26px 28px", display: "flex", flexDirection: "column", gap: 14 }}>
-              <Eyebrow as="div" color="var(--kv-soft)">Chat assistant · per database read</Eyebrow>
+              <Eyebrow as="div" color="var(--kv-soft)">Chat assistant · round trips per database read</Eyebrow>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                  <span style={{ flex: "0 0 132px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(44), lineHeight: lh(44, 48), letterSpacing: "-0.04em" }}>1.24 s</span>
+                  <span style={{ flex: "0 0 132px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(44), lineHeight: lh(44, 48), letterSpacing: "-0.04em" }}>5</span>
                   <span aria-hidden="true" style={{ flex: "1 1 0", height: 30, borderRadius: "15px 15px 9px 9px", background: "#FF6B57" }} />
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                  <span style={{ flex: "0 0 132px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(44), lineHeight: lh(44, 48), letterSpacing: "-0.04em", color: "#3DDBA5" }}>0.04 s</span>
-                  <span aria-hidden="true" style={{ flex: "1 1 0", display: "flex" }}><span style={{ width: "3.2%", minWidth: 12, height: 30, borderRadius: 6, background: "#3DDBA5" }} /></span>
+                  <span style={{ flex: "0 0 132px", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(44), lineHeight: lh(44, 48), letterSpacing: "-0.04em", color: "#3DDBA5" }}>3</span>
+                  <span aria-hidden="true" style={{ flex: "1 1 0", display: "flex" }}><span style={{ width: "60%", minWidth: 12, height: 30, borderRadius: 6, background: "#3DDBA5" }} /></span>
                 </div>
               </div>
-              <div style={{ fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>Measured on my machine. 0.08 s with the safety check that ships.</div>
+              <div style={{ fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>On the server, before and after. The read-only check that ships is 2 of the 3.</div>
             </div>
             <div style={{ flex: "1 1 290px", minWidth: 0, boxSizing: "border-box", background: "#FFFFFF", borderRadius: 40, padding: "26px 28px", display: "flex", flexDirection: "column", gap: 12 }}>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(32), lineHeight: lh(32, 34), letterSpacing: "-0.03em" }}>Every release</div>
@@ -222,7 +222,7 @@ export function NutriScan({ live }: { live: LiveData }) {
             <div style={{ flex: "1 1 280px", minWidth: 0, boxSizing: "border-box", background: "#FF7EB0", borderRadius: 36, padding: "20px 24px 22px", display: "flex", flexDirection: "column", gap: 6 }}>
               <Eyebrow as="div">Store rating prompt</Eyebrow>
               <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-                <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(52, "5.6cqi", 72), lineHeight: 0.9, letterSpacing: "-0.05em" }}>27</span>
+                <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(52, "5.6cqi", 72), lineHeight: 0.9, letterSpacing: "-0.05em" }}>34</span>
                 <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: fs(26), letterSpacing: "-0.02em" }}>tests</span>
               </div>
               <div style={{ fontWeight: 800, fontSize: 17, lineHeight: "23px" }}>Covering every way the sheet can close.</div>
@@ -278,7 +278,7 @@ export function NutriScan({ live }: { live: LiveData }) {
             </span>
           </div>
         </div>
-        <p style={{ margin: 0, padding: "0 6px 6px", maxWidth: 820, fontSize: 15, lineHeight: "22px", color: "var(--kv-muted)" }}>I'm one of the core engineers. The meal-scan and diet-plan engines, the camera and the watch app's first version are my teammates' work.</p>
+        <p style={{ margin: 0, padding: "0 6px 6px", maxWidth: 820, fontSize: 15, lineHeight: "22px", color: "var(--kv-muted)" }}>I'm one of the core engineers. Over 40% of the app code written since I joined is mine, measured with git blame on the released code, tests and generated files left out. The meal-scan and diet-plan engines, the camera, the water tracking screens and the watch app's first version are my teammates' work.</p>
       </div>
     </Chapter>
   );

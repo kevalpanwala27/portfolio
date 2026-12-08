@@ -27,7 +27,7 @@ test.describe("the phone layout at 390px", () => {
   test("a case study opens and closes from its button", async ({ page }) => {
     await open(page, "/");
     const crash = page.locator("#case-crash");
-    const fix = crash.getByText("Sum the readings per day", { exact: false });
+    const fix = crash.getByText("Summarise the readings per day", { exact: false });
     const button = crash.locator("> .kv-fold-btn");
     await expect(fix).toBeHidden();
     await expect(button).toHaveAttribute("aria-expanded", "false");
@@ -128,6 +128,20 @@ test.describe("the phone layout at 390px", () => {
     expect((links?.y ?? 0) + (links?.height ?? 999)).toBeLessThanOrEqual(100);
     await expect(page.locator(".kv-chapters-row").getByRole("link", { name: "Case studies" })).toBeVisible();
   });
+
+  test("the five chapter links fit the screen, and the links under the email button share one line", async ({ page }) => {
+    await open(page, "/");
+    // every chapter link is on screen without a sideways swipe: the last one ends before the screen does
+    const row = page.locator(".kv-chapters-row");
+    await expect(row.getByRole("link")).toHaveCount(5);
+    expect(await row.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+    const about = await row.getByRole("link", { name: "About" }).boundingBox();
+    expect((about?.x ?? 999) + (about?.width ?? 999)).toBeLessThanOrEqual(PHONE.width - 16);
+    // "X" is not left alone on a second line
+    const tops = await page.locator(".kv-contact-links a").evaluateAll((links) => links.map((a) => Math.round(a.getBoundingClientRect().top)));
+    expect(tops).toHaveLength(4);
+    expect(new Set(tops).size).toBe(1);
+  });
 });
 
 test.describe("the phone layout without scripts", () => {
@@ -135,7 +149,7 @@ test.describe("the phone layout without scripts", () => {
 
   test("nothing is folded away, because no button could open it", async ({ page, watch }) => {
     await page.goto("/");
-    await expect(page.locator("#case-crash").getByText("Sum the readings per day", { exact: false })).toBeVisible();
+    await expect(page.locator("#case-crash").getByText("Summarise the readings per day", { exact: false })).toBeVisible();
     expect(await page.locator(".kv-fold-btn").evaluateAll((els) => els.filter((el) => el.getClientRects().length > 0).length)).toBe(0);
     expect(await page.locator(".kv-extra").evaluateAll((els) => els.filter((el) => getComputedStyle(el).display === "none").length)).toBe(0);
     // with scripts off the browser reports each script file as a blocked request: that is this test's own doing

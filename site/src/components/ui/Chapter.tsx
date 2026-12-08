@@ -13,11 +13,14 @@ interface ChapterProps {
   children: ReactNode;
 }
 
-/** A full-width chapter band with the shared 1240px container and side padding. */
+/**
+ * A full-width chapter band with the shared 1240px container and side padding.
+ * The class "kv-chapter" lets each block inside rise into place as it is scrolled to (globals.css, "Motion" 3).
+ */
 export function Chapter({ id, background, color, paddingTop, paddingBottom, style, children }: ChapterProps) {
   return (
     <section id={id} style={{ background, color }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: `calc(${paddingTop}px * var(--kv-pad)) clamp(16px,4cqi,32px) calc(${paddingBottom}px * var(--kv-pad))`, ...style }}>{children}</div>
+      <div className="kv-chapter" style={{ maxWidth: 1240, margin: "0 auto", padding: `calc(${paddingTop}px * var(--kv-pad)) clamp(16px,4cqi,32px) calc(${paddingBottom}px * var(--kv-pad))`, ...style }}>{children}</div>
     </section>
   );
 }

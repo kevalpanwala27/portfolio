@@ -23,7 +23,8 @@ export function About() {
           <ChapterBadge bg="#FFD23F" shade="#D19F0A"><Icon size={28} stroke="var(--kv-ink)" strokeWidth={2.2}><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" /></Icon></ChapterBadge>
           <Eyebrow color="var(--kv-muted)">Contacts · about me</Eyebrow>
         </div>
-        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(42, "5.4cqi", 78), lineHeight: 0.95, letterSpacing: "-0.035em" }}>From Bharuch in Gujarat. <span style={{ color: "var(--kv-primary)" }}>I live and work in Bengaluru.</span></h2>
+        {/* Not balanced like other headings: plain wrapping puts the second sentence on a line of its own. */}
+        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(42, "5.4cqi", 78), lineHeight: 0.95, letterSpacing: "-0.035em", textWrap: "wrap" }}>From Bharuch in Gujarat. <span style={{ color: "var(--kv-primary)" }}>I live and work in Bengaluru.</span></h2>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
           <div style={{ flex: "1 1 230px", minWidth: 0, boxSizing: "border-box", background: "#5CC8FF", borderRadius: 36, padding: "20px 24px", display: "flex", flexDirection: "column", gap: 6 }}>
             <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(60, "6.4cqi", 84), lineHeight: 0.9, letterSpacing: "-0.05em" }}>1,959</div>
@@ -31,7 +32,7 @@ export function About() {
           </div>
           <div style={{ flex: "1.2 1 260px", minWidth: 0, boxSizing: "border-box", background: "#FF7EB0", borderRadius: 36, padding: "20px 24px", display: "flex", flexDirection: "column", gap: 8 }}>
             <Eyebrow as="div">Also me</Eyebrow>
-            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 31), letterSpacing: "-0.03em" }}>NutriScan's daily Instagram reels</div>
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(28), lineHeight: lh(28, 31), letterSpacing: "-0.03em", textWrap: "balance" }}>NutriScan's daily Instagram reels</div>
             <div style={{ fontSize: 16, lineHeight: "22px", fontWeight: 700 }}>The edit, the music and the captions.</div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { paletteNames, palettes } from "../../src/lib/palettes";
-import { expect, open, test } from "./fixtures";
+import { expect, open, still, test } from "./fixtures";
 
 // The base colour is picked at random on each visit. These tests let the site choose.
 test.use({ colour: null });
@@ -83,7 +83,8 @@ for (const palette of palettes) {
     expect(seen.path).toBe(rgb(palette.vars.ink));
     expect(seen.icon).toBe(rgb(palette.vars.ink));
     expect(seen.theme).toBe(palette.vars.primary);
-    const results = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+    // held still, so no block is read halfway through a fade (see `still`)
+    const results = await still(page, () => new AxeBuilder({ page }).withRules(["color-contrast"]).analyze());
     expect(results.violations.flatMap((v) => v.nodes.map((node) => `${node.target.join(" ")}: ${node.failureSummary}`))).toEqual([]);
     expect(results.passes.find((rule) => rule.id === "color-contrast")?.nodes.length ?? 0).toBeGreaterThan(100);
   });

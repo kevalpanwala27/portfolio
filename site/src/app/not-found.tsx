@@ -18,12 +18,13 @@ export default function NotFound() {
       <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(64px,10cqi,140px) clamp(16px,4cqi,32px) clamp(80px,12cqi,160px)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 22 }}>
         <Eyebrow as="div" color="#FFD23F">Error 404 · app not installed</Eyebrow>
         <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(120, "30cqi", 400), lineHeight: 0.8, letterSpacing: "-0.06em", color: "#FFD23F" }}>404</h1>
-        <p style={{ margin: 0, maxWidth: 560, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: fsClamp(26, "3.4cqi", 44), lineHeight: 1.08, letterSpacing: "-0.02em" }}>There is no page at this address.</p>
-        <p style={{ margin: 0, maxWidth: 520, fontSize: 19 }}>The link may be old, or the address may have a typo. These three pages are here:</p>
+        <p style={{ margin: 0, maxWidth: 560, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: fsClamp(26, "3.4cqi", 44), lineHeight: 1.08, letterSpacing: "-0.02em", textWrap: "balance" }}>There is no page at this address.</p>
+        <p style={{ margin: 0, maxWidth: 520, fontSize: 19 }}>The link may be old, or the address may have a typo. These four pages are here:</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "14px 16px", paddingTop: 8 }}>
-          <Link href="/" style={{ ...tile, background: "#FFD23F", color: "var(--kv-ink)", boxShadow: "0 5px 0 #D19F0A" }}>Home</Link>
-          <Link href={links.work} style={{ ...tile, border: "2px solid #FFF6E6", color: "#FFF6E6" }}>Case studies</Link>
-          <Link href={links.resume} prefetch={false} style={{ ...tile, border: "2px solid #FFF6E6", color: "#FFF6E6" }}>Resume</Link>
+          <Link href="/" className="kv-press" style={{ ...tile, background: "#FFD23F", color: "var(--kv-ink)", boxShadow: "0 5px 0 #D19F0A" }}>Home</Link>
+          <Link href={links.work} className="kv-press" style={{ ...tile, border: "2px solid #FFF6E6", color: "#FFF6E6" }}>Case studies</Link>
+          <Link href={links.blog} className="kv-press" style={{ ...tile, border: "2px solid #FFF6E6", color: "#FFF6E6" }}>Blog</Link>
+          <Link href={links.resume} prefetch={false} className="kv-press" style={{ ...tile, border: "2px solid #FFF6E6", color: "#FFF6E6" }}>Resume</Link>
         </div>
       </div>
     </AppScreen>

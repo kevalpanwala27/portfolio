@@ -9,7 +9,7 @@ export const heartRateCrash: CaseStudy = {
     value: "1.3M samples",
     label: "heart-rate readings a watch can write in 30 days, read into memory in one message",
   },
-  summary: "The Android app crashed about 15 seconds after every launch for people whose watch wrote heart rate every few seconds, because it tried to read a month of raw readings into memory at once. The fix sums the readings per day in native Kotlin, so only about 30 day rows reach the app.",
+  summary: "The Android app crashed about 15 seconds after every launch for people whose watch wrote heart rate every few seconds, because it tried to read a month of raw readings into memory at once. The fix summarises the readings per day in native Kotlin, so only about 30 day rows reach the app.",
   numbers: [
     {
       value: "about 1.3M",

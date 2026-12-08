@@ -15,6 +15,8 @@ test.describe("/resume", () => {
     }
     expect(text).not.toMatch(PHONE);
     expect(await page.content()).not.toMatch(/href="tel:/);
+    expect(text, "a resume names no AI coding tool").not.toMatch(/Claude Code/);
+    expect(text).toContain("ElevenLabs voice agents");
     await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible();
   });
 
