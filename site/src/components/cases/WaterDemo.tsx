@@ -14,8 +14,8 @@ export function WaterDemo() {
 
   return (
     <div style={{ flex: "0 1 330px", minWidth: 0 }}>
-      <div style={{ maxWidth: 330, boxSizing: "border-box", background: "#5CC8FF", borderRadius: 50, padding: 11, boxShadow: "0 9px 0 #2291CC,0 30px 40px rgba(var(--kv-ink-rgb),0.2)" }}>
-        <div style={{ background: "#FFF6E6", border: "3px solid var(--kv-ink)", borderRadius: 40, padding: "16px 14px", display: "flex", flexDirection: "column", gap: 14, fontSize: 15, lineHeight: "20px" }}>
+      <div style={{ maxWidth: 330, aspectRatio: "330 / 545", display: "flex", flexDirection: "column", boxSizing: "border-box", background: "#5CC8FF", borderRadius: 50, padding: 11, boxShadow: "0 9px 0 #2291CC,0 30px 40px rgba(var(--kv-ink-rgb),0.2)" }}>
+        <div style={{ background: "#FFF6E6", border: "3px solid var(--kv-ink)", borderRadius: 40, padding: "16px 14px", flex: "1 1 auto", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 14, fontSize: 15, lineHeight: "20px" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
             <span style={{ fontFamily: "var(--font-mono)", fontSize: 14, color: "var(--kv-muted)" }}>Network</span>
             <span style={{ display: "flex", gap: 6 }}>

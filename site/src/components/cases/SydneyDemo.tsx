@@ -14,8 +14,8 @@ export function SydneyDemo() {
 
   return (
     <div style={{ flex: "0 1 330px", minWidth: 0 }}>
-      <div style={{ maxWidth: 330, boxSizing: "border-box", background: "#FF7EB0", borderRadius: 50, padding: 11, boxShadow: "0 9px 0 #D24A80,0 30px 40px rgba(var(--kv-ink-rgb),0.2)" }}>
-        <div style={{ background: "#FFF6E6", border: "3px solid var(--kv-ink)", borderRadius: 40, padding: "18px 14px 16px", display: "flex", flexDirection: "column", gap: 12, fontSize: 15, lineHeight: "20px" }}>
+      <div style={{ maxWidth: 330, aspectRatio: "330 / 545", display: "flex", flexDirection: "column", boxSizing: "border-box", background: "#FF7EB0", borderRadius: 50, padding: 11, boxShadow: "0 9px 0 #D24A80,0 30px 40px rgba(var(--kv-ink-rgb),0.2)" }}>
+        <div style={{ background: "#FFF6E6", border: "3px solid var(--kv-ink)", borderRadius: 40, padding: "18px 14px 16px", flex: "1 1 auto", display: "flex", flexDirection: "column", gap: 12, fontSize: 15, lineHeight: "20px" }}>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 14, color: "var(--kv-muted)", textAlign: "center" }}>Sydney · swiping back from Mon 5 Oct</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <button type="button" onClick={() => setFixed(false)} aria-pressed={!fixed} className="kv-tint" style={{ font: "inherit", fontWeight: 700, cursor: "pointer", minHeight: 46, padding: "0 12px", border: "2px solid var(--kv-ink)", borderRadius: "23px 23px 14px 14px", background: fixed ? "#FFFFFF" : INK, color: fixed ? INK : CREAM }}>Old code: minus 24 hours</button>

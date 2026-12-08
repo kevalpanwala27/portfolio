@@ -8,7 +8,7 @@ import { Fold } from "@/components/phone/Fold";
 
 export function WaterCase() {
   return (
-    <Fold as="article" className="kv-wrap-rev" more="Try the demo" less="Hide the demo" id="case-water" style={{ background: "#FFFFFF", borderRadius: 48, padding: "clamp(18px,2.2cqi,28px)", boxShadow: "0 8px 0 #E7DCC3,0 30px 40px rgba(var(--kv-ink-rgb),0.08)", display: "flex", flexWrap: "wrap-reverse", alignItems: "center", gap: "20px 32px" }}>
+    <Fold as="article" className="kv-wrap-rev" more="Try the demo" less="Hide the demo" id="case-water" style={{ background: "#FFFFFF", borderRadius: 48, padding: "clamp(18px,2.2cqi,28px)", boxShadow: "0 8px 0 #E7DCC3,0 30px 40px rgba(var(--kv-ink-rgb),0.08)", display: "flex", flexWrap: "wrap-reverse", alignItems: "center", alignContent: "space-between", gap: "20px 32px" }}>
       <div className="kv-extra" style={{ display: "contents" }}>
       <WaterDemo />
       </div>

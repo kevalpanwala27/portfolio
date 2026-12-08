@@ -22,8 +22,8 @@ export function CaseStudies() {
         </div>
         <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(44, "5.8cqi", 84), lineHeight: 0.95, letterSpacing: "-0.035em" }}>Seven production problems, <span style={{ color: "var(--kv-primary)" }}>traced to the cause and fixed.</span></h2>
       </div>
-      {/* The two phone-shaped demos share a row on a wide page: text on top, the demo under it. */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(440px,100%),1fr))", gap: 24, alignItems: "start" }}>
+      {/* The two phone-shaped demos share a row on a wide page: text on top, the demo under it. Both cards and both phones are the same height. */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(440px,100%),1fr))", gap: 24, alignItems: "stretch" }}>
         <SydneyCase />
         <WaterCase />
       </div>
