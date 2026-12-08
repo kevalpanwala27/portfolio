@@ -52,8 +52,9 @@ for (const width of WIDTHS) {
     }
 
     if (width < 560) {
-      test("/ the wide chart fits its tile", async ({ page }) => {
-        await open(page, "/");
+      test("the AI chat case page: the wide chart fits its tile", async ({ page }) => {
+        // the stage timeline left the home page on 2026-12-08; the case page still draws it
+        await open(page, "/work/ai-chat-latency");
         for (const selector of [".kv-timeline"]) {
           const tile = page.locator(selector).first().locator("xpath=..");
           const size = await tile.evaluate((el) => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }));

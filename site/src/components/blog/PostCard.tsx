@@ -11,13 +11,15 @@ interface PostCardProps {
   tone: "dark" | "cream";
   /** Level of the card's title: h3 inside a home page chapter, h2 on the blog page. */
   level: 2 | 3;
+  /** False on the home page, where the card is a teaser: the list of the post's own headings is left to the blog page. */
+  contents?: boolean;
 }
 
 /**
  * One post as a card: when, how long, its title, the line under the title, its topics and the way in.
- * Beside them, on anything wider than a phone, the post's own headings, each a link to that part of the post.
+ * Beside them, on the blog page and on anything wider than a phone, the post's own headings, each a link to that part of the post.
  */
-export function PostCard({ post, tone, level }: PostCardProps) {
+export function PostCard({ post, tone, level, contents = true }: PostCardProps) {
   const Title = level === 2 ? "h2" : "h3";
   const headings = postHeadings(post);
   const href = `/blog/${post.slug}`;
@@ -40,7 +42,7 @@ export function PostCard({ post, tone, level }: PostCardProps) {
           {post.mediumUrl ? <a href={post.mediumUrl} aria-label={`Also on Medium: ${post.title}`} style={{ color: "var(--kv-ink)", fontWeight: 700, fontSize: 16, lineHeight: "22px", padding: "11px 0", textUnderlineOffset: 4 }}>Also on Medium</a> : null}
         </div>
       </div>
-      {headings.length > 1 ? (
+      {contents && headings.length > 1 ? (
         <div className="kv-phone-hide" style={{ flex: "1 1 300px", minWidth: 0, boxSizing: "border-box", background: tone === "dark" ? "#FFFFFF" : "#FFF6E6", borderRadius: 34, padding: "20px 24px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
           <Eyebrow as="div" color="var(--kv-muted)">In this post</Eyebrow>
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", fontWeight: 700, fontSize: 16, lineHeight: "22px" }}>

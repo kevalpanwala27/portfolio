@@ -60,9 +60,9 @@ describe("server and client components", () => {
     ]);
   });
 
-  it("all fourteen chapters are server components: none is a client file and none is imported by one", () => {
+  it("all ten chapters are server components: none is a client file and none is imported by one", () => {
     const chapters = all.filter((file) => rel(file).startsWith("components/chapters/"));
-    expect(chapters).toHaveLength(14);
+    expect(chapters).toHaveLength(10);
     for (const chapter of chapters) {
       expect(isClientEntry(chapter), rel(chapter)).toBe(false);
       expect(clientGraph.has(chapter), `${rel(chapter)} is not pulled into the browser`).toBe(false);
@@ -93,7 +93,6 @@ describe("server and client components", () => {
       "components/nutriscan/AppLibrary.tsx",
       "components/phone/Fold.tsx",
       "components/phone/Swipe.tsx",
-      "components/ui/Eyebrow.tsx",
       "components/ui/Icon.tsx",
       "content/activity.ts",
       "content/cases.ts",

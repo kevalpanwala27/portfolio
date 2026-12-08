@@ -58,8 +58,8 @@ for (const [name, viewport] of [["desktop", DESKTOP], ["phone", PHONE]] as const
 
     test("home: the demos in their second state", async ({ page }, testInfo) => {
       await open(page, "/");
-      // on a phone two of the demos sit behind "What happened and the fix"
-      for (const id of ["#case-water", "#case-sync"]) {
+      // on a phone the three demos sit behind "Try the demo"
+      for (const id of ["#case-sydney", "#case-water", "#case-sync"]) {
         const more = page.locator(`${id} > .kv-fold-btn`);
         if (await more.isVisible()) await more.click();
       }

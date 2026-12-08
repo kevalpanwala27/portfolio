@@ -2,16 +2,12 @@ import type { Metadata } from "next";
 import { About } from "@/components/chapters/About";
 import { CaseStudies } from "@/components/chapters/CaseStudies";
 import { Contact } from "@/components/chapters/Contact";
-import { Growth } from "@/components/chapters/Growth";
 import { HandMe } from "@/components/chapters/HandMe";
 import { Hero, HomeHeader } from "@/components/chapters/Hero";
 import { Notes } from "@/components/chapters/Notes";
 import { NutriScan } from "@/components/chapters/NutriScan";
-import { Ostello } from "@/components/chapters/Ostello";
-import { Path } from "@/components/chapters/Path";
 import { Projects } from "@/components/chapters/Projects";
 import { Reports } from "@/components/chapters/Reports";
-import { Skills } from "@/components/chapters/Skills";
 import { WorkingWithAi } from "@/components/chapters/WorkingWithAi";
 import { PersonJsonLd } from "@/components/PersonJsonLd";
 import { SiteFooter } from "@/components/shell/SiteFooter";
@@ -45,16 +41,12 @@ export default async function HomePage() {
       <main id="content">
         <Hero live={live} />
         <HandMe />
-        <Path />
         <NutriScan live={live} />
         <CaseStudies />
         <Notes />
-        <Ostello />
         <Projects />
         <WorkingWithAi />
         <Reports />
-        <Growth />
-        <Skills />
         <About />
         <Contact />
       </main>

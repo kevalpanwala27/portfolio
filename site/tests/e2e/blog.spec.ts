@@ -175,17 +175,14 @@ test.describe("the blog on the home page", () => {
     expect(order.slice(order.indexOf("cases"), order.indexOf("cases") + 2)).toEqual(["cases", "blog"]);
 
     const chapter = page.locator("#blog");
-    await expect(chapter.getByRole("heading", { level: 2 })).toHaveText("Some fixes need more room.");
+    await expect(chapter.getByRole("heading", { level: 2 })).toHaveText("I write up the fixes, including the parts that went wrong.");
     const card = chapter.locator("article");
     await expect(card).toHaveCount(1);
     await expect(card.getByRole("heading", { level: 3 })).toHaveText(newest.title);
     await expect(card.getByText(when(newest), { exact: true })).toBeVisible();
     await expect(card.getByText(newest.subtitle, { exact: true })).toBeVisible();
-    // the post's own headings, each a link into the post
-    const headings = postHeadings(newest);
-    if (headings.length > 1) {
-      for (const heading of headings) await expect(card.getByRole("link", { name: heading.text, exact: true })).toHaveAttribute("href", `/blog/${newest.slug}#${heading.id}`);
-    }
+    // the home card is a teaser: the post's own headings are listed on the blog page, not here
+    for (const heading of postHeadings(newest)) await expect(card.getByRole("link", { name: heading.text, exact: true })).toHaveCount(0);
     // earlier posts and the way to all of them appear only once there is more than one post
     await expect(chapter.getByRole("list", { name: "Earlier posts" }).getByRole("listitem")).toHaveCount(Math.min(3, posts.length - 1));
     await expect(chapter.getByRole("link", { name: `All ${posts.length} posts` })).toHaveCount(posts.length > 1 ? 1 : 0);
@@ -199,8 +196,9 @@ test.describe("the blog on the home page", () => {
     const headings = postHeadings(newest);
     test.skip(headings.length < 2, "the newest post has no contents list");
     const heading = headings[headings.length - 1];
-    await open(page, "/");
-    await page.locator("#blog article").getByRole("link", { name: heading.text, exact: true }).click();
+    // the list of a post's parts is on the blog page's card; the home page card leaves it out
+    await open(page, "/blog");
+    await page.locator("article").filter({ hasText: newest.title }).first().getByRole("link", { name: heading.text, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/blog/${newest.slug}#${heading.id}$`));
     await expect(page.locator(`#${heading.id}`)).toBeInViewport();
   });

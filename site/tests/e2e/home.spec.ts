@@ -27,7 +27,7 @@ test.describe("home page", () => {
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle("Keval Panwala · Software Engineer");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hand me the problem.");
-    await expect(page.locator("main > section")).toHaveCount(14);
+    await expect(page.locator("main > section")).toHaveCount(10);
     // Walk down the whole page so everything that loads on scroll has loaded, then give late warnings
     // (Chrome reports an unused preload a few seconds after the page loads) time to arrive.
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -177,7 +177,7 @@ test.describe("home page", () => {
     const tiles = page.getByRole("navigation", { name: "Seven problems, each linked to its proof" }).getByRole("link");
     await expect(tiles).toHaveCount(7);
     const targets = await tiles.evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
-    expect(targets).toEqual(["#shipped", "#case-chat", "#case-sydney", "#projects", "#reports", "#growth", "#growth"]);
+    expect(targets).toEqual(["#shipped", "#case-chat", "#case-sydney", "#projects", "#reports", "#reports", "#reports"]);
 
     for (const [i, hash] of targets.entries()) {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
@@ -202,7 +202,7 @@ test.describe("home page", () => {
     }
     await expect(page.getByRole("banner").getByRole("link", { name: "Email me" })).toHaveAttribute("href", "mailto:kapanwala24@gmail.com");
     await expect(page.locator('a[href^="/work/"]')).toHaveCount(7);
-    await expect(page.locator('a[href="/resume"]')).toHaveCount(3);
+    await expect(page.locator('a[href="/resume"]')).toHaveCount(4);
     await expect(page.locator('footer a[href="/work"]')).toHaveCount(1);
   });
 });

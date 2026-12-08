@@ -1,4 +1,4 @@
-"""Write the colour-option artboards: a slice of the page (hero, hand me, path, beyond the code, skills, contact)
+"""Write the colour-option artboards: a slice of the page (hero, hand me, projects, reports, background, contact)
 drawn once per option in tools/palettes.py, five to a row. Run from design/:  python3 -I tools/make_colour_boards.py
 """
 import json, re, sys
@@ -6,8 +6,8 @@ sys.path.insert(0, 'tools')
 from palettes import PALETTES, mapping
 
 SRC = 'project/PhoneOS.dc.html'
-KEEP = ['handme', 'path', 'growth', 'skills', 'contact']   # after the hero, in page order
-PAGE_H, SLICE_H = 26600, 6800                               # measured on the built site at 1440 wide, plus a margin
+KEEP = ['handme', 'projects', 'reports', 'about', 'contact']   # after the hero, in page order
+PAGE_H, SLICE_H = 11700, 5600                               # measured on the built site at 1440 wide, plus a margin
 
 src = open(SRC, encoding='utf-8').read()
 

@@ -15,14 +15,172 @@ Voice: first person, plain, specific, a little dry. No hype words.
 
 ---
 
+## Second trim (2026-12-08): ten chapters. This section is the page.
+
+The first trim shortened the text inside each card. This pass removed and merged chapters: fourteen became ten.
+Where this section and anything below it disagree (including "Recruiter trim"), this section wins. No fact or
+number was added. The case pages, the blog and the resume page were not shortened.
+
+| # | id | Heading on the page |
+|---|---|---|
+| 1 | (hero) | Hand me the problem. |
+| 2 | handme | Seven kinds of problem you can hand me. |
+| 3 | nutriscan | One year on NutriScan: 1,100+ commits, 100+ releases. |
+| 4 | cases | Seven production problems, traced to the cause and fixed. |
+| 5 | blog | I write up the fixes, including the parts that went wrong. |
+| 6 | projects | Before NutriScan, an AI learning app built alone. Beside it, a fix merged into the ElevenLabs Flutter SDK. |
+| 7 | ai | I built the guard scripts that refuse AI agents' writes to production. |
+| 8 | reports | I measure before it ships: 1,800 replayed scan runs, three A/B tests and a tracking audit. |
+| 9 | about | Eight workplaces since 2022, a B.Tech with CGPA 8.65, and Dart, Kotlin, Swift and Python. |
+| 10 | contact | Hiring an AI or Forward Deployed Engineer? Email me. |
+
+- **Hand me.** One line per card, no "Proof in ..." footer, only the arrow. 1: Intermittent Fasting, across the
+  app, the native code and the server. 2: AI chat: each database read cut from five round trips to three.
+  3: A date that vanished only for users in Sydney. 4: A merged fix in the official ElevenLabs Flutter SDK.
+  5: A revenue dashboard and an ads review, built from the production database. 6: 100+ releases to two stores.
+  7: Three A/B tests. One said "don't ship it". Cards 5, 6 and 7 link to `#reports`.
+  The "Shortcuts" row above the cards is gone.
+- **NutriScan.** The 60 release notes are shut: the heading, the five groups with their counts, and the button
+  "See all 60". A group or the button opens the titles of one group. The one-sentence detail of each note is no
+  longer on the home page. The four audit tiles keep one line each (the 2.6M tile keeps its "estimate" note).
+- **Cases.** No line under the heading. The Sydney and water cards share a row. The note about 12.4 s and 7.1 s
+  is on the sync case page only; the demo still says "not timed". On a phone the chat card's bars are not drawn.
+- **Projects ("before and beside NutriScan").** Ostello and the side projects are one chapter. Two tiles: Ostello
+  (10K to 17K downloads while I was there, after a business-model change I advised on; one developer, on the Play
+  Store and the App Store; AI voice chat, 4 payment paths and 4 languages) and the open-source fix (Pull request
+  36, merged 1 Jun 2026, 68 lines added, 23 removed, 56 tests passing). Then one row of three small cards (untold,
+  Headtalk, learning-dashboard) and the "How untold is built" note. `#ostello` is an anchor on the first tile.
+- **AI.** No line under the heading. The lesson is its headline and one line: Its attack suite got 17 of 17
+  writes through. It never stripped quotes, so a wrapped command slipped past. I fixed that.
+- **Reports ("I measure before it ships").** The replay test card, unchanged, with its tech-lead note. Under it
+  three cards that used to be the Growth chapter: the tracking audit (64% of sign-ups), the three A/B tests
+  (34.3% against 29.8%) and the releases (77 version bumps). The "Ads and reels" card is gone. The seven-file
+  grid is gone; one line names the three closed business pages.
+- **About ("background").** My path, Skills and About are one chapter. A compact timeline of the eight
+  workplaces, newest first: dates, company and role, with one line only for NutriScan and Ostello. The five skill
+  groups as plain lines, with the link "Read my resume". The education tile. One tile with the
+  photo, the name and "From Bharuch in Gujarat. I live and work in Bengaluru." Gone from the home page: the two
+  education rows of the timeline (the education tile has them), the hobbies, the reels tile, and the "already
+  used at work / currently learning" card (the resume page still has the learning line). `#path` and `#skills`
+  are anchors on the timeline and the skills tile.
+- **Measured at 1440 wide:** 2,709 words and 15,620 px before this pass. After it: 2,105 words and 11,562 px. At 390 wide: 2,422 words and 21,111 px before, 1,919 words and 15,530 px after.
+
+---
+
+## Recruiter trim (2026-12-08): what the home page says now
+
+Keval's manager read the live page and said it had too much text. This pass cut the home page for a reader who
+gives it under a minute and reads headings, numbers and the first line under each heading. The case pages, the
+blog and the resume page were not shortened. No fact or number was added. Measured at 1440 wide: 4,974 words and
+20,946 px before, about 2,700 words and 15,700 px after.
+
+Where a chapter further down this file says more than this section, the extra text is no longer on the home page.
+It is kept below as the source for the case pages and for any later restore.
+
+| Chapter | Heading on the page now |
+|---|---|
+| Hero (h1) | Hand me the problem. |
+| 2b | Seven kinds of problem you can hand me. |
+| 3 | From trainee in 2022 to core engineer on NutriScan. |
+| 4 | One year on NutriScan: 1,100+ commits, 100+ releases. |
+| 7 | Seven production problems, traced to the cause and fixed. |
+| 7b | I write up the fixes, including the parts that went wrong. |
+| 9 | I built Ostello's AI learning app alone. Downloads went from 10K to 17K. |
+| 10 | A crash fix merged into the official ElevenLabs Flutter SDK, and three side projects. |
+| 11 | I built the guard scripts that refuse AI agents' writes to production. |
+| 11a | 1,800 replayed scan runs showed a faster change got fewer hard cases right. It did not ship. |
+| 11b | I built three A/B tests, and found that 64% of sign-ups never sent the sign-up event. |
+| 13 | Dart, Kotlin, Swift and Python. B.Tech in Computer Science, CGPA 8.65. |
+| 14 | From Bharuch in Gujarat. I live and work in Bengaluru. (unchanged) |
+| 15 | Hiring an AI or Forward Deployed Engineer? Email me. (unchanged) |
+
+**2b, the seven proofs.** 1: Intermittent Fasting: the app screens, an iOS Live Activity, an Android foreground
+service and time-zone-aware notifications from the server. 2: Removed a database read averaging 13 s from the AI
+chat, and cut each read from five network round trips to three. 4: A merged fix in the official ElevenLabs
+Flutter SDK, and 1,800 replayed scan runs that showed a faster change got fewer hard cases right. 6: 77 version
+bumps, builds 147 to 234, on two stores. 7: Three A/B tests. One said "don't ship it". Proofs 3 and 5 are unchanged.
+
+**4, NutriScan.** Lead: A live AI nutrition app on iOS and Android, in 12 languages. Over 40% of the app code
+written since I joined is mine, measured with git blame on the released code, tests and generated files left out.
+Under the commit count: 6 Dec 2025 to 3 Dec 2026, counted from git. The code is private, so only counts are shown.
+"What I built in each of the four layers", three items each:
+
+- App: Intermittent Fasting · Cancel flow and paywall · Vacation Mode and Home 2.0.
+- Native: 5 of the 6 live Android home-screen widgets, and their iOS versions · Fasting Live Activity, and its
+  Android foreground service · About half of the app's live Kotlin.
+- Backend: Discovery engine in SQL, with its tests · Backend for the cancel screen, in one database call ·
+  Fasting notifications that respect each user's time zone.
+- AI: Chat history with sessions, background answers, weekly limit · A faster model endpoint and fewer database
+  round trips · A live test that generates diet plans for 48 profiles.
+
+The "One tap, four layers" strip is REMOVED from the home page (the water case page tells it). "Audits, tests and
+clean-up" has four tiles: 2.6M redundant analytics events a month (an estimate from the audit before the fix) ·
+44 of 68 Maestro flows, about three quarters of the flow lines · 1,209 lint problems, plus 4,919 fixed
+automatically, and a check that blocks new ones · the Health Connect bug with 4 causes. The live strip keeps the
+4.6 rating with its note and one line: The meal-scan and diet-plan engines, the camera, the water tracking screens
+and the watch app's first version are my teammates' work.
+
+**7, the cases.** Line under the heading: Three have a demo you can try here. Each one has the full story on its
+own page. One paragraph each:
+
+- Sydney: The app stepped back one day by subtracting 24 hours, and that day was 23 hours long. Fixed in 5 places,
+  1 day after the clock change. (Demo kept.)
+- Water: Every tap is saved in a queue on the phone with a unique id, then sent once. On a real Android phone, a
+  burst of 7 adds and 10 undos each reached the database in 0.3 to 1 s. (Demo kept.)
+- Sync: Sum in native code and send only totals. Run the 9 types in 3 lanes that never sit idle. (Demo and the
+  12.4 s / 7.1 s note kept.)
+- Crash: The app pulled 30 days of raw heart-rate readings into memory in one message. Now Kotlin summarises them
+  per day, and about 30 rows cross to the app.
+- Cancel: The cancel request can land on a different server from the scan. A "cancelled" flag in the database is
+  checked before the costly model call and again before saving. First version, built in one day.
+- Notion: A blocking call inside async code. While it waited for Notion, the server could not serve anyone else.
+  I moved all 5 Notion calls to their own pool of 3 worker threads.
+- Chat: On our test server, two AI chat answers took 54 s and 66 s. I timed every stage of one answer, made the
+  faster model endpoint the default and cut each database read from five network round trips to three. (The
+  before-and-after bars and their note are kept. The stage timeline is on the case page only.)
+
+**9, Ostello.** Tiles kept: 10K to 17K downloads (with "after a business-model change I advised on"), the app's
+two AI features, 4 payment paths, 4 languages. Removed: the "1 developer" tile (the heading says it) and "Under
+the hood".
+
+**10, Projects.** Open-source card: Two crashes at the end of a voice session, reported and fixed. I filed the bug
+report and wrote the fix that closes it. The three side-project cards keep their numbers and the "How it is built"
+note. Removed: the folder of earlier builds.
+
+**11, AI.** Kept: the permissions panel with its switch, the 2 / 306 / 51 tiles, the note that the guards do not
+replace read-only credentials, and the lesson (42 tests passed, then 17 of 17 writes got through, and the fix).
+Removed: the 41 session notes tile and the "On my own project" tile.
+
+**11a, Reports.** The replay test card is unchanged, with its note that my tech lead set the goal, wrote the 51
+hard cases and made the final call. Under it, "Seven more files in this folder", one line each: Revenue sources
+dashboard (closed) · Ads review (closed) · Daily business snapshot (closed) · Meal scan speed study · State-machine
+audit (11 agents, then a lead pass) · Five screen mock-ups · Reels pipeline (500 reels rendered in 25 batches).
+
+**11b, Growth.** Four cards. Tracking audit: Google and Apple sign-ups, 64% of all sign-ups, never sent the
+sign-up event; Android purchases were counted twice, and I turned the double count off. Experiments: one test said
+"don't ship it"; 34.3% of new users logged a meal with the old button, against 29.8%. Releases: 77 version bumps,
+build 147 to build 234. Ads: I ran NutriScan's campaigns in Ads Manager.
+
+**13, Skills.** Groups on the home page: Languages, Mobile, Backend and cloud, AI and analytics, Tools. Link: Six
+more groups are on my resume. Education and the "already used at work / currently learning" card are unchanged.
+
+**14, About.** Kept: the photo card, the heading, the reels tile and the outside-work chips.
+
+**Phone.** The Sydney, water and sync demos sit behind "Try the demo". The release notes show eight titles of a
+tab until their button is pressed. The skills list is no longer folded, because it is five groups.
+
+---
+
 ## 1. Top bar and hero
 
 - Name: Keval Panwala. Role line: Software Engineer · Bengaluru.
-- Headline idea: the engineer you hand the problem to. He builds the whole product (the app, the native
-  code, the backend and the AI), then measures whether it worked.
+- Headline (h1, unchanged): Hand me the problem.
+- Line under it: Software engineer on NutriScan, a live AI nutrition app on iOS and Android in 12 languages.
+  I build the app, the native code, the backend and the AI.
 - Direction line (small, near the role line): Targeting AI Engineer and Forward Deployed Engineer roles.
-- Sub: One year as a core engineer on NutriScan, an AI nutrition app on iOS, Android and Apple Watch in
-  12 languages. Before that, he built and shipped a learning app alone as an intern.
+- Three numbers under the line (replaced the "One year as a core engineer" paragraph on 2026-12-08):
+  1,100+ commits in 7 repositories · 100+ releases · 12 months on NutriScan.
+- Watch caption: The watch counts the apps you open.
 - Top bar links, in page order: NutriScan · Case studies · Blog · Working with AI · About, then "Email me".
 - Actions: "Email me" (mailto:kapanwala24@gmail.com) and "Read my resume".
 - Phone home screen, under the eight apps: three shortcuts to chapters further down, Notes (chapter 7b) ·
@@ -32,8 +190,7 @@ Voice: first person, plain, specific, a little dry. No hype words.
 - "Where I've worked" strip: one line of names under the hero, newest first, as text (never draw a logo), with a
   link "Roles and dates" to the timeline in chapter 3: NutriScan · CarriBiz · Ostello · Bharti Soft Tech ·
   Zidio Development · atQor · Aasma Technology Solutions · Brindley Technologies.
-- Open to: AI Engineer and Forward Deployed Engineer roles, and software engineer roles across mobile, backend
-  and AI.
+- "Open to" line: REMOVED 2026-12-08. The hero states the roles once, in the direction line.
 - NutriScan store links (public): play.google.com/store/apps/details?id=app.nutriscan and
   apps.apple.com/in/app/nutriscan-calorie-diet-plan/id6479204257.
 
@@ -44,6 +201,8 @@ count in chapter 4, and the release figures sit in the Releases card of chapter 
 shows commits, active days and the latest release.
 
 ## 2b. What you can hand me (the positioning chapter; seven problems, each with one proof from this page)
+
+> **Trimmed 2026-12-08:** h2 is now "Seven kinds of problem you can hand me." The intro line is gone and proofs 1, 2, 4, 6 and 7 are shorter. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
 
 Intro: Seven kinds of problem. Each one points to proof further down the page.
 
@@ -66,15 +225,15 @@ holds the proof. Keep each tile to a label, the problem in a few words, and one 
 
 ## 3. My path
 
-Timeline, oldest to newest, drawn left to right: four entries across on a wide page, fewer as it narrows, one
+> **Trimmed 2026-12-08:** h2 is now "From trainee in 2022 to core engineer on NutriScan." No line under it. Two rows left the timeline (First public code, Learning in public). The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
+
+Timeline, oldest to newest, drawn left to right: ten entries, five across on a wide page, fewer as it narrows, one
 under another on a phone. A thin rail joins each version badge to the next. One line each.
 
 | When | What | Line |
 |---|---|---|
 | Oct 2021 | Pandit Deendayal Energy University | Started B.Tech in Computer Science. |
-| Jun 2022 | First public code | Opened a GitHub account. 52 public repositories since. |
 | Jul 2022 | Brindley Technologies | Trainee. Front-end work on a CRM built with Django. |
-| 2023 | Learning in public | A 24-day Python series, then my first Flutter apps. |
 | May to Jul 2024 | Aasma Technology Solutions | Software developer intern. Built a community app in Flutter. |
 | Jun to Aug 2024 | atQor | Software engineer intern. Worked on an HR system with Azure DevOps. |
 | Aug to Nov 2024 | Zidio Development | Mobile developer intern. Led 7 developers on a video-calling and chat app. |
@@ -90,6 +249,8 @@ Every workplace is in the timeline, with dates from the LinkedIn profile (read 2
 - Freelance block: REMOVED 2026-12-04 at Keval's request (the resume page row too).
 
 ## 4. NutriScan (the main chapter, Dec 2025 to now)
+
+> **Trimmed 2026-12-08:** h2, lead, layer tiles, the process strip, "Beyond features" and the live strip all changed. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
 
 Intro: NutriScan reads a photo of your meal and tells you what is in it. I joined in December 2025.
 I work on all four layers, usually on the same feature.
@@ -130,6 +291,8 @@ Beyond features (one number per tile):
 - Every release: crash triage, store submission, A/B tests. Also Meta ad campaigns and the daily reels.
 
 ### 4b. Everything I shipped (a dense index; one short line each, grouped; this is the "release notes" of the year)
+
+> **Trimmed 2026-12-08:** the list shows titles only until the button "Show what each one is" is pressed. Every line below is still on the page. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
 
 In the app
 - Intermittent Fasting: End to end: timers, targets, streaks, weekly charts, a Live Activity on iOS and a foreground service on Android.
@@ -203,6 +366,8 @@ Quality
 
 ### 4c. Short stories (small tiles, one number each)
 
+> **Trimmed 2026-12-08:** ten tiles became four under "Audits, tests and clean-up". The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
+
 - 2.2 s. That is what one new database connection cost on our servers. So the cancel screen loads from one
   database call, not several in parallel.
 - 83 files. An app-wide smoothness pass, checked by hand on a real Android phone, 24 checks, before it
@@ -234,6 +399,8 @@ notes in chapter 4.
 Removed at Keval's request.
 
 ## 7. Case studies (seven; each opens its own page on the real site)
+
+> **Trimmed 2026-12-08:** each case is now a number, a title, one short paragraph and the link. The What / Cause / Fix / Proof rows live on the case pages only. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
 
 Each has: tag, title, headline number, what happened, cause, fix, proof. Cases 1, 2 and 3 have a demo.
 
@@ -320,6 +487,8 @@ Each has: tag, title, headline number, what happened, cause, fix, proof. Cases 1
 
 ## 7b. Notes: the blog (added 2026-12-07; sits between the case studies and Ostello)
 
+> **Trimmed 2026-12-08:** new h2, no line under it, and the home card no longer lists the post's headings. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
+
 - Chapter label: Notes · the blog. Headline: Some fixes need more room.
 - Sub: Longer notes on problems from my work, including the parts that went wrong.
 - One card for the newest post: its date and reading time, title, the line under the title, its topics,
@@ -346,6 +515,8 @@ REMOVED 2026-12-04 until the quote arrives (Keval). Was: a quote from a teammate
 
 ## 9. Ostello (second full chapter, Jun to Sep 2025, intern, remote)
 
+> **Trimmed 2026-12-08:** new h2, no lead paragraph, two tiles removed. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
+
 Intro: Before NutriScan I was the only developer on Ostello's AI learning app. I built it and shipped it to
 the Play Store and the App Store.
 
@@ -358,6 +529,8 @@ the Play Store and the App Store.
 - No screenshot and no phone mock: Keval has none (2026-12-04). The app name and its two AI features are one card in the grid.
 
 ## 10. Side projects and open source
+
+> **Trimmed 2026-12-08:** new h2, shorter card lines, and the "earlier builds" folder is gone. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
 
 - **Fix merged into the official ElevenLabs Flutter SDK** · open source
   - Pull request 36, merged 1 Jun 2026. I also filed the bug report it closes.
@@ -382,6 +555,8 @@ the Play Store and the App Store.
 
 ## 11. How I work with AI
 
+> **Trimmed 2026-12-08:** new h2, shorter lesson, and the session-notes and "my own project" tiles are gone. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
+
 Intro: I build with AI coding agents every day, so I built brakes for them.
 
 - Headline idea: Agents can read production. Guard scripts refuse their writes.
@@ -403,6 +578,8 @@ Intro: I build with AI coding agents every day, so I built brakes for them.
 - Note: the notes are written by the agent during my sessions. I review and keep them.
 
 ## 11a. Reports and tools I build with Claude (a full chapter; pages my team opens and reads)
+
+> **Trimmed 2026-12-08:** the replay test is the whole headline. Every other file is one line in a list of seven. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
 
 Intro: When the team asks a question, I come back with a page they can open.
 
@@ -435,6 +612,8 @@ their contents, never invent a chart or a figure for them, and never show a reve
 
 ## 11b. Beyond the code: ads, experiments and releases (a short chapter: one row of four cards)
 
+> **Trimmed 2026-12-08:** new h2, no lead paragraph, one or two sentences per card. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
+
 Intro: I'm an engineer first. When the product needs its ads checked, an A/B test built or a release pushed, I do
 that too.
 
@@ -456,6 +635,8 @@ Shortened on 2026-12-04 at Keval's request. One fact per card, no charts:
 REMOVED 2026-12-04 until the quote arrives (Keval). Was: a quote from the founder.
 
 ## 13. Skills and education
+
+> **Trimmed 2026-12-08:** new h2. The home page shows the first five groups and links to the resume for the other six. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
 
 - Languages: Dart, Kotlin, Swift, Python, Java, C/C++, JavaScript.
 - Mobile: Flutter (BLoC, Provider, Riverpod), WidgetKit, Live Activities, watchOS, platform channels.
@@ -481,6 +662,8 @@ Removed as a chapter at Keval's request. It is now the one card in chapter 13. T
 is not drawn anywhere: Python is already in the skills list from work.
 
 ## 14. About me
+
+> **Trimmed 2026-12-08:** the LinkedIn followers tile and "What I want next" are gone. The current page copy is in "Recruiter trim" at the top of this file, and it wins where the text below differs.
 
 - Photo: Keval's GitHub profile picture (taken 2026-12-04, at his request).
 - From Bharuch in Gujarat. I live and work in Bengaluru.
@@ -566,15 +749,19 @@ prints to a plain A4 sheet. Its words live in `site/src/content/resume.ts`.
   source, Skills, Education, Currently learning.
 - Contact links: email, LinkedIn, GitHub, Medium, X. No phone number, and no PDF to download: the page has a
   "Print or save as PDF" button instead.
-- NutriScan has seven bullets. The first gives the git counts, as chapter 4 does: 1,105 commits across 7
-  repositories and 77 version bumps (builds 147 to 234) in 12 months, and "Over 40% of the app code written since I
-  joined is mine". The other six are the one-page resume's own sentences: the faster text-to-SQL chat, the safer
-  chat, the LLM evaluations, what was built end to end, experiments and audits, and a last "Also" line.
-- Ostello uses chapter 9 as three bullets. Earlier experience uses chapter 3, newest first.
-- Projects and open source uses chapter 10, plus one entry for the Medium post "Thirteen seconds of our AI chat had
-  nothing to do with AI", and one more line on Headtalk: its chat service has a 224-case evaluation suite.
-- Skills, Education and Currently learning use chapter 13 and the learning card, with one item left out: the
-  resume page names no AI coding tool, so "Claude Code with MCP servers" is not in its AI tooling row.
+- NutriScan has six short bullets, word for word from the one-page resume as trimmed on 2026-12-08 (afternoon):
+  Core engineer (1,100+ commits across 100+ releases in 12 months, in seven repositories, and "Over 40% of the
+  app code written since I joined is mine"), AI chat speed, AI chat safety, LLM evaluations, Built end to end,
+  Measurement. The "Also" bullet is gone.
+- Ostello uses chapter 9 as three bullets.
+- Earlier experience is one sentence, as on the one-page resume: CarriBiz, the four internships and the trainee
+  month.
+- Projects and open source is three short lines, as on the one-page resume: the ElevenLabs Flutter SDK fix (pull
+  request 36), Headtalk with its 224-case evaluation suite, and the Medium post "Thirteen seconds of our AI chat
+  had nothing to do with AI". untold, learning-dashboard and the earlier builds are on the home page only.
+- The page prints to exactly one A4 page (the test checks this).
+- Skills are the one-page resume's five rows, in `resumeSkills` (not the home page's list): Languages, Mobile,
+  Backend, AI, Tools. No AI coding tool is named. Education and Currently learning are unchanged.
 
 ## Motion (2026-12-08, site only)
 

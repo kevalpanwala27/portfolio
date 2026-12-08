@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
 import { AppBar } from "@/components/shell/AppBar";
 import { AppScreen } from "@/components/shell/AppScreen";
-import { resumeContacts, resumeEarlier, resumeEarlierBuilds, resumeEducation, resumeJobs, resumeLearning, resumeProjects, resumeSummary } from "@/content/resume";
-import { skillGroups } from "@/content/skills";
+import { resumeContacts, resumeEarlier, resumeEducation, resumeJobs, resumeLearning, resumeProjects, resumeSkills, resumeSummary } from "@/content/resume";
 import { pageMetadata } from "@/lib/metadata";
 import { city, jobTitle, siteName } from "@/lib/site";
 import { PrintButton } from "./PrintButton";
 import styles from "./resume.module.css";
 
 export const metadata: Metadata = pageMetadata({ title: "Resume", description: resumeSummary, path: "/resume", type: "profile" });
-
-// A resume names no AI coding tool. The home page's skills chapter may; this page drops that one item.
-const resumeSkillGroups = skillGroups
-  .map((group) => ({ ...group, items: group.items.filter((item) => !/Claude Code/.test(item)) }))
-  .filter((group) => group.items.length > 0);
 
 // On screen this is a document opened in the phone's Files app. On paper it is a plain A4 resume (see resume.module.css).
 export default function ResumePage() {
@@ -60,14 +54,7 @@ export default function ResumePage() {
           <section className={styles.section} aria-labelledby="resume-earlier">
             <h2 id="resume-earlier" className={styles.sectionTitle}>Earlier experience</h2>
             <div className={styles.sectionBody}>
-              <dl className={styles.rows}>
-                {resumeEarlier.map((entry) => (
-                  <div key={entry.name} style={{ display: "contents" }}>
-                    <dt>{entry.name}</dt>
-                    <dd>{entry.line} <span className={styles.entryMeta}>{entry.when}</span></dd>
-                  </div>
-                ))}
-              </dl>
+              <p className={styles.lines}>{resumeEarlier}</p>
             </div>
           </section>
 
@@ -75,18 +62,12 @@ export default function ResumePage() {
             <h2 id="resume-projects" className={styles.sectionTitle}>Projects and open source</h2>
             <div className={styles.sectionBody}>
               {resumeProjects.map((project) => (
-                <div key={project.name} className={styles.entry}>
-                  <div className={styles.entryHead}>
-                    <h3 className={styles.entryName}>{project.name}</h3>
-                    <span className={styles.entryMeta}>{project.status}</span>
-                  </div>
-                  <p className={styles.lines}>
-                    {project.lines.join(" ")}
-                    {project.link ? <> <a className={styles.link} href={project.link.href}>{project.link.label}</a></> : null}
-                  </p>
-                </div>
+                <p key={project.label} className={styles.lines}>
+                  <strong>{project.label}</strong> {project.before}
+                  {project.link ? <a className={styles.link} href={project.link.href}>{project.link.label}</a> : null}
+                  {project.after}
+                </p>
               ))}
-              <p className={styles.small}><strong>Earlier builds:</strong> {resumeEarlierBuilds}</p>
             </div>
           </section>
 
@@ -94,7 +75,7 @@ export default function ResumePage() {
             <h2 id="resume-skills" className={styles.sectionTitle}>Skills</h2>
             <div className={styles.sectionBody}>
               <dl className={styles.rows}>
-                {resumeSkillGroups.map((group) => (
+                {resumeSkills.map((group) => (
                   <div key={group.label} style={{ display: "contents" }}>
                     <dt>{group.label}</dt>
                     <dd>{group.items.join(", ")}</dd>

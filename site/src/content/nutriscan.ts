@@ -1,4 +1,4 @@
-// NutriScan chapter data: where the commits went, the water-widget process strip
+// NutriScan chapter data: the hero numbers, where the commits went
 // and the App library (the release notes of the year).
 
 export interface CommitSplit {
@@ -18,21 +18,11 @@ export const commitSplit: CommitSplit[] = [
   { name: "workers", commits: 1, color: "var(--kv-ink)" },
 ];
 
-export interface ProcessStep {
-  name: string;
-  tag: string;
-  line: string;
-  color: string;
-}
-
-/** "One tap, four layers": what happens to one tap on the water widget. */
-export const waterTapSteps: ProcessStep[] = [
-  { name: "Tap", tag: "Swift on iOS, Kotlin on Android", line: "A widget button on the home screen.", color: "#5CC8FF" },
-  { name: "Queue", tag: "on the phone", line: "The tap is saved on the phone with a unique id, even with no network.", color: "#5CC8FF" },
-  { name: "Drain", tag: "Dart", line: "When the app next runs, it sends each queued tap.", color: "#B8E04A" },
-  { name: "Store once", tag: "Postgres", line: "The id becomes the database row id, so a tap sent twice is rejected.", color: "#FFD23F" },
-  { name: "Mirror", tag: "Health", line: "The same sip is written to Apple Health or Health Connect.", color: "#3DDBA5" },
-  { name: "Show", tag: "Widget", line: "The widget shows saved water plus taps still waiting.", color: "#FF7EB0" },
+/** The three numbers under the hero heading. "100+ releases" is Keval's own figure; git shows 77 version bumps by him. */
+export const heroStats = [
+  { value: "1,100+", label: "commits in 7 repositories" },
+  { value: "100+", label: "releases" },
+  { value: "12", label: "months on NutriScan" },
 ];
 
 export interface LibraryItem {

@@ -12,6 +12,7 @@ import { WaterApp } from "@/components/hero/apps/WaterApp";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { links } from "@/content/links";
+import { heroStats } from "@/content/nutriscan";
 import { workplaces } from "@/content/path";
 import type { LiveData } from "@/lib/live";
 import { fs, fsClamp } from "@/lib/type";
@@ -66,8 +67,15 @@ export function Hero({ live }: { live: LiveData }) {
             <span>Targeting AI Engineer and Forward Deployed Engineer roles.</span>
           </div>
           <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(46, "5.6cqi", 80), lineHeight: 0.94, letterSpacing: "-0.035em", textWrap: "balance" }}>Hand me the problem.</h1>
-          <p style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: fsClamp(22, "2.2cqi", 30), lineHeight: 1.15, letterSpacing: "-0.01em", color: "#FFD23F", textWrap: "balance" }}>I build the app, the native code, the backend and the AI. Then I measure whether it worked.</p>
-          <p style={{ margin: 0, maxWidth: 500, fontSize: 18 }}>One year as a core engineer on NutriScan, an AI nutrition app on iOS, Android and Apple Watch in 12 languages. Before that, I built and shipped a learning app alone as an intern.</p>
+          <p style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: fsClamp(22, "2.2cqi", 30), lineHeight: 1.15, letterSpacing: "-0.01em", color: "#FFD23F", textWrap: "balance" }}>Software engineer on NutriScan, a live AI nutrition app on iOS and Android in 12 languages. I build the app, the native code, the backend and the AI.</p>
+          <ul className="kv-hero-stats" style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: "10px 32px" }}>
+            {heroStats.map((stat) => (
+              <li key={stat.label} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(40), lineHeight: 1, letterSpacing: "-0.04em" }}>{stat.value}</span>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 14, lineHeight: "20px", color: "var(--kv-soft)" }}>{stat.label}</span>
+              </li>
+            ))}
+          </ul>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px 16px" }}>
             <a href={links.email} className="kv-press" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", background: "#FFD23F", color: "var(--kv-ink)", fontWeight: 800, fontSize: 18, lineHeight: "24px", padding: "15px 26px", borderRadius: "30px 30px 18px 18px", boxShadow: "0 5px 0 #D19F0A,0 16px 24px rgba(var(--kv-glow-rgb),0.4)" }}>
               <Icon size={22} stroke="var(--kv-ink)" strokeWidth={2.2}><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M3.5 7.5l8.5 6 8.5-6" /></Icon>
@@ -87,7 +95,6 @@ export function Hero({ live }: { live: LiveData }) {
             <a href={links.playStore} style={{ color: "#FFF6E6", padding: "11px 0", textUnderlineOffset: 4 }}>Google Play</a>
             <a href={links.appStore} style={{ color: "#FFF6E6", padding: "11px 0", textUnderlineOffset: 4 }}>App Store</a>
           </div>
-          <div className="kv-phone-hide" style={{ fontSize: 16, lineHeight: "22px" }}><span style={{ fontWeight: 800 }}>Open to:</span> AI Engineer and Forward Deployed Engineer roles, and software engineer roles across mobile, backend and AI.</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0 22px", fontSize: 16, fontWeight: 600 }}>
             <a href={links.linkedin} style={{ color: "#FFF6E6", padding: "11px 0", textUnderlineOffset: 4 }}>LinkedIn</a>
             <a href={links.github} style={{ color: "#FFF6E6", padding: "11px 0", textUnderlineOffset: 4 }}>GitHub</a>

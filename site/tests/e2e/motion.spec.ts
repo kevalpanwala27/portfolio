@@ -85,7 +85,7 @@ test.describe("with prefers-reduced-motion: reduce", () => {
   test("/ on a phone, a part that is opened from behind its button stays still", async ({ page }) => {
     await page.setViewportSize(PHONE);
     await open(page, "/");
-    const more = page.locator("#path .kv-fold > .kv-fold-btn");
+    const more = page.locator("#case-water > .kv-fold-btn");
     await more.click();
     await expect(more).toHaveAttribute("aria-expanded", "true");
     expect(await motion(page)).toEqual(STILL);
@@ -167,7 +167,7 @@ test.describe("with motion on", () => {
         }
 
         // 3. The check above is not vacuous: partway into the band, a block really is mid-fade.
-        const sample = document.querySelector<HTMLElement>("#path .kv-chapter > *") as HTMLElement;
+        const sample = document.querySelector<HTMLElement>("#about .kv-chapter > *") as HTMLElement;
         window.scrollTo({ top: sample.getBoundingClientRect().top + window.scrollY - window.innerHeight + band / 6, behavior: "instant" });
         await frame();
         const midway = Number(getComputedStyle(sample).opacity);

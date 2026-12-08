@@ -75,7 +75,7 @@ for (const palette of palettes) {
       header: getComputedStyle(document.querySelector("header") as HTMLElement).backgroundColor,
       hero: getComputedStyle(document.querySelector("main > section") as HTMLElement).backgroundColor,
       path: getComputedStyle(document.querySelector("#path") as HTMLElement).color,
-      icon: getComputedStyle(document.querySelector("#path svg") as SVGElement).stroke,
+      icon: getComputedStyle(document.querySelector("#about svg") as SVGElement).stroke,
       theme: document.querySelector('meta[name="theme-color"]')?.getAttribute("content"),
     }));
     expect(seen.header).toBe(rgb(palette.vars.primary));

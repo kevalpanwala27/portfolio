@@ -339,8 +339,8 @@ describe("the home page chapter", () => {
     expect(hrefs(html)).toContain(`/blog/${posts[0].slug}`);
     expect(hrefs(html)).not.toContain("/blog");
     expect(text(html)).not.toMatch(/All \d+ posts/);
-    // the post's own headings, each a link into the post
-    for (const heading of postHeadings(posts[0])) expect(hrefs(html)).toContain(`/blog/${posts[0].slug}#${heading.id}`);
+    // the home page card is a teaser: the post's own headings are left to the blog page
+    for (const heading of postHeadings(posts[0])) expect(hrefs(html)).not.toContain(`/blog/${posts[0].slug}#${heading.id}`);
     // one h2 for the chapter, one h3 for the card
     expect([...html.matchAll(/<h([1-6])\b/g)].map((match) => match[1])).toEqual(["2", "3"]);
   });

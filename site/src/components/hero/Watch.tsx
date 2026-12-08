@@ -29,7 +29,7 @@ export function Watch({ seenCount }: { seenCount: number }) {
       </div>
       <div className="kv-watch-note" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}>
         <svg aria-hidden="true" width="56" height="30" viewBox="0 0 56 30" fill="none" stroke="#FFD23F" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M52 4C40 22 22 24 5 17" /><path d="M13 11l-8 6 9 5" /></svg>
-        <p style={{ margin: 0, fontSize: 15, lineHeight: "21px" }}>This page is a phone. The watch counts the apps you open. Or skip the tapping and scroll: it is all below.</p>
+        <p style={{ margin: 0, fontSize: 15, lineHeight: "21px" }}>The watch counts the apps you open.</p>
       </div>
     </div>
   );

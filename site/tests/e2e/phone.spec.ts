@@ -24,30 +24,41 @@ test.describe("the phone layout at 390px", () => {
     expect(await page.locator(".kv-hero-copy p").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
   });
 
-  test("a case study opens and closes from its button", async ({ page }) => {
+  test("a case study's demo opens and closes from its button", async ({ page }) => {
     await open(page, "/");
-    const crash = page.locator("#case-crash");
-    const fix = crash.getByText("Summarise the readings per day", { exact: false });
-    const button = crash.locator("> .kv-fold-btn");
-    await expect(fix).toBeHidden();
+    const water = page.locator("#case-water");
+    const demo = water.getByRole("button", { name: "+250 ml" });
+    const button = water.locator("> .kv-fold-btn");
+    await expect(demo).toBeHidden();
     await expect(button).toHaveAttribute("aria-expanded", "false");
-    await expect(button).toHaveText("What happened and the fix");
-    // the number, the title and the link to the full story show without opening anything
-    await expect(crash.getByRole("heading", { level: 3 })).toBeVisible();
-    await expect(crash.getByRole("link", { name: /Read the full story/ })).toBeVisible();
+    await expect(button).toHaveText("Try the demo");
+    // the number, the title, the one paragraph and the link to the full story show without opening anything
+    await expect(water.getByRole("heading", { level: 3 })).toBeVisible();
+    await expect(water.getByText("Every tap is saved in a queue on the phone", { exact: false })).toBeVisible();
+    await expect(water.getByRole("link", { name: /Read the full story/ })).toBeVisible();
     await button.click();
-    await expect(fix).toBeVisible();
+    await expect(demo).toBeVisible();
     await expect(button).toHaveAttribute("aria-expanded", "true");
-    await expect(button).toHaveText("Hide the details");
+    await expect(button).toHaveText("Hide the demo");
     await button.click();
-    await expect(fix).toBeHidden();
+    await expect(demo).toBeHidden();
   });
 
-  test("every case study, the version history, the app library and the skills have a working button", async ({ page }) => {
+  test("the four cases without a demo show their paragraph and have nothing to open", async ({ page }) => {
+    await open(page, "/");
+    for (const id of ["#case-crash", "#case-cancel", "#case-notion", "#case-chat"]) {
+      const card = page.locator(id);
+      await expect(card.locator(".kv-fold-btn")).toHaveCount(0);
+      await expect(card.locator("p").first()).toBeVisible();
+      await expect(card.getByRole("link", { name: /Read the full story/ })).toBeVisible();
+    }
+  });
+
+  test("the three demos and the replay test each have a working button", async ({ page }) => {
     await open(page, "/");
     const buttons = page.locator(".kv-fold-btn");
-    expect(await buttons.count()).toBe(11);
-    for (let i = 0; i < 11; i++) {
+    expect(await buttons.count()).toBe(4);
+    for (let i = 0; i < 4; i++) {
       const button = buttons.nth(i);
       const fold = button.locator("xpath=..");
       const hidden = await fold.locator(".kv-extra").evaluateAll((els) => els.filter((el) => el.getClientRects().length === 0 && getComputedStyle(el).display === "none").length);
@@ -58,32 +69,43 @@ test.describe("the phone layout at 390px", () => {
     }
   });
 
-  test("the version history lists the newest first and opens to all of it", async ({ page }) => {
+  test("the timeline lists all eight workplaces, newest first, with nothing folded away", async ({ page }) => {
     await open(page, "/");
     const items = page.locator("#path .kv-path-list > li");
-    const total = await items.count();
-    expect(total).toBeGreaterThan(8);
-    const shown = async () => items.evaluateAll((els) => els.filter((el) => el.getClientRects().length > 0).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top).map((el) => el.textContent ?? ""));
-    const first = await shown();
-    expect(first).toHaveLength(4);
-    expect(first[0]).toContain("NutriScan");
-    await page.locator("#path .kv-fold-btn").click();
-    expect(await shown()).toHaveLength(total);
+    await expect(items).toHaveCount(8);
+    const shown = await items.evaluateAll((els) => els.filter((el) => el.getClientRects().length > 0).sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top).map((el) => el.textContent ?? ""));
+    expect(shown).toHaveLength(8);
+    expect(shown[0]).toContain("NutriScan");
+    expect(shown[7]).toContain("Brindley Technologies");
+    await expect(page.locator("#about .kv-fold-btn")).toHaveCount(0);
   });
 
-  test("an app library tab with five notes or fewer has no button", async ({ page }) => {
+  test("the app library is shut until its button or a group is pressed", async ({ page }) => {
     await open(page, "/");
     const library = page.locator("#shipped");
-    await expect(library.locator(".kv-fold-btn")).toHaveCount(1);
+    const shown = () => library.locator("li").evaluateAll((els) => els.filter((el) => el.getClientRects().length > 0).length);
+    const more = library.locator(".kv-more-btn");
+    await expect(more).toHaveText("See all 60");
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    expect(await shown()).toBe(0);
+    await more.click();
+    await expect(more).toHaveAttribute("aria-expanded", "true");
+    await expect(more).toHaveText("Hide the list");
+    expect(await shown()).toBe(28);
     await library.getByRole("button", { name: /Native/ }).click();
-    await expect(library.locator(".kv-fold-btn")).toHaveCount(0);
+    expect(await shown()).toBe(5);
+    await more.click();
+    expect(await shown()).toBe(0);
+    // a group opens the list too
+    await library.getByRole("button", { name: /Servers/ }).click();
+    expect(await shown()).toBe(11);
   });
 
   test("card rows scroll sideways, can be reached from the keyboard, and never widen the page", async ({ page }) => {
     await open(page, "/");
     const rows = page.locator(".kv-swipe");
     const count = await rows.count();
-    expect(count).toBe(13);
+    expect(count).toBe(6);
     for (let i = 0; i < count; i++) {
       const row = rows.nth(i);
       const size = await row.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth, left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right }));
@@ -149,7 +171,7 @@ test.describe("the phone layout without scripts", () => {
 
   test("nothing is folded away, because no button could open it", async ({ page, watch }) => {
     await page.goto("/");
-    await expect(page.locator("#case-crash").getByText("Summarise the readings per day", { exact: false })).toBeVisible();
+    await expect(page.locator("#case-water").getByRole("button", { name: "+250 ml" })).toBeVisible();
     expect(await page.locator(".kv-fold-btn").evaluateAll((els) => els.filter((el) => el.getClientRects().length > 0).length)).toBe(0);
     expect(await page.locator(".kv-extra").evaluateAll((els) => els.filter((el) => getComputedStyle(el).display === "none").length)).toBe(0);
     // with scripts off the browser reports each script file as a blocked request: that is this test's own doing

@@ -22,16 +22,15 @@ export function Notes({ posts = allPosts }: { posts?: Post[] }) {
   if (!latest) return null;
   const earlier = rest.slice(0, EARLIER);
   return (
-    <Chapter id="blog" background="var(--kv-ink)" color="#FFF6E6" paddingTop={96} paddingBottom={104} style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+    <Chapter id="blog" background="var(--kv-ink)" color="#FFF6E6" paddingTop={72} paddingBottom={80} style={{ display: "flex", flexDirection: "column", gap: 28 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 18, paddingBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <ChapterBadge bg={notesApp.color} shade={notesApp.shade}><Icon size={28} stroke="var(--kv-ink)" strokeWidth={2.2}>{notesApp.icon}</Icon></ChapterBadge>
           <Eyebrow color="#FFD23F">Notes · the blog</Eyebrow>
         </div>
-        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(44, "5.8cqi", 84), lineHeight: 0.95, letterSpacing: "-0.035em" }}>Some fixes need <span style={{ display: "inline-block", color: "#FFD23F" }}>more room.</span></h2>
-        <p style={{ margin: 0, maxWidth: 680, fontSize: "clamp(19px,1.9cqi,24px)", lineHeight: 1.4, color: "var(--kv-pale)" }}>Longer notes on problems from my work, including the parts that went wrong.</p>
+        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fsClamp(44, "5.8cqi", 84), lineHeight: 0.95, letterSpacing: "-0.035em" }}>I write up the fixes, <span style={{ color: "#FFD23F" }}>including the parts that went wrong.</span></h2>
       </div>
-      <PostCard post={latest} tone="dark" level={3} />
+      <PostCard post={latest} tone="dark" level={3} contents={false} />
       {earlier.length > 0 ? (
         <>
           <ol aria-label="Earlier posts" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(300px,100%),1fr))", gap: 20, alignItems: "stretch" }}>

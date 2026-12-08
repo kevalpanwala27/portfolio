@@ -107,7 +107,7 @@ test.describe("the home page's header knows where the reader is", () => {
   const place = (page: Page, id: string) =>
     page.evaluate(async (target) => {
       const el = document.getElementById(target) as HTMLElement;
-      window.scrollTo({ top: target === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY + 200, behavior: "instant" });
+      window.scrollTo({ top: target === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY + 120, behavior: "instant" });
       await new Promise((done) => setTimeout(done, 250));
       const current = [...document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Chapters"] a[aria-current]')];
       const shown = current.filter((a) => a.getClientRects().length > 0);

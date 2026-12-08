@@ -17,6 +17,11 @@ test.describe("/resume", () => {
     expect(await page.content()).not.toMatch(/href="tel:/);
     expect(text, "a resume names no AI coding tool").not.toMatch(/Claude Code/);
     expect(text).toContain("ElevenLabs voice agents");
+    // the six NutriScan bullets and the five skill rows of the one-page resume (trimmed 2026-12-08)
+    for (const lead of ["Core engineer on a live AI nutrition-tracking app", "AI chat speed:", "AI chat safety:", "LLM evaluations:", "Built end to end:", "Measurement:"]) expect(text, lead).toContain(lead);
+    expect(text).not.toContain("Also:");
+    expect(text).toContain("1,100+ commits across 100+ releases in 12 months, in seven repositories");
+    await expect(page.locator('section[aria-labelledby="resume-skills"] dt')).toHaveText(["Languages", "Mobile", "Backend", "AI", "Tools"]);
     await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible();
   });
 
@@ -33,7 +38,7 @@ test.describe("/resume", () => {
     expect(await page.evaluate(() => (window as unknown as { printCalls: number }).printCalls)).toBe(1);
   });
 
-  test("prints to one or two A4 pages, black on white, with no navigation and no phone number", async ({ page }) => {
+  test("prints to one A4 page, black on white, with no navigation and no phone number", async ({ page }) => {
     await page.setViewportSize({ width: 794, height: 1123 });
     await open(page, "/resume");
     await page.emulateMedia({ media: "print" });
@@ -55,7 +60,6 @@ test.describe("/resume", () => {
 
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: false });
     const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page(?![a-zA-Z])/g) ?? []).length;
-    expect(pages, `the PDF has ${pages} page(s)`).toBeGreaterThanOrEqual(1);
-    expect(pages, `the PDF has ${pages} page(s)`).toBeLessThanOrEqual(2);
+    expect(pages, `the PDF has ${pages} page(s)`).toBe(1);
   });
 });

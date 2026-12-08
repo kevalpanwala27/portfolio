@@ -3,7 +3,7 @@ import { fs, lh } from "@/lib/type";
 
 /**
  * The stage timeline of one slow NutriBites answer: a bar whose blocks follow the seconds, and a legend.
- * Shown in the AI chat case on the home page and again on that case's own page.
+ * Shown on the AI chat case page. The home page keeps only the before and after bars.
  * On a narrow page the bar drops its fixed width, then the long label (see .kv-timeline in globals.css),
  * so it fits its tile without scrolling sideways. The legend carries every name and time.
  */

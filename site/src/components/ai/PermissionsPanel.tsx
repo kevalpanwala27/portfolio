@@ -41,7 +41,7 @@ export function PermissionsPanel() {
       <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "15px 0", borderTop: "1px solid #E0D4B8" }}>
         <span style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column" }}>
           <span style={{ fontWeight: 800, fontSize: 19, lineHeight: "26px" }}>Test on devices</span>
-          <span style={{ fontSize: 15, lineHeight: "21px", color: "var(--kv-muted)" }}>I use an agent that drives the iOS simulator and the Android emulator. I added its device skills and updated its rules in our repo, and set it up on my own project.</span>
+          <span style={{ fontSize: 15, lineHeight: "21px", color: "var(--kv-muted)" }}>I use an agent that drives the iOS simulator and the Android emulator.</span>
         </span>
         <span style={{ fontFamily: "var(--font-mono)", fontSize: 14, fontWeight: 500 }}>allowed</span>
         <span aria-hidden="true" style={{ flex: "0 0 62px", boxSizing: "border-box", height: 36, borderRadius: "18px 18px 11px 11px", background: "#3DDBA5", padding: "0 5px", display: "flex", alignItems: "center", justifyContent: "flex-end" }}><span style={{ width: 26, height: 26, borderRadius: "13px 13px 8px 8px", background: "var(--kv-ink)" }} /></span>

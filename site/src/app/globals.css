@@ -550,6 +550,32 @@ h4 {
   display: none;
 }
 
+/* "Show what each one is": the same button on every width (the App library) */
+/* the release notes stay shut until a group or the button is pressed; with scripts off they are simply shown */
+html[data-kv-js] .kv-lib-body:not([data-open]) {
+  display: none !important;
+}
+
+.kv-more-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 14px 10px 18px;
+  border: 2px solid currentColor;
+  border-radius: 22px 22px 14px 14px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
 /* shown on a phone only */
 .kv-phone-only {
   display: none;
@@ -616,12 +642,6 @@ h4 {
 
   .kv-watch-note svg {
     display: none;
-  }
-
-  /* -- version history: newest first -- */
-  .kv-path-list {
-    display: flex !important;
-    flex-direction: column-reverse;
   }
 
   /* -- sideways rows -- */
@@ -692,17 +712,13 @@ h4 {
   }
 
   /* a label column that is wide on a desk takes its own line here */
-  #skills .kv-fold > div > span:first-child {
+  #skills.kv-skill-list > div > span:first-child {
     flex-basis: 100% !important;
     line-height: 20px !important;
   }
 
-  #skills .kv-fold > div {
+  #skills.kv-skill-list > div {
     padding: 14px 0 !important;
-  }
-
-  #skills .kv-fold > .kv-fold-btn {
-    margin: 4px 0 14px;
   }
 
   /* in a block that wraps bottom-up, the button still comes last */

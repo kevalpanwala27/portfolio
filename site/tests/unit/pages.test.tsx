@@ -49,14 +49,16 @@ beforeAll(async () => {
 });
 
 describe("home page", () => {
-  it("renders all fourteen chapters", () => {
+  it("renders all ten chapters", () => {
     expect(home.length).toBeGreaterThan(100_000);
-    // the hero has no id of its own; the other thirteen chapters are sections with one
-    expect([...home.matchAll(/<section\b/g)]).toHaveLength(14);
-    expect([...home.matchAll(/<section id="/g)]).toHaveLength(13);
+    // the hero has no id of its own; the other nine chapters are sections with one
+    expect([...home.matchAll(/<section\b/g)]).toHaveLength(10);
+    expect([...home.matchAll(/<section id="/g)]).toHaveLength(9);
     // the blog sits straight after the case studies
     const order = [...home.matchAll(/<section id="([a-z-]+)"/g)].map((match) => match[1]);
-    expect(order.slice(order.indexOf("cases"), order.indexOf("cases") + 3)).toEqual(["cases", "blog", "ostello"]);
+    expect(order.slice(order.indexOf("cases"), order.indexOf("cases") + 3)).toEqual(["cases", "blog", "projects"]);
+    // the chapters that were merged on 2026-12-08 are still anchors inside the chapter that took them in
+    for (const id of ["ostello", "path", "skills"]) expect(ids(home)).toContain(id);
   });
 
   it("every in-page anchor has a matching id", () => {
@@ -138,7 +140,7 @@ describe("home page", () => {
 
   it("the lanes demo starts on the old build, which was not timed", () => {
     expect(text(home)).toContain("not timed");
-    expect(text(home)).toContain("The old build was never timed.");
+    expect(text(home)).toContain("Old build. 9 data types, one after another.");
   });
 });
 

@@ -140,7 +140,9 @@ test.describe("keyboard only", () => {
 
     const controls = (id: string) => stops.filter((stop) => stop.tag === "button" && stop.within === id).map((stop) => stop.label);
     expect(controls("phone")).toEqual(["NutriScan", "Lost Day", "Water", "Updates", "Habits", "Guards", "About", "Mail"]);
-    expect(controls("shipped")).toHaveLength(5);
+    // five groups, and the button that opens the list of release notes
+    expect(controls("shipped")).toHaveLength(6);
+    expect(controls("shipped")[5]).toBe("See all 60");
     expect(controls("case-sydney")).toEqual(["Old code: minus 24 hours", "My fix: one calendar day"]);
     expect(controls("case-water")).toEqual(["Offline", "Online", "+250 ml", "+500 ml", "Undo"]);
     expect(controls("case-sync")).toEqual(["Old: one queue", "New: three lanes"]);
@@ -154,7 +156,7 @@ test.describe("keyboard only", () => {
     // Compare each control drawn with and without keyboard focus: the pixels around it must change.
     const controls = page.locator("#phone button, #shipped button, #case-sydney button, #case-water button, #case-sync button, #ai button").locator("visible=true");
     const count = await controls.count();
-    expect(count).toBe(8 + 5 + 2 + 5 + 2 + 1);
+    expect(count).toBe(8 + 6 + 2 + 5 + 2 + 1);
     for (let i = 0; i < count; i++) {
       const control = controls.nth(i);
       // arrive by keyboard: focus the control before it, then Tab
