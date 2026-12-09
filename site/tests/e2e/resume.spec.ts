@@ -17,7 +17,7 @@ test.describe("/resume", () => {
     expect(await page.content()).not.toMatch(/href="tel:/);
     expect(text, "a resume names no AI coding tool").not.toMatch(/Claude Code/);
     expect(text).toContain("ElevenLabs voice agents");
-    // the six NutriScan bullets and the five skill rows of the one-page resume (trimmed 2026-12-08)
+    // the seven NutriScan bullets (growth bullet added 2026-12-09) and the five skill rows of the one-page resume (trimmed 2026-12-08)
     for (const lead of ["Core engineer on a live AI nutrition-tracking app", "AI chat speed:", "AI chat safety:", "LLM evaluations:", "Built end to end:", "Measurement:"]) expect(text, lead).toContain(lead);
     expect(text).not.toContain("Also:");
     expect(text).toContain("1,100+ commits across 100+ releases in 12 months, in seven repositories");

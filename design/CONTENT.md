@@ -749,9 +749,11 @@ prints to a plain A4 sheet. Its words live in `site/src/content/resume.ts`.
   source, Skills, Education, Currently learning.
 - Contact links: email, LinkedIn, GitHub, Medium, X. No phone number, and no PDF to download: the page has a
   "Print or save as PDF" button instead.
-- NutriScan has six short bullets, word for word from the one-page resume as trimmed on 2026-12-08 (afternoon):
+- NutriScan has seven short bullets: the six from the one-page resume as trimmed on 2026-12-08 (afternoon) plus
+  the growth bullet added on 2026-12-09:
   Core engineer (1,100+ commits across 100+ releases in 12 months, in seven repositories, and "Over 40% of the
-  app code written since I joined is mine"), AI chat speed, AI chat safety, LLM evaluations, Built end to end,
+  app code written since I joined is mine"), Growth (downloads about 50K to 160K+, paid subscriptions 400 to
+  1,500+, about $6,000 MRR, over $5,000 revenue every month January to October 2026; Keval's own figures), AI chat speed, AI chat safety, LLM evaluations, Built end to end,
   Measurement. The "Also" bullet is gone.
 - Ostello uses chapter 9 as three bullets.
 - Earlier experience is one sentence, as on the one-page resume: CarriBiz, the four internships and the trainee

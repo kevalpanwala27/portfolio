@@ -30,6 +30,7 @@ export const resumeJobs: ResumeJob[] = [
     where: "Bengaluru (hybrid)",
     bullets: [
       "Core engineer on a live AI nutrition-tracking app (iOS, Android, 12 languages): 1,100+ commits across 100+ releases in 12 months, in seven repositories. Over 40% of the app code written since I joined is mine (tests and generated files left out).",
+      "Helped grow it from an early app into a full product: downloads from about 50K to 160K+ across iOS and Android, paid subscriptions from 400 to 1,500+, about $6,000 MRR, and over $5,000 in revenue every month from January to October 2026.",
       "AI chat speed: found and removed a schema re-read that made a plain production database read average 13 s, and cut each read from five network round trips to three.",
       "AI chat safety: the API takes the user from the verified sign-in token and refuses requests naming another user; a backup model answers if the first one fails to start.",
       "LLM evaluations: a live test that checks generated diet plans for 48 profiles against independently computed targets; a 1,800-run replay of stored meal scans, where a faster model setting passed 41 of the team's 51 hard cases against 46 and did not ship.",
