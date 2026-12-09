@@ -10,7 +10,7 @@ export const skillGroups: SkillGroup[] = [
   { label: "Mobile", items: ["Flutter (BLoC, Provider, Riverpod)", "WidgetKit", "Live Activities", "watchOS", "platform channels"] },
   { label: "Backend and cloud", items: ["FastAPI", "WebSockets", "PostgreSQL (Supabase)", "Firebase", "Cloudflare R2 and Workers", "Node.js"] },
   { label: "AI and analytics", items: ["OpenAI", "Gemini", "LLM agents", "RevenueCat", "PostHog", "A/B testing", "localisation in 12 languages"] },
-  { label: "Tools", items: ["Git", "Xcode", "Android Studio", "Shorebird", "Postman"] },
+  { label: "Tools", items: ["Git", "Xcode", "Android Studio", "Shorebird", "Postman", "Claude Code", "Cursor", "GitHub Copilot", "Codex"] },
   { label: "Cloud and operations", items: ["Google Cloud Run", "Docker", "Linux servers over SSH", "Infisical for secrets"] },
   { label: "Watching production", items: ["SigNoz (OpenTelemetry traces and logs)", "Crashlytics", "PostHog"] },
   { label: "Health and platform", items: ["HealthKit", "Health Connect", "WidgetKit", "ActivityKit", "WatchConnectivity"] },

@@ -642,7 +642,7 @@ REMOVED 2026-12-04 until the quote arrives (Keval). Was: a quote from the founde
 - Mobile: Flutter (BLoC, Provider, Riverpod), WidgetKit, Live Activities, watchOS, platform channels.
 - Backend and cloud: FastAPI, WebSockets, PostgreSQL (Supabase), Firebase, Cloudflare R2 and Workers, Node.js.
 - AI and analytics: OpenAI, Gemini, LLM agents, RevenueCat, PostHog, A/B testing, localisation in 12 languages.
-- Tools: Git, Xcode, Android Studio, Shorebird, Postman.
+- Tools: Git, Xcode, Android Studio, Shorebird, Postman, Claude Code, Cursor, GitHub Copilot, Codex.
 - Cloud and operations: Google Cloud Run, Docker, Linux servers over SSH, Infisical for secrets.
 - Watching production: SigNoz (OpenTelemetry traces and logs), Crashlytics, PostHog.
 - Health and platform: HealthKit, Health Connect, WidgetKit, ActivityKit, WatchConnectivity.
