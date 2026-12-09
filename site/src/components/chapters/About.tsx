@@ -5,6 +5,7 @@ import { Chapter } from "@/components/ui/Chapter";
 import { ChapterBadge } from "@/components/ui/ChapterBadge";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
+import { aiUsage } from "@/content/aiUsage";
 import { links } from "@/content/links";
 import { workTimeline } from "@/content/path";
 import { skillGroups } from "@/content/skills";
@@ -12,6 +13,14 @@ import { fs, fsClamp, lh } from "@/lib/type";
 
 /** The home page shows the first five skill groups. The resume page shows them all. */
 const homeGroups = skillGroups.slice(0, 5);
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** 22286360708 -> "22.2B+": rounded down, so the figure never overstates. */
+const tokensShort = `${(Math.floor(aiUsage.tokens / 1e8) / 10).toFixed(1)}B+`;
+const [sinceYear, sinceMonth] = aiUsage.since.split("-").map(Number);
+const [asOfYear, asOfMonth, asOfDay] = aiUsage.asOf.split("-").map(Number);
+const usageSince = `${MONTHS[sinceMonth - 1]} ${sinceYear}`;
+const usageAsOf = `${asOfDay} ${MONTHS[asOfMonth - 1].slice(0, 3)} ${asOfYear}`;
 
 const tile = { minWidth: 0, boxSizing: "border-box", background: "#FFFFFF", borderRadius: 36, padding: "20px clamp(18px,2.2cqi,26px) 22px", boxShadow: "0 6px 0 #E7DCC3", display: "flex", flexDirection: "column" } as const;
 
@@ -61,6 +70,15 @@ export function About() {
               </div>
               <div style={{ fontWeight: 800, fontSize: 16, lineHeight: "22px" }}>B.Tech, Computer Science and Engineering</div>
               <div style={{ fontSize: 15, lineHeight: "21px" }}>Pandit Deendayal Energy University, 2021 to 2025</div>
+            </div>
+            <div id="ai-usage" style={{ flex: "1 1 200px", minWidth: 0, boxSizing: "border-box", background: "#FFFFFF", borderRadius: 36, padding: "18px 22px 20px", boxShadow: "0 6px 0 #E7DCC3", display: "flex", flexDirection: "column", gap: 4 }}>
+              <Eyebrow as="div">AI coding</Eyebrow>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+                <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: fs(56), lineHeight: 0.9, letterSpacing: "-0.05em" }}>{tokensShort}</span>
+                <span style={{ fontWeight: 800, fontSize: fs(18) }}>tokens</span>
+              </div>
+              <div style={{ fontWeight: 800, fontSize: 16, lineHeight: "22px" }}>processed in Claude Code since {usageSince}</div>
+              <div style={{ fontSize: 15, lineHeight: "21px" }}>Cached context included. As of {usageAsOf}.</div>
             </div>
             <div style={{ flex: "1 1 200px", minWidth: 0, boxSizing: "border-box", background: "var(--kv-ink)", color: "#FFF6E6", borderRadius: 36, padding: "18px 22px 20px", display: "flex", flexDirection: "column", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>

@@ -655,6 +655,10 @@ REMOVED 2026-12-04 until the quote arrives (Keval). Was: a quote from the founde
   - Currently learning, not skills yet: A 25-step AI path, outside work hours, that leads to machine learning and
     deep learning. One step is done: a Forward Deployed Engineer roadmap.
 - Education: B.Tech, Computer Science and Engineering, Pandit Deendayal Energy University, 2021 to 2025, CGPA 8.65.
+- AI coding (card beside Education, added 2026-12-09 at Keval's request): 22.2B+ tokens processed in Claude Code since
+  June 2026. Cached context included. As of 8 Dec 2026. The figure comes from `site/src/content/aiUsage.ts`, which
+  `scripts/update-ai-usage.py` rewrites from Claude Code's usage record on Keval's Mac; it changes only when that
+  script is run and the result is pushed.
 
 ## 13b. Currently learning (REMOVED 2026-12-04)
 
