@@ -15,6 +15,7 @@ docs/before-launch.md
 docs/decisions.md
 docs/review-*.md
 docs/site-content/*.md
-/scripts/
+/scripts/*
+!/scripts/update-ai-usage.py
 design/dropped/
 site/.qa/
