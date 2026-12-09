@@ -87,12 +87,13 @@ export const resumeProjects: ResumeProject[] = [
   },
 ];
 
-/** The five skill rows of the one-page resume, word for word. The home page has its own, longer list in skills.ts. No AI coding tool is named. */
+/** The skill rows of the one-page resume. The home page has its own, longer list in skills.ts. AI coding tools have their own row since 2026-12-09. */
 export const resumeSkills = [
   { label: "Languages", items: ["Dart", "Kotlin", "Swift", "Python", "SQL"] },
   { label: "Mobile", items: ["Flutter (BLoC, Provider)", "WidgetKit", "Live Activities", "Platform Channels"] },
   { label: "Backend", items: ["FastAPI", "PostgreSQL (Supabase)", "Firebase", "Cloudflare R2/Workers", "Google Cloud Run"] },
   { label: "AI", items: ["OpenAI", "Gemini", "LLM agents", "LLM evaluation", "ElevenLabs voice agents"] },
+  { label: "AI coding tools", items: ["Claude Code", "Cursor", "GitHub Copilot", "Codex"] },
   { label: "Tools", items: ["Git", "Xcode", "Android Studio", "Docker", "Maestro", "PostHog", "RevenueCat", "Shorebird"] },
 ];
 

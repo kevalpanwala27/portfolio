@@ -646,7 +646,7 @@ REMOVED 2026-12-04 until the quote arrives (Keval). Was: a quote from the founde
 - Cloud and operations: Google Cloud Run, Docker, Linux servers over SSH, Infisical for secrets.
 - Watching production: SigNoz (OpenTelemetry traces and logs), Crashlytics, PostHog.
 - Health and platform: HealthKit, Health Connect, WidgetKit, ActivityKit, WatchConnectivity.
-- AI tooling: ElevenLabs voice agents, Claude Code with MCP servers.
+- AI tooling: ElevenLabs voice agents, Claude Code, Cursor, GitHub Copilot and Codex, with MCP servers.
 - Testing: unit and SQL tests, Argent (an agent that tests on simulators), Maestro.
 - Growth: Meta Ads Manager, Meta Events Manager, A/B testing.
 - One card beside Education, in this order. Never list machine learning as a skill.
@@ -763,7 +763,7 @@ prints to a plain A4 sheet. Its words live in `site/src/content/resume.ts`.
   had nothing to do with AI". untold, learning-dashboard and the earlier builds are on the home page only.
 - The page prints to exactly one A4 page (the test checks this).
 - Skills are the one-page resume's five rows, in `resumeSkills` (not the home page's list): Languages, Mobile,
-  Backend, AI, Tools. No AI coding tool is named. Education and Currently learning are unchanged.
+  Backend, AI, AI coding tools (Claude Code, Cursor, GitHub Copilot, Codex; added 2026-12-09 at Keval's request), Tools. Education and Currently learning are unchanged.
 
 ## Motion (2026-12-08, site only)
 

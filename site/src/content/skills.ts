@@ -14,7 +14,7 @@ export const skillGroups: SkillGroup[] = [
   { label: "Cloud and operations", items: ["Google Cloud Run", "Docker", "Linux servers over SSH", "Infisical for secrets"] },
   { label: "Watching production", items: ["SigNoz (OpenTelemetry traces and logs)", "Crashlytics", "PostHog"] },
   { label: "Health and platform", items: ["HealthKit", "Health Connect", "WidgetKit", "ActivityKit", "WatchConnectivity"] },
-  { label: "AI tooling", items: ["ElevenLabs voice agents", "Claude Code with MCP servers"] },
+  { label: "AI tooling", items: ["ElevenLabs voice agents", "Claude Code, Cursor, GitHub Copilot and Codex, with MCP servers"] },
   { label: "Testing", items: ["unit and SQL tests", "Argent (an agent that tests on simulators)", "Maestro"] },
   { label: "Growth", items: ["Meta Ads Manager", "Meta Events Manager", "A/B testing"] },
 ];

@@ -15,13 +15,13 @@ test.describe("/resume", () => {
     }
     expect(text).not.toMatch(PHONE);
     expect(await page.content()).not.toMatch(/href="tel:/);
-    expect(text, "a resume names no AI coding tool").not.toMatch(/Claude Code/);
+    expect(text, "the resume names the AI coding tools (added 2026-12-09)").toContain("Claude Code, Cursor, GitHub Copilot, Codex");
     expect(text).toContain("ElevenLabs voice agents");
     // the seven NutriScan bullets (growth bullet added 2026-12-09) and the five skill rows of the one-page resume (trimmed 2026-12-08)
     for (const lead of ["Core engineer on a live AI nutrition-tracking app", "AI chat speed:", "AI chat safety:", "LLM evaluations:", "Built end to end:", "Measurement:"]) expect(text, lead).toContain(lead);
     expect(text).not.toContain("Also:");
     expect(text).toContain("1,100+ commits across 100+ releases in 12 months, in seven repositories");
-    await expect(page.locator('section[aria-labelledby="resume-skills"] dt')).toHaveText(["Languages", "Mobile", "Backend", "AI", "Tools"]);
+    await expect(page.locator('section[aria-labelledby="resume-skills"] dt')).toHaveText(["Languages", "Mobile", "Backend", "AI", "AI coding tools", "Tools"]);
     await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible();
   });
 
